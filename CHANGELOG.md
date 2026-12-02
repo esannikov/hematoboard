@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.0] - 2026-12-02
+
+### System
+
+- Promoted the canonical HematoBoard v1.0.0 shell and module stack (`scripts/premium-ux/`) across all 21 Ukrainian cases, superseding pre-1.0 UI layouts and the legacy month-grid Calendar.
+- Enabled interactive TimeSets projected directly from the Patient Graph (`clinical_history` + `projection.candidate.relations`, with `projection.facts` compatibility) as the default «Перебіг» view with a slide-over record drawer.
+- Applied balanced Arguments grid, centered Graph headers/labels, and compact case header strip while preserving every clinical candidate and `clinician_accepted: false` state unchanged.
+
+### Verification
+
+- Full desktop, tablet and mobile Playwright QA passed for all 21 published cases with shell fingerprint `0428129c6854…` (0 console errors, 0 horizontal overflow, 0 steady-state DOM mutations).
+- Public index, packages, QA receipts, shell assets and authenticity manifest are closed by exact SHA-256.
+
 ## [0.2.9.51] - 2026-11-11
 
 ### System

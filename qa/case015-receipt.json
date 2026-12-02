@@ -2,11 +2,11 @@
   "schema_version": "hematoboard.v2.projection-qa/1.1",
   "case_id": "CASE015",
   "candidate_sha256": "9b2466c9628e2d32f4ce8139599999b27db26fb310d08474cce185539a273c11",
-  "projection_sha256": "a67df79c30d24d3fcd774e161a37573160c2fedf390ebbad503783cd0ccdc259",
+  "projection_sha256": "2f4161a5973c2b2e342e3a742fd73255ea9bfdd7827e7b7e2e88dca2b90d278a",
   "public_package_sha256": "55ff6881e62a924129d58167d1f09f1aed79332b3c4bf91cf0d14fb7a2c28528",
   "qa_profile": "full",
-  "ui_source_sha256": "69f7c93d3d352f429243487acd37141c0d0f69ba877bc990fd762ec35d29937c",
-  "qa_tooling_sha256": "d691e68b644003ed630edf1c2b94c8b20d9568e1b8bdd8c9273dfac9538c5c02",
+  "ui_source_sha256": "7e545b3b82b217c9c5a94dbbae665d5d5b4cfbfe646832fb35f61f225e8ba398",
+  "qa_tooling_sha256": "18195137f82cab76698a4976b126fa970de69aa95f38a47bfc3eccaed22fd425",
   "status": "pass",
   "viewports": {
     "desktop": true,
@@ -25,120 +25,76 @@
   "page_overflow": false,
   "screenshots": [
     {
-      "viewport": "desktop-clinical-brief",
-      "sha256": "2def8b87de17ad5bc391afd04417adb3bea67213fff17059aea216fd93ea5b46"
-    },
-    {
       "viewport": "desktop-overview",
-      "sha256": "c91600c1139900eeb7f424c0000779500419923e69705a7b32684d795242d42b"
-    },
-    {
-      "viewport": "desktop-comparison-arguments",
-      "sha256": "a0a30b34706c83d6f2df2d68a2ed10ad686a68b4616c8b25b64e565f867ad3aa"
-    },
-    {
-      "viewport": "desktop-comparison-uncertainties",
-      "sha256": "909995a933fc26efdcadc928eae9145151989f0b915073fd19525da4d20abdea"
-    },
-    {
-      "viewport": "desktop-comparison-workup",
-      "sha256": "17b2547f7ee2923ac4b66c32946f4ef9f90e488f1ee72712bfa0053af60446b2"
+      "sha256": "3d11a67cd5a693543c185f2b0d1ac1cba817b8ccbfd345d422abca4ca0ead6c3"
     },
     {
       "viewport": "desktop-timeline",
-      "sha256": "b99c9997a8fa1b49a1b692bf998789b21f00eae79853dfa2fee9c60bcfc2e156"
-    },
-    {
-      "viewport": "desktop-graph-nodes-1",
-      "sha256": "72096d5907bf8aa6885c41241c56f36b1cf5d3394d00834db41eaa92e2980ffe"
-    },
-    {
-      "viewport": "desktop-graph-nodes-2",
-      "sha256": "ee09fb971a312180bb7692c900ec1d528e94206728802a2d17c093b161dec4c2"
-    },
-    {
-      "viewport": "desktop-graph",
-      "sha256": "ba9ddb1c3737a2e2bab2fd3243e9277c05c6cb453366129993dfe25aedd92283"
-    },
-    {
-      "viewport": "desktop-gaps",
-      "sha256": "09aa02c14051e30e03485c81335301dca7f7bd3b406a677450ee72915262a44e"
+      "sha256": "8ba84c2139bfe6db22bfbd6432652402238b8d80bb82d8fae2f7724897b03797"
     },
     {
       "viewport": "desktop-source-drawer",
-      "sha256": "4bc1cb72a166c6c359adfd1fe6e6a8200e80f9d5de459f77e32ecced8652b9df"
+      "sha256": "e47866756a0477f2f290da1959a8dbb68de882ec4e2cd2dc04b9aac910512644"
     },
     {
-      "viewport": "desktop-reasoning-log",
-      "sha256": "182e41ba13099f431e6c6dc07a4eec9c9dfc9b1da62bc9d70c13cb441defc5ea"
+      "viewport": "desktop-graph",
+      "sha256": "d647e50bbd922705cd69b9a6cc890391d1c1972fbb57046021c319a0748aa392"
     },
     {
-      "viewport": "tablet-clinical-brief",
-      "sha256": "5c34739c8474f8eb350ef545cf2b4778d47ed047063ab0d376935d39b9b9dd16"
+      "viewport": "desktop-history",
+      "sha256": "779cb5e5228cb651c04bf6b60f201daf3b18c00249b14f281da829b46055f418"
+    },
+    {
+      "viewport": "desktop-gaps",
+      "sha256": "ffa61952c7b1a68e5f643c567a6d0d922c0e4b06bfff0bb344d3d0f7c1c90f22"
     },
     {
       "viewport": "tablet-overview",
-      "sha256": "03adbae29ddad910ee9eded6f06840428fefd1cbb1342493d9b3b1ea292a3327"
+      "sha256": "156d8a287ff0e906462a56d28cddf9a72f9c0b7a25e14d52ef0abefb24e79bea"
     },
     {
       "viewport": "tablet-timeline",
-      "sha256": "10472586c9cc2cdaf724c3d85a9d25bace2cd4fc0c71317d0186c66f2770d5f9"
-    },
-    {
-      "viewport": "tablet-graph-nodes-1",
-      "sha256": "fa37f98adf0a4b64a674a8ef084feff618231b82d3bb5d2f9cc1f1580ebd1602"
-    },
-    {
-      "viewport": "tablet-graph-nodes-2",
-      "sha256": "ddf2b1d99e9c91e535142dd5b67ac28841582addbe3ee65cc645339032e44255"
-    },
-    {
-      "viewport": "tablet-graph",
-      "sha256": "0154a34d468337aab2a151152fec277a77d0ec5c3cf505098e126aba8b2560cf"
-    },
-    {
-      "viewport": "tablet-gaps",
-      "sha256": "dfb6ff89da1c8980561ac4b8229ac385d5e6429b995dd0c70b123654f4b63823"
+      "sha256": "88fe381a791fcd46235d000dc9822fd5acbb174fc75bfda865ca0b0fd17b9008"
     },
     {
       "viewport": "tablet-source-drawer",
-      "sha256": "1d121f87d0b86127026994dc9a719a6dda2071cf62597dd55880079cf98efcca"
+      "sha256": "c8d646a777784807d12920adc8cba4aa4f2d9b157089a7244bdee427a9e433ef"
     },
     {
-      "viewport": "tablet-reasoning-log",
-      "sha256": "6cbf5db8bb3bf237d65aca6062e5aef8eb368307d5fe773c2c21313caae9e778"
+      "viewport": "tablet-graph",
+      "sha256": "1303857fdae868ad8613b946988757e6818dfc151a012778e30cf60d3e048ede"
     },
     {
-      "viewport": "mobile-clinical-brief",
-      "sha256": "eac90b1e8dff89ba01314110794bc44464650f856c51439524ae3f9061b53e2e"
+      "viewport": "tablet-history",
+      "sha256": "0984762c87af98c0b76169bf9d9384dca671d89f164aceca7b2b167fe1201845"
+    },
+    {
+      "viewport": "tablet-gaps",
+      "sha256": "3089dec435ef7547323a8a85e02ae0729d5e200b90b2276f701a3310d8e2f869"
     },
     {
       "viewport": "mobile-overview",
-      "sha256": "c2d82d94b383a3c63353bbc6a91d32c7a28e8d8c329980f660efb3eb9b926b2e"
-    },
-    {
-      "viewport": "mobile-comparison-arguments",
-      "sha256": "3bf5ce703ec3d34d42136398185779beae7ded10b5970fbaf55a321d97345758"
+      "sha256": "5210bc1113dda64110b0cfb73f2d8f76baec8597984a6436f9ca7215874a1f67"
     },
     {
       "viewport": "mobile-timeline",
-      "sha256": "0ebf69efc952881f5f33d1cd6db777d4d590425d0e844e07a1a617f7a0526119"
-    },
-    {
-      "viewport": "mobile-graph",
-      "sha256": "78f827a0317a3f6e1df87e32aea6955d009f1bbd505e3609523c8d90b9ebf27a"
-    },
-    {
-      "viewport": "mobile-gaps",
-      "sha256": "a843fea1a151495251b40160bc35af4848c15acfe3700f22e7caf6aba73ade28"
+      "sha256": "45ef48a3f3b5f1406045519615369003bcffd2b0e8a6e734e071d977ffe96e77"
     },
     {
       "viewport": "mobile-source-drawer",
-      "sha256": "9ab03d4f0198e06e13d2e13a99c93152a7770106a0997d22846b68ee0611e154"
+      "sha256": "6d4415576aad3d24b8e2c17b05a41c9b72e1fd030a271b042f32b4eeb6d2e4a4"
     },
     {
-      "viewport": "mobile-reasoning-log",
-      "sha256": "4aa85f856f55b5561575b15113a6c3caa7accc624b94692c01e621877329ca6c"
+      "viewport": "mobile-graph",
+      "sha256": "e8e79915b17e6473450bc3a279008b45a1b2ddbad5cff99ad6a440252dd49327"
+    },
+    {
+      "viewport": "mobile-history",
+      "sha256": "858c86aa498c92ec4c85b6aa6f33007f75f404645a6b01577b22c579975cc1cd"
+    },
+    {
+      "viewport": "mobile-gaps",
+      "sha256": "166163556f868889e48defd2afe939362abc3ce880caa03f78e0c58ad7d52ac1"
     }
   ]
 }
