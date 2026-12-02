@@ -22,7 +22,7 @@ html body .hb-app .hb-case-count:hover:not(:disabled) {
   text-decoration: none; box-shadow: inset 0 0 0 1px var(--hb-primary, #6750a4);
 }
 
-/* 3. Canonical v1.0.0: hide the top decision-status banner line above the main content */
+/* 3. Canonical v2.0: hide the top decision-status banner line above the main content */
 html body .hb-app .hb-canvas:has(> .hb-case-strip) { display: flex; flex-direction: column; }
 html body .hb-app .hb-canvas:has(> .hb-case-strip) > .hb-case-strip { order: -2; }
 html body .hb-app .hb-canvas > .hb-run-id.MuiTypography-root { display: none !important; }
@@ -510,7 +510,7 @@ html.hbj-on .hbj-back { display: none; }
   .hbj-card { grid-template-columns: 1fr; padding: 12px 14px; }
   .hbj-open { justify-self: start; padding-left: 0; }
 }
-/* Canonical TimeSets interactive timeline & slide-over record drawer (HematoBoard v1.0.0) */
+/* Canonical TimeSets interactive timeline & slide-over record drawer (HematoBoard v2.0) */
 .hbts-root {
   background: #ffffff;
   border-radius: 26px;
@@ -806,7 +806,7 @@ html.hbts-on .hb-time-workspace {
   display: none !important;
 }
 
-/* Slide-over detail drawer (native <dialog closedby="any">, HematoBoard v1.0.0) */
+/* Slide-over detail drawer (native <dialog closedby="any">, HematoBoard v2.0) */
 @keyframes hbts-drawer-in {
   from {
     opacity: 0;

@@ -488,16 +488,22 @@
         }
       }
 
+      const cleanLegacyTitle = raw => String(raw || '')
+        .split(/[\n:]/)[0]
+        .replace(/\s+(?:від|за)\s+\d{1,2}\.\d{1,2}\.\d{2,4}(?:\s*(?:р\.|року))?.*$/iu, '')
+        .replace(/\s*\(\d{1,2}\.\d{1,2}\.\d{2,4}\).*$/u, '')
+        .split(/\.\s+/)[0]
+        .trim();
       const st = setOf(g.kind);
       let title = st.label;
       if (finds.length === 1 && !obs.length) {
-        const firstLine = String(finds[0].text).split(/[:.\n]/)[0].trim();
-        if (firstLine && firstLine.length >= 6 && firstLine.length <= 64) title = firstLine;
+        const firstLine = cleanLegacyTitle(finds[0].text);
+        if (firstLine && firstLine.length >= 4 && firstLine.length <= 64) title = firstLine;
       } else if (obs.length && !finds.length) {
         title = obs.length === 1 ? obs[0].analyte : `${st.label} (${plural(obs.length, 'показник', 'показники', 'показників')})`;
       } else if (finds.length > 1) {
-        const firstHead = String(finds[0].text).split(/[:.\n]/)[0].trim();
-        title = (firstHead && firstHead.length >= 6 && firstHead.length <= 44) ? firstHead : `${st.label} (${plural(finds.length, 'запис', 'записи', 'записів')})`;
+        const firstHead = cleanLegacyTitle(finds[0].text);
+        title = (firstHead && firstHead.length >= 4 && firstHead.length <= 44) ? firstHead : `${st.label} (${plural(finds.length, 'запис', 'записи', 'записів')})`;
       }
 
       events.push({
@@ -526,7 +532,7 @@
     return buildFromPatientGraph(pkg, relMaps) || buildFromLegacyFacts(pkg, relMaps);
   }
 
-  // Smooth closed TimeSets ribbon path (Nguyen et al. 2015 + HematoBoard v1.0.0)
+  // Smooth closed TimeSets ribbon path (Nguyen et al. 2015 + HematoBoard v2.0)
   function buildSmoothRibbon(rawRows) {
     if (!rawRows.length) return '';
     const rows = rawRows.map(r => ({ ...r }));
