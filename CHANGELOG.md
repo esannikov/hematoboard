@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.1] - 2026-12-03
+
+### System
+
+- Added canonical **«Динаміка й тренди»** (`scripts/premium-ux/36-trends.js`, `46-trends.css`) projected directly from the Patient Graph (`clinical_history`), with unified 3-way «Перебіг» navigation (`TimeSets` · `Динаміка` · `Хронологія`), exact decimal preservation, SVG multi-point labels, compact circular vertical directional markers (`↑` / `↓`), symmetric two-column «Ключові зміни» cards, and consistent left-axis «Показати всі…» actions.
+- Upgraded the Overview leading hypothesis card (`20-overview.css`, `50-supports.js`, `50-supports.css`) with clean editorial typography, semantic confirmation status pills, a tactile «Для уточнення» callout with signature plum CTA, word-boundary citation chips with tabular year badges, and cross-case cache isolation.
+- Removed the redundant `Адаптивна | Лінійна` scale toggle from TimeSets and shortened the rail label to «Дані».
+
+### Verification
+
+- Full desktop, tablet and mobile Playwright QA passed for all 21 published Ukrainian cases with shell fingerprint `31808fcfbf3b…` (378 screenshots, 0 console errors, 0 horizontal overflow).
+- Public index, packages, QA receipts, shell assets and authenticity manifest are closed by exact SHA-256 (`clinician_accepted: false` preserved unchanged).
+
 ## [2.0] - 2026-12-02
 
 ### System

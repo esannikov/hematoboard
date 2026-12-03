@@ -32,7 +32,7 @@
   // Short bibliographic handle: organisation acronym + year when the title names one,
   // otherwise the first words of the title. Full title always stays available.
   const ORGS = [
-    [/American Society of Hematology/i, 'ASH'], [/International Myeloma Working Group/i, 'IMWG'],
+    [/\biwCLL\b/i, 'iwCLL'], [/American Society of Hematology/i, 'ASH'], [/International Myeloma Working Group/i, 'IMWG'],
     [/European Hematology Association/i, 'EHA'], [/European Society for Medical Oncology|\bESMO\b/, 'ESMO'],
     [/\bNCCN\b|National Comprehensive Cancer Network/, 'NCCN'], [/\(PDQ®?\)|\bPDQ\b/, 'NCI PDQ'],
     [/Society of Skeletal Radiology/i, 'SSR'], [/\bISUOG\b/, 'ISUOG'], [/\bWFNS\b/, 'WFNS'],
@@ -47,14 +47,39 @@
     return head + (year ? ', ' + year : '');
   }
 
+  const tlListeners = new Set();
+  let tlMode = new URLSearchParams(location.search).get('sub') === 'trends' ? 'trends' : 'timesets';
+  function getTimelineMode() { return tlMode; }
+  function setTimelineMode(mode) {
+    if (!['timesets', 'trends', 'journey'].includes(mode)) return;
+    tlMode = mode;
+    const on = new URLSearchParams(location.search).get('view') === 'timeline';
+    document.documentElement.classList.toggle('hbts-on', on && tlMode === 'timesets');
+    document.documentElement.classList.toggle('hbtr-on', on && tlMode === 'trends');
+    document.documentElement.classList.toggle('hbj-on', on && tlMode === 'journey');
+    tlListeners.forEach(fn => { try { fn(mode); } catch (e) { console.warn('[hb-ux]', e); } });
+  }
+  function onTimelineMode(fn) { tlListeners.add(fn); return () => tlListeners.delete(fn); }
+  function timelineSwitchHTML(active) {
+    return `<div class="hbj-switch" role="group" aria-label="Подання перебігу">
+      <button type="button" data-tl-mode="timesets" aria-pressed="${active === 'timesets'}">TimeSets</button>
+      <button type="button" data-tl-mode="trends" aria-pressed="${active === 'trends'}">Динаміка</button>
+      <button type="button" data-tl-mode="journey" aria-pressed="${active === 'journey'}">Хронологія</button>
+    </div>`;
+  }
+
   window.HBUX = {
     loadCase,
     shortCitation,
+    getTimelineMode,
+    setTimelineMode,
+    onTimelineMode,
+    timelineSwitchHTML,
     caseId: () => {
       const q = (new URLSearchParams(location.search).get('case') || '').trim().toLowerCase();
       if (/^case\d{3,}(?:-v\d+)?$/.test(q)) return q;
-      const h1 = (document.querySelector('.hb-case-strip h1')?.textContent || '').trim().toLowerCase();
-      if (/^case\d{3,}(?:-v\d+)?$/.test(h1)) return h1;
+      const h = (document.querySelector('.hb-case-strip h1, .hb-case-strip h2')?.textContent || '').trim().toLowerCase();
+      if (/^case\d{3,}(?:-v\d+)?$/.test(h)) return h;
       const sel = (document.querySelector('.hb-case-selector input')?.value || '').trim().toLowerCase();
       if (/^case\d{3,}(?:-v\d+)?$/.test(sel)) return sel;
       return '';
@@ -118,8 +143,7 @@
   const params = () => new URLSearchParams(location.search);
   const caseId = () => window.HBUX.caseId();
   const isTimeline = () => params().get('view') === 'timeline';
-  let curMode = 'calendar';
-  const mode = () => curMode;
+  const mode = () => window.HBUX.getTimelineMode();
 
   const load = id => { const d = window.HBUX.loadCase(id); return d ? d.clinical_history || null : null; };
 
@@ -202,41 +226,17 @@
 
     root.innerHTML = `<header class="hbj-head">
         <div><h2>Хронологія</h2><p>${esc(period)}${period ? ' · ' : ''}${plural(all.length, 'запис', 'записи', 'записів')}</p></div>
-        <div class="hbj-switch" role="group" aria-label="Подання історії">
-          <button type="button" data-mode="journey" aria-pressed="true">Хронологія</button>
-          <button type="button" data-mode="calendar" aria-pressed="false">TimeSets</button>
-        </div>
+        ${window.HBUX.timelineSwitchHTML('journey')}
       </header>
       <div class="hbj-filters" role="group" aria-label="Тип запису">${chips}</div>
       <div class="hbj-body">${body}</div>
       <p class="hbj-note">Суцільна точка — дата дослідження. Порожня — відомо лише дату документа (видачі чи реєстрації).</p>`;
   }
 
-  function calendarSwitch(ws) {
-    if (ws.querySelector('.hbj-back')) return;
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'hbj-back'; b.textContent = '← Хронологія';
-    b.addEventListener('click', () => { (curMode = 'journey'); sync(); window.scrollTo({ top: 0 }); });
-    ws.prepend(b);
-  }
+  function calendarSwitch() {}
 
-  function openRecord(id, date) {
+  function openRecord(id) {
     if (window.HBTimeSets) { window.HBTimeSets.openRecord(id); return; }
-    (curMode = 'calendar'); sync();
-    const tryClick = (n) => {
-      let btn = document.querySelector(`.hb-time-workspace .hb-time-event[data-event-id="${CSS.escape(id)}"]`);
-      if (!btn && date) {
-        const chip = document.querySelector(`.hb-time-workspace button[data-month="${date.slice(0, 7)}"]`);
-        if (chip && chip.getAttribute('aria-pressed') !== 'true') chip.click();
-      }
-      if (!btn) { if (n < 12) return setTimeout(() => tryClick(n + 1), 80); return; }
-      btn.click();
-      setTimeout(() => {
-        const detail = document.querySelector('.hb-time-workspace .mui-timeline__detail') || btn;
-        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
-    };
-    tryClick(0);
   }
 
   function sync() {
@@ -245,16 +245,20 @@
     const on = isTimeline() && ws;
     if (!on) { if (root) root.remove(); document.documentElement.classList.remove('hbj-on'); return; }
     const h = load(caseId());
-    if (!h || !(h.events || []).length) { if (root) root.remove(); document.documentElement.classList.remove('hbj-on'); return; }
-    calendarSwitch(ws);
+    if (!h || !(h.events || []).length) {
+      if (root) root.remove();
+      document.documentElement.classList.remove('hbj-on');
+      if (mode() === 'journey') window.HBUX.setTimelineMode('timesets');
+      return;
+    }
     if (!root) {
       root = document.createElement('section');
       root.id = 'hb-journey'; root.className = 'hbj';
       root.addEventListener('click', ev => {
         const t = ev.target.closest('button'); if (!t) return;
-        if (t.dataset.mode) { (curMode = t.dataset.mode); sync(); }
+        if (t.dataset.tlMode) { window.HBUX.setTimelineMode(t.dataset.tlMode); }
         else if (t.dataset.filter) { filter = t.dataset.filter; root.dataset.case = ''; sync(); }
-        else if (t.dataset.event) openRecord(t.dataset.event, t.dataset.date);
+        else if (t.dataset.event) openRecord(t.dataset.event);
       });
     }
     if (root.nextElementSibling !== ws) ws.parentNode.insertBefore(root, ws);
@@ -263,6 +267,8 @@
     if (root.dataset.case !== sig) { render(root, h); root.dataset.case = sig; }
     document.documentElement.classList.toggle('hbj-on', mode() === 'journey');
   }
+
+  window.HBUX.onTimelineMode(sync);
 
   let queued = false;
   const schedule = () => { if (queued) return; queued = true; setTimeout(() => { queued = false; sync(); }, 16); };
@@ -1026,17 +1032,7 @@
     }
 
     const period = m.dated.length ? `${fmtFull(m.dated[0].effDate)} — ${fmtFull(m.dated[m.dated.length - 1].effDate)}` : '';
-    const scaleBtns = m.gap ? `
-      <div class="hbts-scale" role="group" aria-label="Шкала часу">
-        <button type="button" data-scale="adaptive" aria-pressed="${state.scaleMode === 'adaptive'}">Адаптивна</button>
-        <button type="button" data-scale="linear" aria-pressed="${state.scaleMode === 'linear'}">Лінійна</button>
-      </div>` : '';
-
-    const viewSwitch = m.hasHistory ? `
-      <div class="hbj-switch" role="group" aria-label="Подання історії">
-        <button type="button" data-ts-switch="journey" aria-pressed="false">Хронологія</button>
-        <button type="button" data-ts-switch="calendar" aria-pressed="true">TimeSets</button>
-      </div>` : '';
+    const viewSwitch = window.HBUX?.timelineSwitchHTML ? window.HBUX.timelineSwitchHTML('timesets') : '';
 
     const setPills = activeSets.map(s => {
       const cnt = m.dated.filter(e => e.kind === s.id).length;
@@ -1078,7 +1074,6 @@
           <p>${esc(summaryParts.join(' · '))}</p>
         </div>
         <div class="hbts-controls">
-          ${scaleBtns}
           ${viewSwitch}
         </div>
       </header>
@@ -1087,19 +1082,13 @@
       ${undatedHTML}
       <p class="hbts-foot-hint">Натисніть на будь-яку подію на стрічці або капсулу без дати, щоб відкрити показники, клінічні описи й пов’язані гіпотези у бічній панелі.</p>`;
 
-    root.querySelectorAll('[data-scale]').forEach(b => b.addEventListener('click', () => {
-      state.scaleMode = b.dataset.scale;
-      renderTimeSets(root, m);
-      updateMapHighlight();
-    }));
     root.querySelectorAll('[data-set-filter]').forEach(el => el.addEventListener('click', () => {
       const k = el.dataset.setFilter;
       state.setFilter = state.setFilter === k ? null : k;
       updateMapHighlight();
     }));
-    root.querySelectorAll('[data-ts-switch="journey"]').forEach(b => b.addEventListener('click', () => {
-      const jBtn = document.querySelector('#hb-journey [data-mode="journey"]');
-      if (jBtn) jBtn.click();
+    root.querySelectorAll('[data-tl-mode]').forEach(b => b.addEventListener('click', () => {
+      window.HBUX?.setTimelineMode(b.dataset.tlMode);
     }));
     root.querySelectorAll('.hbts-ev').forEach(el => {
       el.addEventListener('mouseenter', () => { state.hoveredId = el.dataset.evId; updateGuide(state.hoveredId); });
@@ -1135,8 +1124,9 @@
     }
     if (!state.model) return;
 
-    const journeyActive = document.documentElement.classList.contains('hbj-on');
-    document.documentElement.classList.toggle('hbts-on', !journeyActive);
+    const activeMode = window.HBUX?.getTimelineMode ? window.HBUX.getTimelineMode() : 'timesets';
+    const isTS = activeMode === 'timesets';
+    document.documentElement.classList.toggle('hbts-on', isTS);
 
     if (!root) {
       root = document.createElement('section');
@@ -1146,11 +1136,13 @@
     if (root.parentNode !== ws.parentNode) {
       ws.parentNode.insertBefore(root, ws.nextSibling);
     }
-    if (!journeyActive && root.dataset.rendered !== cid) {
+    if (isTS && root.dataset.rendered !== cid) {
       renderTimeSets(root, state.model);
       root.dataset.rendered = cid;
     }
   }
+
+  window.HBUX?.onTimelineMode(sync);
 
   window.HBTimeSets = {
     openRecord: (eventId) => {
@@ -1174,9 +1166,1087 @@
   addEventListener('popstate', schedule);
   schedule();
 })();
+// HB UX FIX: «Динаміка» — канонічна, спокійна проєкція трендів Графа пацієнта (кров, парна візуалізація, NGS)
+(() => {
+  const MON = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const plural = (n, one, few, many) => {
+    const m10 = n % 10, m100 = n % 100;
+    return n + ' ' + (m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many);
+  };
+  const fmtDate = d => {
+    if (!d || !/^\d{4}-\d{2}-\d{2}/.test(d)) return 'Без дати';
+    const [y, m, day] = d.slice(0, 10).split('-').map(Number);
+    return `${day} ${MON[m - 1]} ${y}`;
+  };
+  const fmtDM = d => (!d || !/^\d{4}-\d{2}-\d{2}/.test(d)) ? '—' : `${d.slice(8, 10)}.${d.slice(5, 7)}`;
+  const fmtDMY = d => (!d || !/^\d{4}-\d{2}-\d{2}/.test(d)) ? '—' : `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
+  const parseNum = v => {
+    if (typeof v === 'number' && Number.isFinite(v)) return v;
+    if (typeof v !== 'string') return null;
+    const n = Number(v.trim().replace(/\s+/g, '').replace(',', '.'));
+    return Number.isFinite(n) ? n : null;
+  };
+  // Preserve exact clinical precision (never round 101.05 to 101.1)
+  const fmtNum = n => {
+    if (n === null || n === undefined || !Number.isFinite(n)) return '—';
+    const rounded = Math.round(n * 10000) / 10000;
+    return new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 4 }).format(rounded);
+  };
+  const fmtSigned = (n, unit) => {
+    if (n === null || !Number.isFinite(n)) return '—';
+    if (Math.abs(n) < 1e-9) return 'Без зміни';
+    const sign = n > 0 ? '+' : '−';
+    const u = unit === '%' ? 'в. п.' : (unit || '');
+    return `${sign}${fmtNum(Math.abs(n))}${u ? ' ' + u : ''}`;
+  };
+  const daysBetween = (a, b) => {
+    if (!a || !b || !/^\d{4}-\d{2}-\d{2}/.test(a) || !/^\d{4}-\d{2}-\d{2}/.test(b)) return null;
+    const ta = Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10));
+    const tb = Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10));
+    return Math.round((tb - ta) / 86400000);
+  };
+
+  const REGION_LABELS = {
+    neck: 'Шия',
+    retro: 'Заочеревинні',
+    pelvis: 'Таз',
+    groin: 'Пахвинні',
+    organ: 'Органи',
+  };
+
+  const params = () => new URLSearchParams(location.search);
+  const currentCase = () => (window.HBUX?.caseId ? window.HBUX.caseId() : (params().get('case') || '').toLowerCase());
+  const isTimeline = () => params().get('view') === 'timeline';
+
+  const state = {
+    caseKey: '',
+    model: null,
+    domain: 'summary', // 'summary' | 'labs' | 'imaging' | 'ngs'
+    labScope: 'serial', // 'serial' | 'out' | 'all'
+    labMethod: 'all',
+    labQuery: '',
+    imgFilter: 'all',
+  };
+
+  function methodOf(obs) {
+    const label = String(obs.analyte || '').toLowerCase();
+    const spec = String(obs.specimen_type || '').toLowerCase();
+    const rawM = String(obs.method || '').toLowerCase();
+    if (rawM.includes('мікроскоп') || rawM.includes('лейкоформул') || label.includes('мікроскопія') || label.includes('паличкоядерн') || label.includes('сегментоядерн') || label.includes('лейколізу') || label.includes('бласт')) {
+      return { key: 'smear', label: 'Мікроскопія' };
+    }
+    if (rawM.includes('ручн') || label.includes('ручний метод') || label.includes('ручного підрахунку') || label.includes('у проміле')) {
+      return { key: 'platelets', label: 'Ручний підрахунок' };
+    }
+    if (label.includes('шоє') || label.includes('шое') || label.includes('панченков')) {
+      return { key: 'esr', label: 'ШОЕ' };
+    }
+    if (spec.includes('urine') || label.includes('сечі') || label.includes('сеча')) {
+      return { key: 'urine', label: 'Сеча' };
+    }
+    if (rawM.includes('електрофорез') || label.includes('електрофорез') || label.includes('білкові фракц')) {
+      return { key: 'electrophoresis', label: 'Електрофорез' };
+    }
+    return { key: 'cbc', label: 'Аналізатор / БХ' };
+  }
+
+  function parseRefBounds(refObj) {
+    if (!refObj || typeof refObj !== 'object') return null;
+    const lo = parseNum(refObj.low);
+    const hi = parseNum(refObj.high);
+    if (lo !== null && hi !== null && lo <= hi) return { lo, hi, text: refObj.text || `${fmtNum(lo)}–${fmtNum(hi)}` };
+    const txt = String(refObj.text || '');
+    const m = txt.match(/(\d+(?:[.,]\d+)?)\s*[–—-]\s*(\d+(?:[.,]\d+)?)/);
+    if (m) {
+      const a = parseNum(m[1]), b = parseNum(m[2]);
+      if (a !== null && b !== null && a <= b) return { lo: a, hi: b, text: txt };
+    }
+    return txt ? { lo: null, hi: null, text: txt } : null;
+  }
+
+  function evalRangeChange(firstVal, lastVal, ref) {
+    if (firstVal === null || lastVal === null || !ref || ref.lo === null || ref.hi === null) return null;
+    if (Math.abs(lastVal - firstVal) < 1e-9) return null;
+    const side = v => (v < ref.lo ? -1 : v > ref.hi ? 1 : 0);
+    const oldS = side(firstVal), newS = side(lastVal);
+    if (!oldS && !newS) return null;
+    if (!oldS) return { tone: 'warn', label: 'Вийшов за межі' };
+    if (!newS) return { tone: 'return', label: 'У межах' };
+    if (oldS !== newS) return { tone: 'warn', label: 'За іншою межею' };
+    if (newS * (lastVal - firstVal) > 0) return { tone: 'warn', label: 'Далі від межі' };
+    return { tone: 'near', label: 'Ближче до межі' };
+  }
+
+  function valueStatus(val, ref) {
+    if (val === null || !ref || ref.lo === null || ref.hi === null) return '';
+    if (val < ref.lo) return 'нижче';
+    if (val > ref.hi) return 'вище';
+    return 'у межах';
+  }
+
+  // Group by concept_code when present (merges e.g. «Кальцій» + «Кальцій заг.»),
+  // while strictly preserving unit + method + specimen boundaries!
+  function canonicalGroupKey(obs) {
+    const cc = String(obs.concept_code || '').trim().toUpperCase();
+    const aKey = String(obs.analyte_key || obs.analyte || '').trim().toLowerCase();
+    const base = cc || aKey;
+    const unit = String(obs.canonical_unit || obs.unit || '').trim().toLowerCase();
+    const meth = methodOf(obs).key;
+    const spec = String(obs.specimen_type || '').trim().toLowerCase();
+    return `${base}||${unit}||${meth}||${spec}`;
+  }
+
+  function clinicalPriority(series) {
+    const k = series.label.toLowerCase();
+    const rc = series.rangeChange?.tone;
+    let score = 0;
+    if (series.points.length >= 2) score += 20;
+    if (rc === 'warn') score += 50;
+    else if (rc === 'near') score += 25;
+    else if (rc === 'return') score += 20;
+    if (/лейкоцити|\bwbc\b/.test(k)) score += 45;
+    else if (/лімфоцити.*абсол|абсол.*лімфоцит|\balc\b/.test(k)) score += 44;
+    else if (/тромбоцити.*аналізатор|^тромбоцити(\s|\(|$)/.test(k)) score += 42;
+    else if (/тромбоцити.*ручн/.test(k)) score += 41;
+    else if (/гемоглобін|\bhb\b|\bhgb\b/.test(k)) score += 38;
+    else if (/нейтрофіли.*абсол/.test(k)) score += 34;
+    else if (/креатинін|кальцій|білок|м-градієнт|лдг|феритин|альбумін|с-реактив|шоє|шое/.test(k)) score += 26;
+    if (series.relDelta !== null && Math.abs(series.relDelta) >= 0.2) score += 15;
+    return score;
+  }
+
+  function buildLabModel(pkg) {
+    const h = pkg?.clinical_history;
+    const obsList = (h && Array.isArray(h.observations)) ? h.observations : [];
+    const evMap = new Map((h?.events || []).map(e => [e.id, e]));
+    const groups = new Map();
+
+    for (const o of obsList) {
+      const num = parseNum(o.value_number !== undefined && o.value_number !== null ? o.value_number : o.value_text);
+      if (num === null) continue;
+      const ev = evMap.get(o.event_id);
+      if (ev && ev.event_kind === 'imaging_study') continue;
+
+      const cd = o.clinical_date || {};
+      const date = cd.date || ev?.date || null;
+      if (!date) continue;
+
+      const gKey = canonicalGroupKey(o);
+      const meth = methodOf(o);
+      const ref = parseRefBounds(o.reference);
+      if (!groups.has(gKey)) {
+        groups.set(gKey, {
+          id: 'tr-' + groups.size,
+          key: gKey,
+          label: o.analyte || o.analyte_key || 'Показник',
+          unit: o.unit || o.canonical_unit || '',
+          method: meth,
+          ref,
+          points: [],
+        });
+      }
+      const g = groups.get(gKey);
+      if (!g.ref && ref) g.ref = ref;
+      // Preserve clean exact numeric display
+      const rawTxt = typeof o.value_text === 'string' && /^\d+(?:[.,]\d+)?$/.test(o.value_text.trim())
+        ? o.value_text.trim().replace('.', ',')
+        : fmtNum(num);
+      g.points.push({
+        date,
+        dateKind: cd.label || (cd.is_collection ? 'забір' : ''),
+        isCollection: Boolean(cd.is_collection),
+        value: num,
+        valueText: rawTxt,
+        eventId: o.event_id || null,
+        eventTitle: ev?.literal || '',
+        pages: o.pages || ev?.pages || [],
+        status: valueStatus(num, ref || g.ref),
+        refText: ref?.text || '',
+        sourceLocator: o.source_locator || '',
+      });
+    }
+
+    const allSeries = [];
+    for (const g of groups.values()) {
+      g.points.sort((a, b) => a.date.localeCompare(b.date));
+      const dedup = [];
+      for (const p of g.points) {
+        const prev = dedup[dedup.length - 1];
+        if (prev && prev.date === p.date && Math.abs(prev.value - p.value) < 1e-9) continue;
+        dedup.push(p);
+      }
+      g.points = dedup;
+      const distinctDates = new Set(g.points.map(p => p.date));
+      g.isSerial = distinctDates.size >= 2;
+      g.first = g.points[0] || null;
+      g.last = g.points[g.points.length - 1] || null;
+      g.delta = g.isSerial ? (g.last.value - g.first.value) : null;
+      g.relDelta = (g.isSerial && Math.abs(g.first.value) > 1e-9) ? (g.delta / Math.abs(g.first.value)) : null;
+      g.rangeChange = g.isSerial ? evalRangeChange(g.first.value, g.last.value, g.ref) : null;
+      g.outAny = g.points.some(p => p.status === 'вище' || p.status === 'нижче');
+      g.priority = clinicalPriority(g);
+      allSeries.push(g);
+    }
+
+    const serial = allSeries.filter(s => s.isSerial).sort((a, b) => b.priority - a.priority || a.label.localeCompare(b.label, 'uk'));
+    const single = allSeries.filter(s => !s.isSerial).sort((a, b) => b.priority - a.priority || a.label.localeCompare(b.label, 'uk'));
+    const dates = [...new Set(allSeries.flatMap(s => s.points.map(p => p.date)))].sort();
+    const sharedTwoDates = dates.length === 2 ? dates : null;
+
+    return { all: [...serial, ...single], serial, single, dates, sharedTwoDates };
+  }
+
+  function buildCaseTrendsModel(pkg) {
+    const h = pkg?.clinical_history || {};
+    const labs = buildLabModel(pkg);
+    const imaging = h.imaging_comparisons || null;
+    const molecular = h.molecular_profile || null;
+    const notes = Array.isArray(h.dynamics_notes) ? h.dynamics_notes : [];
+    const hasLabs = labs.serial.length > 0;
+    const hasImg = Boolean(imaging && (imaging.rows || []).length);
+    const hasMol = Boolean(molecular && (molecular.findings || []).length);
+    const domainCount = [hasLabs, hasImg, hasMol].filter(Boolean).length;
+    return { labs, imaging, molecular, notes, hasLabs, hasImg, hasMol, domainCount, hasAny: domainCount > 0 };
+  }
+
+  function niceCeiling(vals) {
+    const nums = vals.filter(v => typeof v === 'number' && Number.isFinite(v) && v >= 0);
+    const top = Math.max(0, ...nums) * 1.08;
+    if (!top) return 1;
+    const mag = Math.pow(10, Math.floor(Math.log10(top)));
+    return Math.ceil((top / mag) * 4) / 4 * mag;
+  }
+
+  function renderTwoPointBars(s, maxVal, full) {
+    if (!s.isSerial || s.points.length < 2) return '<span class="hbtr-one-pt">1 вимір</span>';
+    const pts = [s.first, s.last];
+    const max = maxVal || niceCeiling([...pts.map(p => p.value), s.ref?.lo, s.ref?.hi]);
+    const pct = v => `${Math.max(0, Math.min(100, (100 * v) / max)).toFixed(2)}%`;
+    const refBand = (s.ref && s.ref.lo !== null && s.ref.hi !== null)
+      ? `<i class="hbtr-ref-band${s.ref.hi === s.ref.lo ? ' is-limit' : ''}" style="left:${pct(s.ref.lo)};width:${pct(Math.max(0, s.ref.hi - s.ref.lo))}" title="Референс: ${esc(s.ref.text)}"></i>`
+      : '';
+    const lanes = pts.map((p, idx) => {
+      const cls = idx === 0 ? 'is-first' : 'is-last';
+      const out = p.status === 'вище' || p.status === 'нижче';
+      const clickAttr = p.eventId ? ` data-open-ev="${esc(p.eventId)}" role="button" tabindex="0"` : '';
+      return `<div class="hbtr-lane ${cls}${out ? ' is-out' : ''}"${clickAttr}>
+        ${full ? `<time datetime="${esc(p.date)}" title="${esc(fmtDate(p.date))}">${esc(fmtDM(p.date))}</time><b class="hbtr-lane-val">${esc(p.valueText)}</b>` : ''}
+        <span class="hbtr-track" aria-hidden="true">${refBand}<i class="hbtr-fill${p.value === 0 ? ' is-zero' : ''}" style="width:${pct(p.value)}"></i></span>
+      </div>`;
+    }).join('');
+    const scale = full ? `<div class="hbtr-scale"><span>0</span><span>${esc(fmtNum(max))} ${esc(s.unit)}</span></div>` : '';
+    return `<div class="hbtr-pair ${full ? 'is-wide' : 'is-compact'}">${lanes}${scale}</div>`;
+  }
+
+  function renderSparklineSVG(s, full) {
+    const pts = s.points;
+    if (pts.length < 2) return '<span class="hbtr-one-pt">1 вимір</span>';
+    if (pts.length === 2) return renderTwoPointBars(s, null, full);
+
+    const W = full ? 340 : 120;
+    const H = full ? 112 : 30;
+    const padX = full ? 26 : 6;
+    const padTop = full ? 22 : 5;
+    const padBot = full ? 24 : 5;
+    const vals = pts.map(p => p.value);
+    const refVals = (s.ref && s.ref.lo !== null && s.ref.hi !== null) ? [s.ref.lo, s.ref.hi] : [];
+    const minV = Math.min(0, ...vals, ...refVals);
+    const maxV = niceCeiling([...vals, ...refVals]);
+    const spanV = Math.max(1e-6, maxV - minV);
+    const times = pts.map(p => Date.UTC(+p.date.slice(0, 4), +p.date.slice(5, 7) - 1, +p.date.slice(8, 10)));
+    const minT = times[0], maxT = times[times.length - 1];
+    const spanT = Math.max(1, maxT - minT);
+
+    const xOf = t => padX + ((t - minT) / spanT) * (W - 2 * padX);
+    const yOf = v => H - padBot - ((v - minV) / spanV) * (H - padTop - padBot);
+
+    let refRect = '';
+    if (s.ref && s.ref.lo !== null && s.ref.hi !== null) {
+      const yTop = yOf(s.ref.hi), yBot = yOf(s.ref.lo);
+      refRect = `<rect x="${padX - 6}" y="${yTop.toFixed(1)}" width="${W - 2 * padX + 12}" height="${Math.max(2, yBot - yTop).toFixed(1)}" rx="3" fill="#d8efe4" fill-opacity="0.6"/>`;
+    }
+    const coords = pts.map((p, i) => [xOf(times[i]), yOf(p.value), p, i]);
+    const pathD = coords.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+    // Choose which point labels to show on full chart so labels never collide
+    const labeled = new Set();
+    if (full) {
+      if (coords.length <= 6) {
+        coords.forEach(([, , , i]) => labeled.add(i));
+      } else {
+        labeled.add(0);
+        labeled.add(coords.length - 1);
+        let maxI = 0, minI = 0;
+        vals.forEach((v, i) => { if (v > vals[maxI]) maxI = i; if (v < vals[minI]) minI = i; });
+        labeled.add(maxI); labeled.add(minI);
+      }
+    }
+
+    const baseAxis = full ? `<line x1="${padX - 6}" y1="${H - padBot}" x2="${W - padX + 6}" y2="${H - padBot}" stroke="#e4dfee" stroke-width="1"/>` : '';
+
+    const pointMarkup = coords.map(([x, y, p, i]) => {
+      const out = p.status === 'вище' || p.status === 'нижче';
+      const fill = out ? '#9f1239' : '#523185';
+      const evAttr = p.eventId ? ` data-open-ev="${esc(p.eventId)}" class="hbtr-dot is-click"` : ' class="hbtr-dot"';
+      const anchor = i === 0 ? 'start' : (i === coords.length - 1 ? 'end' : 'middle');
+      const lx = i === 0 ? Math.max(4, x - 2) : (i === coords.length - 1 ? Math.min(W - 4, x + 2) : x);
+      const valLbl = full && labeled.has(i)
+        ? `<text x="${lx.toFixed(1)}" y="${Math.max(12, y - 10).toFixed(1)}" text-anchor="${anchor}" fill="${out ? '#9f1239' : '#261e36'}" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-size="10.5" font-weight="700">${esc(p.valueText)}</text>`
+        : '';
+      const dateLbl = full && labeled.has(i)
+        ? `<line x1="${x.toFixed(1)}" y1="${(y + 4).toFixed(1)}" x2="${x.toFixed(1)}" y2="${H - padBot}" stroke="#ece8f4" stroke-dasharray="2 2"/>
+           <text x="${lx.toFixed(1)}" y="${H - 7}" text-anchor="${anchor}" fill="#766f82" font-size="9.5" font-weight="550">${esc(fmtDM(p.date))}</text>`
+        : '';
+      return `${dateLbl}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${full ? 4.2 : 2.5}" fill="${fill}" stroke="#fff" stroke-width="1.5"${evAttr}><title>${esc(fmtDate(p.date))}: ${esc(p.valueText)} ${esc(s.unit)}</title></circle>${valLbl}`;
+    }).join('');
+
+    return `<div class="hbtr-spark ${full ? 'is-wide' : 'is-compact'}">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Тренд ${esc(s.label)}">${refRect}${baseAxis}<path d="${pathD}" fill="none" stroke="#6750a4" stroke-width="${full ? 2 : 1.5}" stroke-linejoin="round" stroke-linecap="round"/>${pointMarkup}</svg>
+    </div>`;
+  }
+
+  function trendArrowSVG(dir) {
+    if (dir === 'up') {
+      return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3.5"/><path d="M4.5 7L8 3.5L11.5 7"/></svg>';
+    }
+    if (dir === 'down') {
+      return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3V12.5"/><path d="M4.5 9L8 12.5L11.5 9"/></svg>';
+    }
+    return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><path d="M4 8H12"/></svg>';
+  }
+
+  function renderDeltaCell(s) {
+    if (!s.isSerial) return '<span class="hbtr-delta is-quiet">1 вимір</span>';
+    const up = s.delta > 1e-9, down = s.delta < -1e-9;
+    const dir = up ? 'up' : down ? 'down' : 'flat';
+    const toneCls = s.rangeChange?.tone === 'return' ? 'is-return' : `is-${dir}`;
+    const arrow = `<span class="hbtr-dir-ico ${toneCls}" aria-hidden="true">${trendArrowSVG(dir)}</span>`;
+    const badge = s.rangeChange ? `<span class="hbtr-badge is-${s.rangeChange.tone}">${esc(s.rangeChange.label)}</span>` : '';
+    return `<span class="hbtr-delta${dir === 'flat' ? ' is-quiet' : ''}">
+      <span class="hbtr-delta-val ${toneCls}">${arrow}<span>${esc(fmtSigned(s.delta, s.unit))}</span></span>
+      ${badge}
+    </span>`;
+  }
+
+  function buildFeaturedGroups(serial) {
+    const find = rx => serial.find(s => rx.test(s.label.toLowerCase()));
+    const wbc = find(/лейкоцити|\bwbc\b/);
+    const lym = find(/лімфоцити.*абсол|абсол.*лімфоцит/);
+    const pltA = find(/тромбоцити.*аналізатор/);
+    const pltM = find(/тромбоцити.*ручн/);
+    const hgb = find(/гемоглобін|\bhb\b|\bhgb\b/);
+    const neut = find(/нейтрофіли.*абсол/);
+
+    const groups = [];
+    const used = new Set();
+    if (wbc && lym) {
+      const ceil = niceCeiling([wbc.first.value, wbc.last.value, lym.first.value, lym.last.value, wbc.ref?.hi, lym.ref?.hi]);
+      groups.push({ title: 'Лейкоцити й лімфоцити', note: 'Спільна шкала', items: [wbc, lym], sharedMax: ceil });
+      used.add(wbc.id); used.add(lym.id);
+    }
+    if (pltA && pltM) {
+      const ceil = niceCeiling([pltA.first.value, pltA.last.value, pltM.first.value, pltM.last.value, pltA.ref?.hi, pltM.ref?.hi]);
+      groups.push({ title: 'Тромбоцити · два методи', note: 'Спільна шкала; методи окремо', items: [pltA, pltM], sharedMax: ceil });
+      used.add(pltA.id); used.add(pltM.id);
+    }
+    if (hgb && neut && !used.has(hgb.id) && !used.has(neut.id)) {
+      groups.push({ title: 'Гемоглобін і нейтрофіли', note: 'Власна шкала', items: [hgb, neut], sharedMax: null });
+      used.add(hgb.id); used.add(neut.id);
+    }
+
+    if (!groups.length && serial.length) {
+      return [{ title: 'Ключові серійні показники', note: 'Показники з найбільшим клінічним зсувом', items: serial.slice(0, 6), sharedMax: null, flatGrid: true }];
+    }
+    return groups;
+  }
+
+  function renderDomainBar(m) {
+    if (m.domainCount < 2) return '';
+    const tabs = [
+      ['summary', 'Огляд змін', null],
+      ...(m.hasLabs ? [['labs', 'Кров', m.labs.serial.length]] : []),
+      ...(m.hasImg ? [['imaging', 'КТ', m.imaging.rows.length]] : []),
+      ...(m.hasMol ? [['ngs', 'NGS', m.molecular.findings.length]] : []),
+    ];
+    return `<nav class="hbtr-domain-nav" role="tablist" aria-label="Розділи динаміки">
+      ${tabs.map(([k, l, cnt]) => `<button type="button" role="tab" class="hbtr-dtab${state.domain === k ? ' is-on' : ''}" data-domain="${k}" aria-selected="${state.domain === k}">${esc(l)}${cnt !== null ? `<b>${cnt}</b>` : ''}</button>`).join('')}
+    </nav>`;
+  }
+
+  function renderFocusSection(m) {
+    const allWarns = m.labs.serial.filter(s => s.rangeChange?.tone === 'warn');
+    const warns = allWarns.slice(0, 4);
+    const img = m.imaging;
+    const hasImg = m.hasImg;
+    if (!warns.length && !hasImg) return '';
+
+    let bloodCol = '';
+    if (warns.length) {
+      const ld = m.labs.dates || [];
+      const labSpan = ld.length >= 2 ? `${fmtDMY(ld[0])} → ${fmtDMY(ld[ld.length - 1])}` : (ld[0] ? fmtDMY(ld[0]) : '');
+      const outCount = m.labs.all.filter(s => s.outAny).length;
+      bloodCol = `
+        <article class="hbtr-focus-col is-blood">
+          <div class="hbtr-fcard-head">
+            <span class="hbtr-fcard-eyebrow"><i aria-hidden="true"></i>Кров · динаміка</span>
+            ${labSpan ? `<span class="hbtr-fcard-dates">${esc(labSpan)}</span>` : ''}
+          </div>
+          <div class="hbtr-fcard-kpi">
+            <strong>${allWarns.length} із ${m.labs.serial.length}</strong>
+            <span>серійних показників зі зсувом поза референс</span>
+          </div>
+          <ul class="hbtr-focus-list">${warns.map(s => {
+            const up = s.delta > 1e-9, down = s.delta < -1e-9;
+            const dir = up ? 'up' : down ? 'down' : 'flat';
+            const dirLabel = up ? 'підвищення' : down ? 'зниження' : 'без зміни';
+            const badge = s.rangeChange ? `<span class="hbtr-badge is-${s.rangeChange.tone}">${esc(s.rangeChange.label)}</span>` : '';
+            return `
+            <li>
+              <button type="button" class="hbtr-fitem" data-jump-row="${esc(s.id)}">
+                <span class="hbtr-fitem-ico is-${dir}" title="${dirLabel}" aria-hidden="true">${trendArrowSVG(dir)}</span>
+                <span class="hbtr-fitem-left">
+                  <span class="hbtr-fitem-name">${esc(s.label)}</span>
+                  <span class="hbtr-fitem-traj">
+                    <span class="hbtr-fitem-from">${esc(s.first.valueText)}</span>
+                    <span class="hbtr-fitem-arr" aria-hidden="true">→</span>
+                    <b class="hbtr-fitem-to">${esc(s.last.valueText)}</b>
+                    ${s.unit ? `<small>${esc(s.unit)}</small>` : ''}
+                  </span>
+                </span>
+                <span class="hbtr-fitem-right">
+                  <span class="hbtr-fitem-delta is-${dir}"><i aria-hidden="true">${trendArrowSVG(dir)}</i><span>${esc(fmtSigned(s.delta, s.unit))}</span></span>
+                  ${badge}
+                </span>
+              </button>
+            </li>`;
+          }).join('')}
+          </ul>
+          <div class="hbtr-fcard-foot">
+            <button type="button" class="hbtr-fcard-cta" data-open-all-labs="1">Показати всі ${m.labs.all.length} →</button>
+            ${outCount ? `<button type="button" class="hbtr-fcard-pill" data-jump-labs-out="1">${outCount} поза референсом</button>` : ''}
+          </div>
+        </article>`;
+    }
+
+    let imgCol = '';
+    if (hasImg) {
+      const matched = img.rows.filter(r => r.state !== 'conflict' && Array.isArray(r.delta));
+      const growth = matched.filter(r => r.delta.some(v => (parseNum(v) || 0) > 0)).length;
+      const conflicts = img.rows.filter(r => r.state === 'conflict').length;
+      const d0 = img.dates?.[0], d1 = img.dates?.[1];
+      const imgSpan = d0 && d1 ? `${fmtDMY(d0)} → ${fmtDMY(d1)}` : '';
+      const topRows = [...matched]
+        .sort((a, b) => Math.max(...b.delta.map(v => parseNum(v) || 0)) - Math.max(...a.delta.map(v => parseNum(v) || 0)))
+        .slice(0, 4);
+      const topListHTML = topRows.length ? `
+        <ul class="hbtr-focus-list">${topRows.map(r => {
+          const regLbl = REGION_LABELS[r.region] || '';
+          const dVals = (r.delta || []).map(v => parseNum(v) || 0);
+          const dir = dVals.some(v => v > 0) ? 'up' : dVals.some(v => v < 0) ? 'down' : 'flat';
+          const dirLabel = dir === 'up' ? 'збільшення' : dir === 'down' ? 'зменшення' : 'без зміни';
+          return `
+          <li>
+            <button type="button" class="hbtr-fitem" data-jump-row="img-${esc(r.id)}">
+              <span class="hbtr-fitem-ico is-${dir}" title="${dirLabel}" aria-hidden="true">${trendArrowSVG(dir)}</span>
+              <span class="hbtr-fitem-left">
+                <span class="hbtr-fitem-name">${esc(r.label)}</span>
+                <span class="hbtr-fitem-traj">
+                  <span class="hbtr-fitem-from">${esc((r.baseline_report || []).join(' × '))}</span>
+                  <span class="hbtr-fitem-arr" aria-hidden="true">→</span>
+                  <b class="hbtr-fitem-to">${esc((r.followup_report || []).join(' × '))}</b>
+                  <small>мм</small>
+                </span>
+              </span>
+              <span class="hbtr-fitem-right">
+                <span class="hbtr-fitem-delta is-${dir}"><i aria-hidden="true">${trendArrowSVG(dir)}</i><span>${esc(r.delta.map(x => (parseNum(x) > 0 ? '+' : '') + x).join(' / '))} мм</span></span>
+                ${regLbl ? `<span class="hbtr-badge is-region">${esc(regLbl)}</span>` : ''}
+              </span>
+            </button>
+          </li>`;
+        }).join('')}
+        </ul>` : '';
+      imgCol = `
+        <article class="hbtr-focus-col is-img">
+          <div class="hbtr-fcard-head">
+            <span class="hbtr-fcard-eyebrow"><i aria-hidden="true"></i>КТ · парна динаміка</span>
+            ${imgSpan ? `<span class="hbtr-fcard-dates">${esc(imgSpan)}</span>` : ''}
+          </div>
+          <div class="hbtr-fcard-kpi">
+            <strong>${growth} із ${matched.length}</strong>
+            <span>зіставних ділянок зі збільшенням</span>
+          </div>
+          ${topListHTML}
+          <div class="hbtr-fcard-foot">
+            <button type="button" class="hbtr-fcard-cta" data-domain="imaging">Показати всі ${img.rows.length} ділянок →</button>
+            ${conflicts ? `<button type="button" class="hbtr-focus-warn" data-jump-img-conflicts="1">${plural(conflicts, 'пара на звірку', 'пари на звірку', 'пар на звірку')}</button>` : ''}
+          </div>
+        </article>`;
+    }
+
+    return `<section class="hbtr-focus" aria-labelledby="hbtr-focus-h">
+      <div class="hbtr-focus-head">
+        <h3 id="hbtr-focus-h">Ключові зміни</h3>
+        <p>Зіставлення за датами бланків; клінічне прогресування чи відповідь визначає лікар.</p>
+      </div>
+      <div class="hbtr-focus-grid">${bloodCol}${imgCol}</div>
+    </section>`;
+  }
+
+  function renderFeaturedLabs(m, showAllLink) {
+    const { serial, dates } = m.labs;
+    if (!serial.length) return '';
+    const period = dates.length >= 2
+      ? `${fmtDate(dates[0])} → ${fmtDate(dates[dates.length - 1])}${daysBetween(dates[0], dates[dates.length - 1]) ? ` · ${daysBetween(dates[0], dates[dates.length - 1])} днів` : ''}`
+      : (dates[0] ? fmtDate(dates[0]) : '');
+    const featuredGroups = buildFeaturedGroups(serial);
+    const shownCount = featuredGroups.reduce((acc, g) => acc + g.items.length, 0);
+    const subMeta = [
+      period,
+      showAllLink && shownCount < m.labs.all.length ? `показано ${shownCount} ключових із ${m.labs.all.length}` : '',
+    ].filter(Boolean).join(' · ');
+    return `<section class="hbtr-section" aria-labelledby="hbtr-hero-h">
+      <div class="hbtr-sec-head">
+        <div class="hbtr-sec-title-wrap">
+          <div class="hbtr-sec-title-row">
+            <h3 id="hbtr-hero-h">Головні показники крові</h3>
+            ${showAllLink ? `<button type="button" class="hbtr-more-btn" data-open-all-labs="1">Показати всі ${m.labs.all.length} →</button>` : ''}
+          </div>
+          <p>${esc(subMeta)}</p>
+        </div>
+        <div class="hbtr-sec-right">
+          <div class="hbtr-legend" aria-hidden="true">
+            <span><i class="is-first"></i>Перший</span>
+            <span><i class="is-last"></i>Останній</span>
+            <span><i class="is-ref"></i>Референс</span>
+          </div>
+        </div>
+      </div>
+      <div class="hbtr-hero${featuredGroups[0].flatGrid ? ' is-flat' : ''}">
+        ${featuredGroups.map(g => `
+          <section class="hbtr-group">
+            <div class="hbtr-group-head"><h4>${esc(g.title)}</h4><span>${esc(g.note)}</span></div>
+            <div class="hbtr-group-cards">
+              ${g.items.map(s => `
+                <article class="hbtr-card">
+                  <div class="hbtr-card-top">
+                    <h5><button type="button" class="hbtr-jump" data-jump-row="${esc(s.id)}">${esc(s.label)}</button></h5>
+                    <p class="hbtr-card-meta">${esc(s.unit)}${s.ref?.text ? ` · Реф. ${esc(s.ref.text)}` : ''}</p>
+                  </div>
+                  ${s.points.length === 2 ? renderTwoPointBars(s, g.sharedMax, true) : renderSparklineSVG(s, true)}
+                  <div class="hbtr-card-foot">${renderDeltaCell(s)}</div>
+                </article>`).join('')}
+            </div>
+          </section>`).join('')}
+      </div>
+    </section>`;
+  }
+
+  function renderLabsTableSection(m) {
+    const { serial, single, all, sharedTwoDates } = m.labs;
+    if (!all.length) return '';
+
+    const outCount = all.filter(s => s.outAny).length;
+    const scopeChips = [
+      ['serial', 'Серійні', serial.length],
+      ['out', 'Поза референсом', outCount],
+      ['all', 'Усі', all.length],
+    ].map(([k, l, n]) =>
+      `<button type="button" class="hbj-chip${state.labScope === k ? ' is-on' : ''}" data-lab-scope="${k}" aria-pressed="${state.labScope === k}">${esc(l)}<b>${n}</b></button>`
+    ).join('');
+
+    const methCounts = {};
+    for (const s of all) methCounts[s.method.key] = (methCounts[s.method.key] || 0) + 1;
+    const methOpts = [
+      ['all', 'Усі методи'],
+      ...Object.entries({ cbc: 'Аналізатор / БХ', smear: 'Мікроскопія', platelets: 'Ручний підрахунок', esr: 'ШОЕ', urine: 'Сеча', electrophoresis: 'Електрофорез' })
+        .filter(([k]) => methCounts[k])
+        .map(([k, l]) => [k, `${l} (${methCounts[k]})`]),
+      ...(single.length ? [['single', `Лише одна дата (${single.length})`]] : []),
+    ];
+    const methodSelect = methOpts.length > 2
+      ? `<select class="hbtr-select" aria-label="Метод дослідження">${methOpts.map(([k, l]) => `<option value="${k}"${state.labMethod === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`
+      : '';
+
+    const col1 = sharedTwoDates ? fmtDMY(sharedTwoDates[0]) : 'Перший';
+    const col2 = sharedTwoDates ? fmtDMY(sharedTwoDates[1]) : 'Останній';
+
+    const rowsHTML = all.map(s => {
+      const fOut = s.first.status === 'вище' || s.first.status === 'нижче';
+      const lOut = s.isSerial && (s.last.status === 'вище' || s.last.status === 'нижче');
+      const fDir = s.first.status === 'вище' ? '↑' : s.first.status === 'нижче' ? '↓' : '';
+      const lDir = s.isSerial ? (s.last.status === 'вище' ? '↑' : s.last.status === 'нижче' ? '↓' : '') : '';
+      const ptsDetail = s.points.map(p => `
+        <li>
+          <time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>
+          <b>${esc(p.valueText)} ${esc(s.unit)}</b>
+          ${p.status ? `<span class="hbtr-pt-st${p.status !== 'у межах' ? ' is-out' : ''}">${esc(p.status)}</span>` : ''}
+          ${p.sourceLocator ? `<small>${esc(p.sourceLocator)}</small>` : ''}
+          ${p.eventId ? `<button type="button" class="hbtr-open-ev" data-open-ev="${esc(p.eventId)}">Бланк →</button>` : ''}
+        </li>`).join('');
+      return `<details class="hbtr-row" id="${esc(s.id)}" data-method="${esc(s.method.key)}" data-serial="${s.isSerial ? '1' : '0'}" data-out="${s.outAny ? '1' : '0'}" data-search="${esc((s.label + ' ' + s.method.label + ' ' + s.unit).toLowerCase())}">
+        <summary>
+          <span class="hbtr-r-name"><strong>${esc(s.label)}</strong><small>${esc(s.method.label)} · ${esc(s.unit || '—')}${s.ref?.text ? ` · реф. ${esc(s.ref.text)}` : ''}</small></span>
+          <span class="hbtr-r-val${fOut ? ' is-out' : ''}"><b>${esc(s.first.valueText)}${fDir ? `<i>${fDir}</i>` : ''}</b>${!sharedTwoDates ? `<small class="hbtr-r-date">${esc(fmtDM(s.first.date))}</small>` : ''}</span>
+          <span class="hbtr-r-val${lOut ? ' is-out' : ''}">${s.isSerial ? `<b>${esc(s.last.valueText)}${lDir ? `<i>${lDir}</i>` : ''}</b>${!sharedTwoDates ? `<small class="hbtr-r-date">${esc(fmtDM(s.last.date))}</small>` : ''}` : '<span class="hbtr-miss">—</span>'}</span>
+          <span class="hbtr-r-delta">${renderDeltaCell(s)}</span>
+          <span class="hbtr-r-plot">${s.points.length === 2 ? renderTwoPointBars(s, null, false) : renderSparklineSVG(s, false)}</span>
+        </summary>
+        <div class="hbtr-row-detail">
+          ${s.isSerial ? `<div class="hbtr-row-detail-plot">${s.points.length === 2 ? renderTwoPointBars(s, null, true) : renderSparklineSVG(s, true)}</div>` : ''}
+          <ul class="hbtr-pt-list">${ptsDetail}</ul>
+        </div>
+      </details>`;
+    }).join('');
+
+    const notesHTML = m.notes.length ? `
+      <aside class="hbtr-notes">
+        <h4>Що потребує звірки у лабораторних даних</h4>
+        <ul>${m.notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      </aside>` : '';
+
+    return `<section class="hbtr-section" id="hbtr-labs" aria-labelledby="hbtr-labs-h">
+      <div class="hbtr-sec-head">
+        <div>
+          <h3 id="hbtr-labs-h">Усі лабораторні показники</h3>
+          <p class="hbtr-shown" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="hbtr-bar">
+        <div class="hbj-filters" role="group" aria-label="Фільтр показників">${scopeChips}</div>
+        <div class="hbtr-bar-right">
+          ${methodSelect}
+          <input type="search" class="hbtr-search" placeholder="Пошук показника…" aria-label="Пошук показника" value="${esc(state.labQuery)}">
+        </div>
+      </div>
+      <div class="hbtr-sheet">
+        <div class="hbtr-cols" aria-hidden="true"><span>Показник</span><span>${esc(col1)}</span><span>${esc(col2)}</span><span>Зміна</span><span>Смуга</span></div>
+        <div class="hbtr-list">${rowsHTML}</div>
+      </div>
+      ${notesHTML}
+    </section>`;
+  }
+
+  function renderImagingSection(m, compact) {
+    const img = m.imaging;
+    if (!m.hasImg) return '';
+
+    const rows = img.rows;
+    const d0 = img.dates?.[0], d1 = img.dates?.[1];
+    const gapD = daysBetween(d0, d1);
+    const conflicts = rows.filter(r => r.state === 'conflict');
+    const matched = rows.filter(r => r.state !== 'conflict');
+    const growth = matched.filter(r => Array.isArray(r.delta) && r.delta.some(v => (parseNum(v) || 0) > 0)).length;
+
+    const stripCells = rows.map(r => {
+      const cls = r.state === 'conflict' ? 'is-conflict' : 'is-matched';
+      return `<button type="button" class="hbtr-cell ${cls}" data-jump-row="img-${esc(r.id)}" title="${esc(r.label)} · ${r.state === 'conflict' ? 'На звірку' : 'Зіставна пара'}"></button>`;
+    }).join('');
+
+    const conflictsHTML = conflicts.length ? `
+      <div class="hbtr-conflicts" id="hbtr-img-conflicts">
+        <h4>Потребує звірки з радіологом (${conflicts.length}) — без обчислення дельти</h4>
+        <p>У тексті повторного КТ радіолог вказав інший попередній розмір, ніж записано в оригінальному бланку першого КТ.</p>
+        <div class="hbtr-conflict-grid">
+          ${conflicts.map(r => `
+            <article class="hbtr-conflict-card">
+              <div class="hbtr-conflict-top">
+                <h5>${esc(r.label)}</h5>
+                ${!compact ? `<button type="button" class="hbtr-jump" data-jump-row="img-${esc(r.id)}">До рядка ↓</button>` : ''}
+              </div>
+              <dl class="hbtr-conflict-dl">
+                <div><dt>Оригінал першого КТ (${esc(fmtDMY(d0))})</dt><dd>${esc((r.baseline_report || []).join(' × '))} мм</dd></div>
+                <div class="is-warn"><dt>Попереднє за текстом повтору</dt><dd>${esc((r.baseline_quoted_in_repeat || []).join(' × '))} мм</dd></div>
+                <div><dt>Повторне КТ (${esc(fmtDMY(d1))})</dt><dd>${esc((r.followup_report || []).join(' × '))} мм</dd></div>
+              </dl>
+            </article>`).join('')}
+        </div>
+      </div>` : '';
+
+    if (compact) {
+      return `<section class="hbtr-section" id="hbtr-imaging" aria-labelledby="hbtr-img-h">
+        <div class="hbtr-sec-head">
+          <div class="hbtr-sec-title-wrap">
+            <div class="hbtr-sec-title-row">
+              <h3 id="hbtr-img-h">Парне порівняння КТ</h3>
+              <button type="button" class="hbtr-more-btn" data-domain="imaging">Показати всі ${rows.length} ділянок →</button>
+            </div>
+            <p>${d0 && d1 ? `${esc(fmtDate(d0))} → ${esc(fmtDate(d1))}${gapD ? ` · ~${Math.round(gapD / 30.4)} міс` : ''}` : ''} · ${growth} із ${matched.length} зіставних ділянок зі збільшенням</p>
+          </div>
+          <div class="hbtr-sec-right">
+            <div class="hbtr-strip" aria-hidden="true">${stripCells}</div>
+          </div>
+        </div>
+        ${conflictsHTML}
+      </section>`;
+    }
+
+    const regOrder = ['neck', 'retro', 'pelvis', 'groin', 'organ'];
+    const regCounts = {};
+    for (const r of rows) regCounts[r.region || 'other'] = (regCounts[r.region || 'other'] || 0) + 1;
+    const regChips = [
+      ['all', 'Усі ділянки', rows.length],
+      ...regOrder.filter(k => regCounts[k]).map(k => [k, REGION_LABELS[k] || k, regCounts[k]]),
+      ...(conflicts.length ? [['conflict', 'На звірку', conflicts.length]] : []),
+    ].map(([k, l, n]) => `<button type="button" class="hbj-chip${state.imgFilter === k ? ' is-on' : ''}" data-img-filter="${k}" aria-pressed="${state.imgFilter === k}">${esc(l)}<b>${n}</b></button>`).join('');
+
+    const nodeCeil = 75, organCeil = 225;
+    const imgRowsHTML = rows.map(r => {
+      const isConf = r.state === 'conflict';
+      const isOrgan = r.region === 'organ' || r.entity_scope === 'organ';
+      const ceil = isOrgan ? organCeil : nodeCeil;
+      const bMax = Math.max(0, ...(r.baseline_report || []).map(parseNum).filter(v => v !== null));
+      const fMax = Math.max(0, ...(r.followup_report || []).map(parseNum).filter(v => v !== null));
+      const pct = v => `${Math.max(0, Math.min(100, (100 * v) / ceil)).toFixed(1)}%`;
+
+      const barHTML = isConf
+        ? '<span class="hbtr-conflict-pill">Розбіжна база</span>'
+        : `<div class="hbtr-pair is-compact">
+            <div class="hbtr-lane is-first"><span class="hbtr-track"><i class="hbtr-fill" style="width:${pct(bMax)}"></i></span></div>
+            <div class="hbtr-lane is-last is-img-bar"><span class="hbtr-track"><i class="hbtr-fill" style="width:${pct(fMax)}"></i></span></div>
+          </div>`;
+      const dVals = (r.delta || []).map(v => parseNum(v) || 0);
+      const iDir = dVals.some(v => v > 0) ? 'up' : dVals.some(v => v < 0) ? 'down' : 'flat';
+      const deltaHTML = isConf
+        ? '<span class="hbtr-badge is-conflict">На звірку</span>'
+        : `<span class="hbtr-delta"><span class="hbtr-delta-val is-${iDir}"><span class="hbtr-dir-ico is-${iDir}" aria-hidden="true">${trendArrowSVG(iDir)}</span><span>${esc((r.delta || []).map(x => (parseNum(x) > 0 ? '+' : '') + x).join(' / '))} мм</span></span></span>`;
+
+      return `<details class="hbtr-row hbtr-img-row${isConf ? ' is-conflict' : ''}" id="img-${esc(r.id)}" data-region="${esc(r.region || 'other')}" data-conflict="${isConf ? '1' : '0'}">
+        <summary>
+          <span class="hbtr-r-name"><strong>${esc(r.label)}</strong><small>${esc(REGION_LABELS[r.region] || '')} · 0–${ceil} мм</small></span>
+          <span class="hbtr-r-val"><b>${esc((r.baseline_report || []).join(' × '))}</b></span>
+          <span class="hbtr-r-val"><b>${esc((r.followup_report || []).join(' × '))}</b></span>
+          <span class="hbtr-r-delta">${deltaHTML}</span>
+          <span class="hbtr-r-plot">${barHTML}</span>
+        </summary>
+        <div class="hbtr-row-detail">
+          <p class="hbtr-row-ref">${isConf
+            ? `Оригінал першого КТ (${esc(fmtDMY(d0))}): <b>${esc((r.baseline_report || []).join(' × '))} мм</b> · Попереднє за текстом повтору: <b>${esc((r.baseline_quoted_in_repeat || []).join(' × '))} мм</b> · Повторне КТ (${esc(fmtDMY(d1))}): <b>${esc((r.followup_report || []).join(' × '))} мм</b>`
+            : `Перше КТ (${esc(fmtDMY(d0))}): <b>${esc((r.baseline_report || []).join(' × '))} мм</b> → Повторне КТ (${esc(fmtDMY(d1))}): <b>${esc((r.followup_report || []).join(' × '))} мм</b> · вихідні розміри збігаються з оригіналом.`}</p>
+          <div class="hbtr-ev-actions">
+            ${img.baseline_event_id ? `<button type="button" class="hbtr-open-ev" data-open-ev="${esc(img.baseline_event_id)}">Перше КТ →</button>` : ''}
+            ${img.followup_event_id ? `<button type="button" class="hbtr-open-ev" data-open-ev="${esc(img.followup_event_id)}">Повторне КТ →</button>` : ''}
+          </div>
+        </div>
+      </details>`;
+    }).join('');
+
+    const extraObs = Array.isArray(img.narrative_notes) && img.narrative_notes.length ? `
+      <div class="hbtr-img-notes">
+        <h4>Що ще зазначено в описах КТ</h4>
+        <dl>${img.narrative_notes.map(([t, body]) => `<div><dt>${esc(t)}</dt><dd>${esc(body)}</dd></div>`).join('')}</dl>
+      </div>` : '';
+
+    return `<section class="hbtr-section" id="hbtr-imaging" aria-labelledby="hbtr-img-h">
+      <div class="hbtr-sec-head">
+        <div>
+          <h3 id="hbtr-img-h">Парне порівняння візуалізації · КТ</h3>
+          <p>${d0 && d1 ? `${esc(fmtDate(d0))} → ${esc(fmtDate(d1))}${gapD ? ` · ${gapD} днів (~${Math.round(gapD / 30.4)} міс)` : ''}` : ''} · ${growth} із ${matched.length} зіставних рядків зі збільшенням${conflicts.length ? ` · ${conflicts.length} на звірку` : ''}</p>
+        </div>
+        <div class="hbtr-strip" role="group" aria-label="Карта повноти порівняння">${stripCells}</div>
+      </div>
+      ${conflictsHTML}
+      <div class="hbtr-bar"><div class="hbj-filters" role="group" aria-label="Фільтр ділянок КТ">${regChips}</div></div>
+      <div class="hbtr-sheet">
+        <div class="hbtr-cols" aria-hidden="true"><span>Ділянка</span><span>${esc(fmtDMY(d0))} (мм)</span><span>${esc(fmtDMY(d1))} (мм)</span><span>Дельта</span><span>Смуга</span></div>
+        <div class="hbtr-list">${imgRowsHTML}</div>
+      </div>
+      ${extraObs}
+    </section>`;
+  }
+
+  function renderMolecularSection(m) {
+    const mol = m.molecular;
+    if (!m.hasMol) return '';
+
+    const datesLine = [
+      mol.sample_date ? `Забір ${fmtDate(mol.sample_date)}` : '',
+      mol.received_date ? `отримано ${fmtDate(mol.received_date)}` : '',
+      mol.reported_date ? `висновок ${fmtDate(mol.reported_date)}` : '',
+    ].filter(Boolean).join(' · ');
+
+    const cards = mol.findings.map(f => {
+      const tone = f.tone || (/патогенн|немутован/i.test(f.meaning || '') ? 'high' : /vus|невизнач/i.test(f.meaning || '') ? 'vus' : 'neutral');
+      return `<article class="hbtr-ngs-card is-${tone}">
+        <span class="hbtr-ngs-gene">${esc(f.gene)}</span>
+        <strong>${esc(f.value)}</strong>
+        <p>${esc(f.meaning)}</p>
+      </article>`;
+    }).join('');
+
+    const methodDL = Array.isArray(mol.method_fields) && mol.method_fields.length
+      ? `<dl class="hbtr-ngs-dl">${mol.method_fields.map(x => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>`
+      : '';
+
+    return `<section class="hbtr-section" id="hbtr-molecular" aria-labelledby="hbtr-mol-h">
+      <div class="hbtr-sec-head">
+        <div class="hbtr-sec-title-wrap">
+          <div class="hbtr-sec-title-row">
+            <h3 id="hbtr-mol-h">Молекулярно-генетичний профіль · NGS</h3>
+            ${mol.event_id ? `<button type="button" class="hbtr-more-btn" data-open-ev="${esc(mol.event_id)}">Висновок NGS →</button>` : ''}
+          </div>
+          <p>${esc(datesLine)}${datesLine ? ' · ' : ''}Одноразове дослідження</p>
+        </div>
+      </div>
+      ${mol.referral_diagnosis ? `<p class="hbtr-ngs-context">Діагноз у направленні: <b>${esc(mol.referral_diagnosis)}</b>. Стадію незалежно не перевірено.</p>` : ''}
+      <div class="hbtr-ngs-grid">${cards}</div>
+      <details class="hbtr-ngs-tech">
+        <summary>Негативні гени панелі, метод і межа детекції (LOD)</summary>
+        ${mol.negative_genes ? `<p><strong>У межах панелі мутацій не виявлено:</strong> ${esc(mol.negative_genes)}.</p>` : ''}
+        ${methodDL}
+        ${mol.lod_note ? `<p class="hbtr-ngs-caveat">${esc(mol.lod_note)}</p>` : ''}
+      </details>
+    </section>`;
+  }
+
+  function applyLabFilters(root) {
+    let shown = 0, total = 0;
+    const sc = state.labScope, mth = state.labMethod, q = state.labQuery.trim().toLowerCase();
+    root.querySelectorAll('#hbtr-labs .hbtr-row').forEach(el => {
+      total++;
+      const serial = el.dataset.serial === '1';
+      const out = el.dataset.out === '1';
+      const meth = el.dataset.method;
+      const matchS = sc === 'all' ? true : sc === 'serial' ? serial : out;
+      const matchM = mth === 'all' ? true : mth === 'single' ? !serial : meth === mth;
+      const matchQ = !q || (el.dataset.search || '').includes(q);
+      const on = matchS && matchM && matchQ;
+      el.hidden = !on;
+      if (on) shown++;
+    });
+    const elShown = root.querySelector('.hbtr-shown');
+    if (elShown) elShown.textContent = `Показано ${shown} із ${total} показників`;
+  }
+
+  function applyImgFilters(root) {
+    const f = state.imgFilter;
+    root.querySelectorAll('#hbtr-imaging .hbtr-img-row').forEach(el => {
+      const on = f === 'all' ? true : f === 'conflict' ? el.dataset.conflict === '1' : el.dataset.region === f;
+      el.hidden = !on;
+    });
+  }
+
+  function render(root, m) {
+    const subParts = [];
+    if (m.labs.serial.length) subParts.push(plural(m.labs.serial.length, 'серійний показник крові', 'серійні показники крові', 'серійних показників крові'));
+    if (m.hasImg) subParts.push(`${m.imaging.rows.length} ділянок КТ`);
+    if (m.hasMol) subParts.push('профіль NGS');
+
+    let bodyHTML = '';
+    if (!m.hasAny) {
+      bodyHTML = `<div class="hbtr-empty">
+        <p>У цьому кейсі немає повторюваних числових показників або парних візуалізацій за кількома датами.</p>
+        <button type="button" class="hbtr-back-btn" data-tl-mode="timesets">Повернутися до TimeSets</button>
+      </div>`;
+    } else if (m.domainCount >= 2) {
+      const d = state.domain;
+      const inner = d === 'labs'
+        ? `${renderFeaturedLabs(m, false)}${renderLabsTableSection(m)}`
+        : d === 'imaging'
+          ? renderImagingSection(m, false)
+          : d === 'ngs'
+            ? renderMolecularSection(m)
+            : `${renderFocusSection(m)}${renderFeaturedLabs(m, true)}${renderImagingSection(m, true)}${renderMolecularSection(m)}`;
+      bodyHTML = `${renderDomainBar(m)}<div class="hbtr-pane">${inner}</div>`;
+    } else {
+      bodyHTML = `<div class="hbtr-pane">${renderFeaturedLabs(m, false)}${renderLabsTableSection(m)}</div>`;
+    }
+
+    root.innerHTML = `
+      <header class="hbtr-head">
+        <div>
+          <h2>Динаміка й тренди</h2>
+          <p>${esc(subParts.length ? subParts.join(' · ') : 'Проєкція Графа пацієнта')}</p>
+        </div>
+        ${window.HBUX?.timelineSwitchHTML ? window.HBUX.timelineSwitchHTML('trends') : ''}
+      </header>
+      ${bodyHTML}`;
+
+    applyLabFilters(root);
+    applyImgFilters(root);
+  }
+
+  function sync() {
+    const ws = document.querySelector('.hb-time-workspace');
+    let root = document.getElementById('hb-trends');
+    const on = isTimeline() && ws;
+    if (!on) {
+      if (root) root.remove();
+      document.documentElement.classList.remove('hbtr-on');
+      return;
+    }
+    const cid = currentCase();
+    const pkg = window.HBUX?.loadCase(cid);
+    if (!pkg) return;
+
+    if (state.caseKey !== cid) {
+      state.caseKey = cid;
+      state.model = buildCaseTrendsModel(pkg);
+      state.domain = state.model.domainCount >= 2 ? 'summary' : 'labs';
+      state.labScope = state.model.labs.serial.length ? 'serial' : 'all';
+      state.labMethod = 'all';
+      state.labQuery = '';
+      state.imgFilter = 'all';
+      if (root) root.dataset.rendered = '';
+    }
+
+    if (!root) {
+      root = document.createElement('section');
+      root.id = 'hb-trends';
+      root.className = 'hbtr-root';
+      root.addEventListener('click', ev => {
+        const tl = ev.target.closest('[data-tl-mode]');
+        if (tl) { window.HBUX?.setTimelineMode(tl.dataset.tlMode); return; }
+
+        const dom = ev.target.closest('[data-domain]');
+        if (dom) {
+          state.domain = dom.dataset.domain;
+          render(root, state.model);
+          return;
+        }
+        const openAllLabs = ev.target.closest('[data-open-all-labs]');
+        if (openAllLabs) {
+          state.domain = 'labs';
+          state.labScope = 'all';
+          state.labMethod = 'all';
+          state.labQuery = '';
+          render(root, state.model);
+          root.querySelector('#hbtr-labs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const jConf = ev.target.closest('[data-jump-img-conflicts]');
+        if (jConf) {
+          state.domain = 'imaging';
+          state.imgFilter = 'conflict';
+          render(root, state.model);
+          root.querySelector('#hbtr-img-conflicts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const jOut = ev.target.closest('[data-jump-labs-out]');
+        if (jOut) {
+          state.domain = 'labs';
+          state.labScope = 'out';
+          state.labMethod = 'all';
+          state.labQuery = '';
+          render(root, state.model);
+          root.querySelector('#hbtr-labs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const ls = ev.target.closest('[data-lab-scope]');
+        if (ls) {
+          state.labScope = ls.dataset.labScope;
+          root.querySelectorAll('[data-lab-scope]').forEach(b => {
+            const act = b === ls; b.classList.toggle('is-on', act); b.setAttribute('aria-pressed', String(act));
+          });
+          applyLabFilters(root);
+          return;
+        }
+        const imf = ev.target.closest('[data-img-filter]');
+        if (imf) {
+          state.imgFilter = imf.dataset.imgFilter;
+          root.querySelectorAll('[data-img-filter]').forEach(b => {
+            const act = b === imf; b.classList.toggle('is-on', act); b.setAttribute('aria-pressed', String(act));
+          });
+          applyImgFilters(root);
+          return;
+        }
+        const jump = ev.target.closest('[data-jump-row]');
+        if (jump) {
+          const id = jump.dataset.jumpRow;
+          if (id.startsWith('tr-')) {
+            if (state.model.domainCount >= 2 && state.domain !== 'labs') {
+              state.domain = 'labs';
+              state.labScope = 'all';
+              state.labMethod = 'all';
+              state.labQuery = '';
+              render(root, state.model);
+            } else {
+              state.labScope = 'all'; state.labMethod = 'all'; state.labQuery = '';
+              const inp = root.querySelector('.hbtr-search'); if (inp) inp.value = '';
+              const sel = root.querySelector('.hbtr-select'); if (sel) sel.value = 'all';
+              root.querySelectorAll('[data-lab-scope]').forEach(b => {
+                const act = b.dataset.labScope === 'all'; b.classList.toggle('is-on', act); b.setAttribute('aria-pressed', String(act));
+              });
+              applyLabFilters(root);
+            }
+          } else if (id.startsWith('img-')) {
+            if (state.model.domainCount >= 2 && state.domain !== 'imaging') {
+              state.domain = 'imaging';
+              state.imgFilter = 'all';
+              render(root, state.model);
+            } else {
+              state.imgFilter = 'all';
+              root.querySelectorAll('[data-img-filter]').forEach(b => {
+                const act = b.dataset.imgFilter === 'all'; b.classList.toggle('is-on', act); b.setAttribute('aria-pressed', String(act));
+              });
+              applyImgFilters(root);
+            }
+          }
+          const target = root.querySelector('#' + CSS.escape(id));
+          if (target) {
+            target.open = true;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.classList.add('is-flash');
+            setTimeout(() => target.classList.remove('is-flash'), 1200);
+          }
+          return;
+        }
+        const openBtn = ev.target.closest('[data-open-ev]');
+        if (openBtn && window.HBTimeSets) {
+          window.HBTimeSets.openRecord(openBtn.dataset.openEv);
+        }
+      });
+      root.addEventListener('input', ev => {
+        if (ev.target.matches('.hbtr-search')) {
+          state.labQuery = ev.target.value || '';
+          applyLabFilters(root);
+        }
+      });
+      root.addEventListener('change', ev => {
+        if (ev.target.matches('.hbtr-select')) {
+          state.labMethod = ev.target.value || 'all';
+          applyLabFilters(root);
+        }
+      });
+    }
+
+    if (root.parentNode !== ws.parentNode) {
+      ws.parentNode.appendChild(root);
+    }
+
+    const activeMode = window.HBUX?.getTimelineMode ? window.HBUX.getTimelineMode() : 'timesets';
+    const isTrends = activeMode === 'trends';
+    document.documentElement.classList.toggle('hbtr-on', isTrends);
+    if (isTrends && root.dataset.rendered !== cid) {
+      render(root, state.model);
+      root.dataset.rendered = cid;
+    }
+  }
+
+  window.HBUX?.onTimelineMode(sync);
+  window.HBTrends = {
+    open: () => window.HBUX?.setTimelineMode('trends'),
+    close: () => window.HBUX?.setTimelineMode('timesets'),
+    isActive: () => window.HBUX?.getTimelineMode() === 'trends',
+    hasData: cid => {
+      const pkg = window.HBUX?.loadCase(cid || currentCase());
+      return pkg ? buildCaseTrendsModel(pkg).hasAny : false;
+    },
+  };
+
+  let q = false;
+  const schedule = () => { if (q) return; q = true; setTimeout(() => { q = false; sync(); }, 20); };
+  new MutationObserver(schedule).observe(document.documentElement, { subtree: true, childList: true });
+  for (const fn of ['pushState', 'replaceState']) {
+    const o = history[fn];
+    history[fn] = function () { const r = o.apply(this, arguments); schedule(); return r; };
+  }
+  addEventListener('popstate', schedule);
+  schedule();
+})();
 // HB UX FIX: naming — «Перебіг» (що і коли) vs «Дані й джерела» (цифри й документи)
 (() => {
-  const RAIL = { 'Таймлайн': 'Перебіг', 'Історія': 'Дані й джерела' };
+  const RAIL = { 'Таймлайн': 'Перебіг', 'Історія': 'Дані' };
   const MOBILE = { 'Таймлайн': 'Перебіг', 'Історія': 'Дані' };
   const HEAD = { 'Історія': 'Дані й джерела', 'Історія хвороби': 'TimeSets' };
   const swapText = (el, map) => {
@@ -1319,8 +2389,12 @@
     if (!art) return;
     if (!sw) {
       sw = document.createElement('div'); sw.id = 'hbs-article-switch'; sw.className = 'hbs-article-switch';
-      sw.innerHTML = `<div class="hbj-switch" role="group" aria-label="Подання міркування"><button type="button" data-smode="article" aria-pressed="true">Розбір</button><button type="button" data-smode="supports" aria-pressed="false">Джерельні опори · ${m.ev.size}</button></div>`;
       sw.addEventListener('click', onClick);
+    }
+    const sig = caseId() + '|' + m.ev.size;
+    if (sw.dataset.sig !== sig) {
+      sw.dataset.sig = sig;
+      sw.innerHTML = `<div class="hbj-switch" role="group" aria-label="Подання міркування"><button type="button" data-smode="article" aria-pressed="true">Розбір</button><button type="button" data-smode="supports" aria-pressed="false">Джерельні опори · ${m.ev.size}</button></div>`;
     }
     const header = art.querySelector('.hb-reasoning-article__header');
     if (header && sw.parentNode !== header) header.appendChild(sw);
@@ -1337,23 +2411,42 @@
     }
   }
 
-  // hypothesis card on overview: "Спирається на"
+  // hypothesis card on overview: compact, aligned "Джерельні опори"
   function overviewLink(m) {
     const card = document.querySelector('.hb-overview-differential .hb-v1-leading');
     if (!card) return;
     const sel = document.querySelector('.hb-overview-differential .hb-v1-diff__row[aria-pressed="true"]');
-    const hid = sel?.dataset.hypothesisId || P().get('hypothesis');
+    const hid = sel?.dataset.hypothesisId || P().get('hypothesis') || 'H1';
     if (!hid) return;
     const evs = forHypothesis(m, hid);
     let box = card.querySelector('.hbs-onhyp');
     if (!evs.length) { if (box) box.remove(); return; }
-    if (box && box.dataset.h === hid) return;
+    const sig = caseId() + '|' + hid;
+    if (box && box.dataset.sig === sig) return;
     if (!box) { box = document.createElement('div'); box.className = 'hbs-onhyp'; }
     box.dataset.h = hid;
+    box.dataset.sig = sig;
     const pubs = [...new Map(evs.map(e => [e.title, e])).values()];
-    box.innerHTML = `<span class="hbs-onhyp__label">Джерельні опори</span>
-      <span class="hbs-onhyp__list">${pubs.slice(0, 3).map(e => `<span class="hbs-onhyp__item"><span class="hbs-type hbs-type--${e.tCls}">${esc(e.tLabel)}</span> <span title="${esc(e.title)}">${esc(e.short)}</span></span>`).join('')}${pubs.length > 3 ? `<span class="hbs-onhyp__item hbs-onhyp__more">і ще ${plural(pubs.length - 3, 'джерело', 'джерела', 'джерел')}</span>` : ''}</span>
-      <button type="button" class="hbs-onhyp__go" data-goto-supports="${esc(hid)}">${plural(evs.length, 'положення', 'положення', 'положень')}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    const maxChips = 4;
+    const chipLabel = e => {
+      const yr = e.year ? String(e.year) : '';
+      let s = String(e.short || e.title || '').trim();
+      if (yr) s = s.replace(new RegExp('(?:,\\s*|\\s+)' + yr + '$'), '').trim();
+      if (s.length > 34) {
+        const cut = s.slice(0, 34).replace(/\s+\S*$/, '').replace(/[,.:;–—-]+$/, '');
+        s = (cut.length >= 16 ? cut : s.slice(0, 32)) + '…';
+      }
+      return { text: s, yr };
+    };
+    const chipsHTML = pubs.slice(0, maxChips).map(e => {
+      const { text, yr } = chipLabel(e);
+      return `<button type="button" class="hbs-onhyp__chip" data-goto-supports="${esc(hid)}" title="${esc(e.tLabel + ' · ' + e.title)}"><i class="hbs-dot hbs-dot--${e.tCls}" aria-hidden="true"></i><span class="hbs-onhyp__name">${esc(text)}</span>${yr ? `<em class="hbs-onhyp__yr">${esc(yr)}</em>` : ''}</button>`;
+    }).join('') + (pubs.length > maxChips ? `<button type="button" class="hbs-onhyp__chip is-more" data-goto-supports="${esc(hid)}">+${pubs.length - maxChips}</button>` : '');
+    box.innerHTML = `<div class="hbs-onhyp__head">
+        <span class="hbs-onhyp__label">Джерельні опори</span>
+        <button type="button" class="hbs-onhyp__go" data-goto-supports="${esc(hid)}">${plural(evs.length, 'положення', 'положення', 'положень')}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="hbs-onhyp__chips">${chipsHTML}</div>`;
     const anchor = card.querySelector('.hb-v1-leading__headline');
     if (anchor && box.parentNode !== anchor) anchor.appendChild(box);
   }

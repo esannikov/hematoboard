@@ -5,8 +5,8 @@
   "projection_sha256": "2f09af594e5ab38d5ca254b91ae2099ed09e0a4f5b669a2cccf0d9c84671dc84",
   "public_package_sha256": "ce00085f6a7c99a16cae1257303fd6a636ee8f0ff90d82ba12a678c8845d7444",
   "qa_profile": "full",
-  "ui_source_sha256": "57a70e245b846f92c032f4bb953871297f6882732e830a2d64137822612b91e5",
-  "qa_tooling_sha256": "c087227ee0c680b565bf4f3356ea0d927dba37a50d6b1b02c4eb640e3b1f91ce",
+  "ui_source_sha256": "31808fcfbf3b15fb0669e1b7875db6e21ad3f5fd7ffe81c6ffc69fa0baacd5ff",
+  "qa_tooling_sha256": "ea0d75ff4ca88d1d2bb59deb8dc93b44b7d1e874b8c17b343e0d7ea70a8abbe0",
   "status": "pass",
   "viewports": {
     "desktop": true,
@@ -26,75 +26,75 @@
   "screenshots": [
     {
       "viewport": "desktop-overview",
-      "sha256": "f26fc3dd43b90489b4c519466552af67c1980b115f7cb11930ae751811c284e7"
+      "sha256": "11539c5aa0c541904159ef670bc5285b13472c1409b234a4872c454b34fdd319"
     },
     {
       "viewport": "desktop-timeline",
-      "sha256": "278dfb97362ad0f183a44c3bbc4f6e268b3432be12ae434c03b73a5269c6f5d4"
+      "sha256": "84414dde40e3292696ee9835f7c54e2c5c05095d36c21e8b000eaedbcd61ec46"
     },
     {
       "viewport": "desktop-source-drawer",
-      "sha256": "b6753d38af0b6d492e579b952463a7b5bd24f1af63daa90b1511f80e249b0b95"
+      "sha256": "cddf16456e9b7a2fd703f390dc0a3d9ae0147ca1665b57df9cd59cf362ccebd2"
     },
     {
       "viewport": "desktop-graph",
-      "sha256": "cf66f6f092e0ab5cd70736c7a22b910352968aede5b2eb47c4b105ac2435b6af"
+      "sha256": "ec2a00a5e0f9bfbf4964c4d5366f7b54ea755cfdc28883c7d6a7c6376285f72b"
     },
     {
       "viewport": "desktop-history",
-      "sha256": "0fd13aaf59c75f0e90ac4d120316dbd4c76ee6fd49c73b413df21e31dae5e3ed"
+      "sha256": "11539c5aa0c541904159ef670bc5285b13472c1409b234a4872c454b34fdd319"
     },
     {
       "viewport": "desktop-gaps",
-      "sha256": "a81cfb971064121899358db95698e35e29425ca2345b85d0c93e61019200509f"
+      "sha256": "d1a52b3616442fb5672d1ec95d085016490cfffc005104693158b7d6d2744605"
     },
     {
       "viewport": "tablet-overview",
-      "sha256": "4f647dfbc81e9296e3be639980c6bdd4f5a80c8a28c990f0e411bc1da61c7d1a"
+      "sha256": "e8d42fe8fb987b4555c9dd354228c87f82b12fa41e104fcc3b30adba751ec92e"
     },
     {
       "viewport": "tablet-timeline",
-      "sha256": "8c17eb2b0160bac40f377a9f875aa6a5894a3dd2e29a80ee94da5a78a9f8d6fc"
+      "sha256": "4686c1a6242fafc3e25df99bbdbf13a08da67dec49b329a748d2f68b60b8a60c"
     },
     {
       "viewport": "tablet-source-drawer",
-      "sha256": "301ee7ddbbf7475134130e110ae41416fe1f41f1ceca9918cf42da61b804bcdb"
+      "sha256": "143994622d0bd34b89881c45cb0d333d31c97808e1a20d31f25ebffcd42c4f29"
     },
     {
       "viewport": "tablet-graph",
-      "sha256": "a69f08bc8942b5fead286caf8d32786e0e09fc4117bcd4f7922e149a7827a485"
+      "sha256": "370bd408b658c4eb5515687c0bbc0375b49915e149123004cd921648b878650c"
     },
     {
       "viewport": "tablet-history",
-      "sha256": "aeb8da94f5b3acdb3a82060ff9e542292e5720140c2e7ff56dcf26d3eb01d17f"
+      "sha256": "e8d42fe8fb987b4555c9dd354228c87f82b12fa41e104fcc3b30adba751ec92e"
     },
     {
       "viewport": "tablet-gaps",
-      "sha256": "78b820f0cdeb5664793756f489877b7c9902d1dac1d01bfc36fd05f21f2bc32e"
+      "sha256": "ef16ef9783d1a2b258fa0ac0644fccfb6c596509ca1f507dd3199c5cb0b4a652"
     },
     {
       "viewport": "mobile-overview",
-      "sha256": "5852de858af32a8c37901b8b46f8f009231facc44c52102759e16c693716bfa5"
+      "sha256": "01608d7a7aac876214aee5e5b8c25fab2aa9b30afb47bd68cb056f37363428e8"
     },
     {
       "viewport": "mobile-timeline",
-      "sha256": "c34cb6be19b686ad4ceb6bb2eb5c35257940a4adafc072e8cc4a5071fad0acb2"
+      "sha256": "8bdd7b6cb6ffc5d12acbe5f81f76a61c4412ff479c6b4f6e80b53ea7c209f0c8"
     },
     {
       "viewport": "mobile-source-drawer",
-      "sha256": "31f5d0407b126c3b6f9a0fc8f062569dc8764a1af0b53dd14dedb38c34d2ec4a"
+      "sha256": "19032ea4bd0a9227252eb2ebfcd71a28ec8818cdf0c44fd2f5bdfcef01c522ab"
     },
     {
       "viewport": "mobile-graph",
-      "sha256": "a60ad786966da39786924edcd1c33bcb0fcc0599b0ba483c8bb022976f86fbd0"
+      "sha256": "7493a7f2ffdadd4ae4a63f5fcfc637b56110835a9f4571622b52ccbacd32c423"
     },
     {
       "viewport": "mobile-history",
-      "sha256": "3a6a1a9f3a0d3d19f526b82172615633704077bbc9390695294d7d648095a52a"
+      "sha256": "01608d7a7aac876214aee5e5b8c25fab2aa9b30afb47bd68cb056f37363428e8"
     },
     {
       "viewport": "mobile-gaps",
-      "sha256": "5ba6067a2c04811f5e903c759e5740a700ca82333dfff62bf36581fb9a9241e8"
+      "sha256": "70ff8b3ece235c3266aac137266037ce49aa164ddc6eb09121eea8d6b28a14bf"
     }
   ]
 }
