@@ -8,6 +8,8 @@
 - Upgraded the Overview leading hypothesis card (`20-overview.css`, `50-supports.js`, `50-supports.css`) with clean editorial typography, semantic confirmation status pills, a tactile «Для уточнення» callout with signature plum CTA, word-boundary citation chips with tabular year badges, and cross-case cache isolation.
 - Removed the redundant `Адаптивна | Лінійна` scale toggle from TimeSets and shortened the rail label to «Дані».
 
+- Published `CASE030` (46M, CLL/SLL longitudinal Patient Graph projection: 2 paired CTs, 2 CBC+smear+manual platelet panels, NGS panel; 136 graph objects, 115 observations, 12 findings) into the Ukrainian `v2.1` catalog with full desktop/tablet/mobile QA (`18` screenshots, `0` console errors, `0` horizontal overflow, `clinician_accepted: false`).
+
 ### Verification
 
 - Full desktop, tablet and mobile Playwright QA passed for all 21 published Ukrainian cases with shell fingerprint `31808fcfbf3b…` (378 screenshots, 0 console errors, 0 horizontal overflow).
