@@ -1,6 +1,6 @@
 {
   "schema_version": "hematoboard.public-release-authenticity/3.0.0",
-  "generated_at": "2026-12-04T14:46:03.521893Z",
+  "generated_at": "2026-12-04T15:02:58.482203Z",
   "dashboard_generation": "v2",
   "archive": {
     "case_index": "archive/v1/case-index.json",
@@ -390,9 +390,9 @@
       "publication_authorized_by_user": true,
       "source_document_sha256": "6e359b5efe90b5ea5e16dc44e964e88244a18c3cfbaefdcee5f1e8f5d0ccedfa",
       "clinical_input_sha256": "1ef392800ad037cf5c681181da01cb3987150ed16a0b23b79bbad6f52302894f",
-      "candidate_sha256": "167b0ae1a9680c062676b2e04c10a2d0638de38a8d7201b4fe344d6ec47e63d5",
-      "public_package_sha256": "d39268c74052e54c6002c54bea07483a3fc94e60a814bc717396e95cc6c57280",
-      "public_qa_sha256": "ca52072cfb0b81b9b412f25b54215ce088feea84467b170db2add61a6804ac57",
+      "candidate_sha256": "d8b15994515ca35616e14954f0da57cb9432e53a42290fd0918bc9acce790f6b",
+      "public_package_sha256": "6f279f5b6b4c10c9c0c22505d843f7f3319b78a57bfb9cb981d1d2f299dc0a2d",
+      "public_qa_sha256": "95acd67b18c6b4adea1410436a4cb4c82f3b3ebba65710db9eba40eeaeaf1d88",
       "public_qa_receipt": "qa/case030-receipt.json",
       "v1_clinical_views_restored": true,
       "critic_pass": true,
