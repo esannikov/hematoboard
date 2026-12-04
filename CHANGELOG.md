@@ -6,6 +6,7 @@
 
 - Published `CASE031` (59M, longitudinal Patient Graph projection: macrocytic bicytopenia / low-dose methotrexate myelotoxicity with severe folate deficiency vs. VEXAS / MDS / infective endocarditis differential; 398 graph objects, 325 observations, 29 findings, 26 events, 12 hypotheses, 2-round adversarial critic PASS) into the Ukrainian `v2.2` catalog with full desktop/tablet/mobile QA (`18` screenshots, `0` console errors, `0` horizontal overflow, `clinician_accepted: false`).
 - Corrected `CASE030` hypothesis labels (phrased as clinical disease states rather than management tactics/tasks) and normalized `confirmation.status` values (`conflicting`, `insufficient_data`) to canonical contract enums, with refreshed 18-screenshot QA receipt (`clinician_accepted: false`).
+- Curated `CASE031` argument graph via deterministic clinical prioritization (`plan_optimal_argument_relations`: `66` → `30` discriminating diagnostic links across `21` unique data nodes, `2–6` per hypothesis, zero duplicate multi-date analytes; all 325 Patient Graph observations, Trends, and TimeSets preserved unchanged), with refreshed 18-screenshot QA receipt (`clinician_accepted: false`).
 
 ## [2.1] - 2026-12-03
 

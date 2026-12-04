@@ -37745,7 +37745,7 @@
     "clinical_run_id": "RUN-SRCREV-CASE031-LOCAL",
     "reasoning_run_id": "SYN-LOCAL-CASE031-69DC7AA6",
     "clinical_input_sha256": "b743579bf8949def9ac78c16d3c2bf62b728a805e0ff5e6a461085c3211ec982",
-    "candidate_sha256": "69dc7aa6b920281a48aa767d26e6d5386424d039e0a94abd57990a34331538e0",
+    "candidate_sha256": "8ea1a5fd0a902655803c8c7f372d7a659fe551c8b121023bdd94618a0adf668d",
     "candidate": {
       "schema_version": "hematoboard.v2.candidate-synthesis/1.4",
       "case_id": "CASE031",
@@ -38493,31 +38493,6 @@
         {
           "hypothesis_id": "H1",
           "direction": "support",
-          "rationale": "Ще 23.07.2025 ревматолог рекомендував відмінити метотрексат на тлі тяжкої анемії й ниркової дисфункції, проте препарат було продовжено до листопада 2026 року.",
-          "source_ref": {
-            "object_id": "FD-SF-3BB6F8406DB05451",
-            "version_id": "COV-4C69B1F31A0AB8AF717FCD09",
-            "source_fact_ids": [
-              "CF-3BB6F8406DB05451"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "quoted_prior_report",
-            "alternative_hypothesis_ids": [
-              "H5"
-            ],
-            "rationale": "Ще 23.07.2025 ревматолог рекомендував відмінити метотрексат на тлі тяжкої анемії й ниркової дисфункції, проте препарат було продовжено до листопада 2026 року.",
-            "limitations": [
-              "Фактична регулярність ін’єкцій метотрексату та супроводу фолієвою кислотою між серпнем 2025 і листопадом 2026 року в документації не деталізована."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H1",
-          "direction": "support",
           "rationale": "Екстремальний макроцитоз (MCV 126,8 фл; MCH 44,6 пг) типовий для глибокого мегалобластного блоку синтезу ДНК при токсичності метотрексату й дефіциті фолатів.",
           "source_ref": {
             "object_id": "OB-RB-CA8926C408D90B35",
@@ -38539,187 +38514,6 @@
             "rationale": "Екстремальний макроцитоз (MCV 126,8 фл; MCH 44,6 пг) типовий для глибокого мегалобластного блоку синтезу ДНК при токсичності метотрексату й дефіциті фолатів.",
             "limitations": [
               "Макроцитоз (MCV 104,4–105,5 фл) реєструвався вже в липні 2025 року і частково зберігався 30.11.2026 (107,7 фл), тому не виключає фонової клональної патології."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H1",
-          "direction": "support",
-          "rationale": "Лейкопенія 3,12 ×10⁹/л у день госпіталізації разом із макроцитарною анемією й подальшою тромбоцитопенією відображає мультилінійну мієлосупресію.",
-          "source_ref": {
-            "object_id": "OB-RB-A364F5E508158F7C",
-            "version_id": "COV-4C2AC83CF42485378B746150",
-            "source_fact_ids": [
-              "CF-A364F5E508158F7C"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H3"
-            ],
-            "rationale": "Лейкопенія 3,12 ×10⁹/л у день госпіталізації разом із макроцитарною анемією й подальшою тромбоцитопенією відображає мультилінійну мієлосупресію.",
-            "limitations": [
-              "Одноразова лейкопенія при госпіталізації може виникати як при медикаментозній мієлотоксичності, так і при VEXAS-синдромі чи мієлодисплазії."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H1",
-          "direction": "support",
-          "rationale": "Глибокий надир гемоглобіну 54 г/л (падіння з 85 г/л за 4 доби) виник синхронно з піком креатиніну, що узгоджується з гострою декомпенсацією мегалобластного еритропоезу.",
-          "source_ref": {
-            "object_id": "OB-RB-CF44D8666F231018",
-            "version_id": "COV-9A67265530171331E538B3A7",
-            "source_fact_ids": [
-              "CF-CF44D8666F231018"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H9",
-              "H7"
-            ],
-            "rationale": "Глибокий надир гемоглобіну 54 г/л (падіння з 85 г/л за 4 доби) виник синхронно з піком креатиніну, що узгоджується з гострою декомпенсацією мегалобластного еритропоезу.",
-            "limitations": [
-              "Темп зниження на 31 г/л за 4 доби занадто стрімкий для самої гіпопродукції й вимагає виключення супутньої прихованої крововтрати або гемодилюції."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H1",
-          "direction": "support",
-          "rationale": "Підйом креатиніну зі 181,91 до 237,5 мкмоль/л різко погіршує ниркове виведення метотрексату безпосередньо перед панцитопенічним надиром.",
-          "source_ref": {
-            "object_id": "OB-RB-7291A72B0FD9409A",
-            "version_id": "COV-07070ED5E7BA7842188117D1",
-            "source_fact_ids": [
-              "CF-7291A72B0FD9409A"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H10",
-              "H7"
-            ],
-            "rationale": "Підйом креатиніну зі 181,91 до 237,5 мкмоль/л різко погіршує ниркове виведення метотрексату безпосередньо перед панцитопенічним надиром.",
-            "limitations": [
-              "Погіршення фільтрації могло бути багатофакторним (можливий прийом НПЗП, діуретик, анемія 54 г/л, раміприл), без прямого вимірювання концентрації метотрексату в сироватці."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H1",
-          "direction": "support",
-          "rationale": "Підтверджена мазком тромбоцитопенія (91,35 ×10⁹/л за Фоніо; 82 ×10⁹/л на аналізаторі) доводить істинне пригнічення мегакаріоцитопоезу, виключаючи ЕДТА-артефакт.",
-          "source_ref": {
-            "object_id": "OB-RB-0CE903B1E11A8785",
-            "version_id": "COV-59BD5FF51E24C780F52DF565",
-            "source_fact_ids": [
-              "CF-0CE903B1E11A8785"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H3",
-              "H7"
-            ],
-            "rationale": "Підтверджена мазком тромбоцитопенія (91,35 ×10⁹/л за Фоніо; 82 ×10⁹/л на аналізаторі) доводить істинне пригнічення мегакаріоцитопоезу, виключаючи ЕДТА-артефакт.",
-            "limitations": [
-              "Ручний підрахунок виключив псевдотромбоцитопенію, але не містив опису шизоцитів або морфології дисплазії."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H1",
-          "direction": "support",
-          "rationale": "Стрімкий регенераторний відскок тромбоцитів із 82 до 631 ×10⁹/л за тиждень після паузи метотрексату й введення фолієвої кислоти характерний для виходу зі зворотної токсичності.",
-          "source_ref": {
-            "object_id": "OB-RB-48CF2C9D9EF79132",
-            "version_id": "COV-E9B909B0C44E5183DAD7A210",
-            "source_fact_ids": [
-              "CF-48CF2C9D9EF79132"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H3",
-              "H8"
-            ],
-            "rationale": "Стрімкий регенераторний відскок тромбоцитів із 82 до 631 ×10⁹/л за тиждень після паузи метотрексату й введення фолієвої кислоти характерний для виходу зі зворотної токсичності.",
-            "limitations": [
-              "На бланку 30.11.2026 вказано дату замовлення без дати забору, а тромбоцитоз також може супроводжувати запалення або окремі варіанти МДС/МПН."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H1",
-          "direction": "support",
-          "rationale": "Болючі виразки ротової порожнини й діарея в липні 2025 року на тлі прийому метотрексату та ниркової дисфункції узгоджуються з мукозитом метотрексатної токсичності.",
-          "source_ref": {
-            "object_id": "FD-SF-C8160DF5780DAC23",
-            "version_id": "COV-DC954ECE79E03002779E847E",
-            "source_fact_ids": [
-              "CF-C8160DF5780DAC23"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "quoted_prior_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Болючі виразки ротової порожнини й діарея в липні 2025 року на тлі прийому метотрексату та ниркової дисфункції узгоджуються з мукозитом метотрексатної токсичності.",
-            "limitations": [
-              "Дані наведено в анамнезі виписки без фотофіксації чи біопсії слизової; виразки ротової порожнини також можливі при аутозапальних синдромах."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H1",
-          "direction": "support",
-          "rationale": "Помірний цитоліз печінки (АСТ 81,5 Од/л, АЛТ 66,2 Од/л) сумісний із гепатотоксичністю метотрексату на тлі стеатогепатозу.",
-          "source_ref": {
-            "object_id": "OB-RB-DAC6F6F5910DDEC4",
-            "version_id": "COV-AFE9146FA7FA534F45FF173D",
-            "source_fact_ids": [
-              "CF-DAC6F6F5910DDEC4"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H8"
-            ],
-            "rationale": "Помірний цитоліз печінки (АСТ 81,5 Од/л, АЛТ 66,2 Од/л) сумісний із гепатотоксичністю метотрексату на тлі стеатогепатозу.",
-            "limitations": [
-              "Переважання АСТ над АЛТ неспецифічне й також вимагає виключення алкогольно-метаболічного чинника; ГГТ і білірубін у цій панелі відсутні."
             ]
           }
         },
@@ -38805,32 +38599,6 @@
           }
         },
         {
-          "hypothesis_id": "H1",
-          "direction": "refute",
-          "rationale": "Збереження підвищеного СРБ (46,6 мг/л) та ШОЕ (36 мм/год) навіть на тлі відновлення кровотворення 30.11.2026 свідчить про незгаслий системний запальний фон.",
-          "source_ref": {
-            "object_id": "OB-RB-1BD0E00E45D24D8F",
-            "version_id": "COV-F5158C9614CA34EACB8EABFC",
-            "source_fact_ids": [
-              "CF-1BD0E00E45D24D8F"
-            ]
-          },
-          "assessment": {
-            "argument_type": "sample_limited_counterevidence",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H4"
-            ],
-            "rationale": "Збереження підвищеного СРБ (46,6 мг/л) та ШОЕ (36 мм/год) навіть на тлі відновлення кровотворення 30.11.2026 свідчить про незгаслий системний запальний фон.",
-            "limitations": [
-              "Короткий інтервал після виписки (3 доби) не дозволяє виключити поступове залишкове згасання запалення після госпіталізації."
-            ]
-          }
-        },
-        {
           "hypothesis_id": "H2",
           "direction": "support",
           "rationale": "Макроцитарна анемія (MCV 104,4–105,5 фл; надир гемоглобіну 66 г/л 20.07.2025) була наявна вже в липні 2025 року й рецидивувала протягом 16 місяців у чоловіка 59 років.",
@@ -38911,32 +38679,6 @@
         {
           "hypothesis_id": "H2",
           "direction": "support",
-          "rationale": "Перший епізод тромбозу глибоких вен лівої нижньої кінцівки (02.04.2025) відкрив серію тромботичних ускладнень.",
-          "source_ref": {
-            "object_id": "FD-SF-8D1688A7FEA58FF4",
-            "version_id": "COV-28D7E82C1F8351E61DAA4E0A",
-            "source_fact_ids": [
-              "CF-8D1688A7FEA58FF4"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "quoted_prior_report",
-            "alternative_hypothesis_ids": [
-              "H10",
-              "H5"
-            ],
-            "rationale": "Перший епізод тромбозу глибоких вен лівої нижньої кінцівки (02.04.2025) відкрив серію тромботичних ускладнень.",
-            "limitations": [
-              "Перший епізод виник після повторної травми лівого коліна на тлі металоостеосинтезу, що створює локальний провокуючий чинник."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H2",
-          "direction": "support",
           "rationale": "Повторний тромбоз глибоких вен лівої нижньої кінцівки (15.10.2026) відповідає високій частоті рецидивної венозної тромбоемболії при VEXAS-синдромі.",
           "source_ref": {
             "object_id": "FD-SF-0A68D92EDBB63139",
@@ -38958,109 +38700,6 @@
             "rationale": "Повторний тромбоз глибоких вен лівої нижньої кінцівки (15.10.2026) відповідає високій частоті рецидивної венозної тромбоемболії при VEXAS-синдромі.",
             "limitations": [
               "Повторний тромбоз локалізований у тій самій кінцівці з посттромботичними змінами й невідомим статусом антикоагулянтів."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H2",
-          "direction": "support",
-          "rationale": "Виражена гіперферитинемія (1500 → 823,2 нг/мл) поєднується з хронічним системним запаленням при нормальному прокальцитоніні (0,39 нг/мл).",
-          "source_ref": {
-            "object_id": "OB-RB-FEC830FDB8A82AE5",
-            "version_id": "COV-DAD42DEE91DDEF02DDC9FC7A",
-            "source_fact_ids": [
-              "CF-FEC830FDB8A82AE5"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5",
-              "H11"
-            ],
-            "rationale": "Виражена гіперферитинемія (1500 → 823,2 нг/мл) поєднується з хронічним системним запаленням при нормальному прокальцитоніні (0,39 нг/мл).",
-            "limitations": [
-              "На рівень феритину додатково вплинули введення внутрішньовенного й перорального заліза у 2025 році, гемотрансфузії та стеатогепатоз."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H2",
-          "direction": "support",
-          "rationale": "Збереження СРБ 60,35 мг/л і ШОЕ 85 мм/год при виписці в серпні 2025 року після антибактеріальної терапії підтримує неінфекційне системне аутозапалення.",
-          "source_ref": {
-            "object_id": "OB-RB-98B4E9A5FB454D1C",
-            "version_id": "COV-E291EC220E2018A5D3326DA2",
-            "source_fact_ids": [
-              "CF-98B4E9A5FB454D1C"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H4",
-              "H5"
-            ],
-            "rationale": "Збереження СРБ 60,35 мг/л і ШОЕ 85 мм/год при виписці в серпні 2025 року після антибактеріальної терапії підтримує неінфекційне системне аутозапалення.",
-            "limitations": [
-              "Без черезстравохідної ехокардіографії збережений СРБ після виписки не виключав неповністю санованого глибокого інфекційного вогнища."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H2",
-          "direction": "support",
-          "rationale": "Повторне збереження СРБ 46,6 мг/л і ШОЕ 36 мм/год 30.11.2026 після курсу дексаметазону свідчить про стійкість запального фенотипу.",
-          "source_ref": {
-            "object_id": "OB-RB-1BD0E00E45D24D8F",
-            "version_id": "COV-F5158C9614CA34EACB8EABFC",
-            "source_fact_ids": [
-              "CF-1BD0E00E45D24D8F"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H4",
-              "H5"
-            ],
-            "rationale": "Повторне збереження СРБ 46,6 мг/л і ШОЕ 36 мм/год 30.11.2026 після курсу дексаметазону свідчить про стійкість запального фенотипу.",
-            "limitations": [
-              "Дата фактичного забору крові на бланку 30.11.2026 не зазначена (лише дата замовлення)."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H2",
-          "direction": "support",
-          "rationale": "Стерильний посів крові 17.11.2026 при СРБ 115,8 мг/л та низькому прокальцитоніні 0,39 нг/мл підтримує асептичну природу листопадового запального спалаху.",
-          "source_ref": {
-            "object_id": "FD-SF-66AAFD510E755A5F",
-            "version_id": "COV-F09413D7EF9486A4B3C7292A",
-            "source_fact_ids": [
-              "CF-66AAFD510E755A5F"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5"
-            ],
-            "rationale": "Стерильний посів крові 17.11.2026 при СРБ 115,8 мг/л та низькому прокальцитоніні 0,39 нг/мл підтримує асептичну природу листопадового запального спалаху.",
-            "limitations": [
-              "Одноразовий негативний посів крові не виключає підгострий ендокардит або інфекцію біоплівки ортопедичного імпланта."
             ]
           }
         },
@@ -39116,31 +38755,6 @@
           }
         },
         {
-          "hypothesis_id": "H2",
-          "direction": "neutral",
-          "rationale": "Серопозитивність за ревматоїдним фактором (15,3 МО/мл) і діагноз ревматоїдного артриту в анамнезі часто передують розпізнаванню VEXAS-синдрому як «рефрактерного до метотрексату артриту».",
-          "source_ref": {
-            "object_id": "OB-RB-B2C7C58CD65A1812",
-            "version_id": "COV-A7E24D946BBB053A1313C103",
-            "source_fact_ids": [
-              "CF-B2C7C58CD65A1812"
-            ]
-          },
-          "assessment": {
-            "argument_type": "context_only",
-            "claim_scope": "observed_feature",
-            "specificity": "undetermined",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5"
-            ],
-            "rationale": "Серопозитивність за ревматоїдним фактором (15,3 МО/мл) і діагноз ревматоїдного артриту в анамнезі часто передують розпізнаванню VEXAS-синдрому як «рефрактерного до метотрексату артриту».",
-            "limitations": [
-              "Помірне підвищення ревматоїдного фактора трапляється як при ревматоїдному артриті, так і при хронічних інфекціях або VEXAS."
-            ]
-          }
-        },
-        {
           "hypothesis_id": "H3",
           "direction": "support",
           "rationale": "Вихідний макроцитоз (MCV 105,5 фл) при глибокій анемії (66 г/л) уже в липні 2025 року демонструє понад 16-місячну тривалість макроцитарної анемії.",
@@ -39169,109 +38783,6 @@
         {
           "hypothesis_id": "H3",
           "direction": "support",
-          "rationale": "Збереження макроцитозу (MCV 107,7 фл при нормі 80,0–99,0; гемоглобін 94 г/л) 30.11.2026 після стаціонарного лікування й трансфузій підтримує потребу виключити мієлодисплазію.",
-          "source_ref": {
-            "object_id": "OB-RB-444D34E98AEF1FE5",
-            "version_id": "COV-C815D8EC1F54D38FEE02FB2D",
-            "source_fact_ids": [
-              "CF-444D34E98AEF1FE5"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1",
-              "H2"
-            ],
-            "rationale": "Збереження макроцитозу (MCV 107,7 фл при нормі 80,0–99,0; гемоглобін 94 г/л) 30.11.2026 після стаціонарного лікування й трансфузій підтримує потребу виключити мієлодисплазію.",
-            "limitations": [
-              "Для повної нормалізації MCV після початку терапії фолієвою кислотою потрібно 6–8 тижнів (час оновлення еритроцитів), тому термін 30.11.2026 ще заранній."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H3",
-          "direction": "support",
-          "rationale": "Високий рівень вітаміну B12 (1504 пг/мл) виключає класичний дефіцит вітаміну B12 і часто супроводжує мієлоїдні новоутворення або гепатопатію.",
-          "source_ref": {
-            "object_id": "OB-RB-ED5EEDDE7BF7BD92",
-            "version_id": "COV-2943CBD3FC5FDB25473D5F26",
-            "source_fact_ids": [
-              "CF-ED5EEDDE7BF7BD92"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H8"
-            ],
-            "rationale": "Високий рівень вітаміну B12 (1504 пг/мл) виключає класичний дефіцит вітаміну B12 і часто супроводжує мієлоїдні новоутворення або гепатопатію.",
-            "limitations": [
-              "Високий загальний вітамін B12 не виключає функціонального дефіциту без метилмалонової кислоти й може бути наслідком гепатопатії чи ін’єкцій."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H3",
-          "direction": "support",
-          "rationale": "Нормальні рівні міді (17,2 мкмоль/л, референс 11,02–22,03) і церулоплазміну (38,9 мг/дл, референс 22,0–58,0) виключають дефіцит міді як зворотний імітатор мієлодисплазії.",
-          "source_ref": {
-            "object_id": "OB-RB-E6B9654029D87A56",
-            "version_id": "COV-F6735C250CAC22F5891511C8",
-            "source_fact_ids": [
-              "CF-E6B9654029D87A56"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Нормальні рівні міді (17,2 мкмоль/л, референс 11,02–22,03) і церулоплазміну (38,9 мг/дл, референс 22,0–58,0) виключають дефіцит міді як зворотний імітатор мієлодисплазії.",
-            "limitations": [
-              "Церулоплазмін є білком гострої фази запалення, однак нормальна загальна мідь усередині референсу надійно знижує ймовірність дефіциту міді."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H3",
-          "direction": "support",
-          "rationale": "Негативна пряма проба Кумбса виключає аутоімунну гемолітичну анемію як причину тяжкого рецидивного зниження гемоглобіну.",
-          "source_ref": {
-            "object_id": "OB-RB-3333875A5D052AC2",
-            "version_id": "COV-CCEDBF34AAC7D75FCE186096",
-            "source_fact_ids": [
-              "CF-3333875A5D052AC2"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1",
-              "H2"
-            ],
-            "rationale": "Негативна пряма проба Кумбса виключає аутоімунну гемолітичну анемію як причину тяжкого рецидивного зниження гемоглобіну.",
-            "limitations": [
-              "Негативна пряма проба Кумбса не виключає неімунного чи інтрамедулярного гемолізу, для якого потрібні ЛДГ, непрямий білірубін і ретикулоцити."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H3",
-          "direction": "support",
           "rationale": "Перший зафіксований епізод моноцитозу вище порогів WHO 2022 (0,74 ×10⁹/л і 11,9% 05.08.2025) передував подальшому зростанню моноцитів 11.08.2025.",
           "source_ref": {
             "object_id": "OB-RB-28953B42256A9E41",
@@ -39291,56 +38802,6 @@
             "rationale": "Перший зафіксований епізод моноцитозу вище порогів WHO 2022 (0,74 ×10⁹/л і 11,9% 05.08.2025) передував подальшому зростанню моноцитів 11.08.2025.",
             "limitations": [
               "Припадав на період виходу зі стаціонарного лікування ентерококової бактеріємії та відновлення після антибіотиків."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H3",
-          "direction": "support",
-          "rationale": "Виражений абсолютний і відносний моноцитоз 11.08.2025 (1,39 ×10⁹/л; 11%) перевищує діагностичний поріг ХММЛ (≥0,5 ×10⁹/л і ≥10%).",
-          "source_ref": {
-            "object_id": "OB-RB-A14A65002287E5ED",
-            "version_id": "COV-9F412AEBB7BA4D961EBDCE13",
-            "source_fact_ids": [
-              "CF-A14A65002287E5ED"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1"
-            ],
-            "rationale": "Виражений абсолютний і відносний моноцитоз 11.08.2025 (1,39 ×10⁹/л; 11%) перевищує діагностичний поріг ХММЛ (≥0,5 ×10⁹/л і ≥10%).",
-            "limitations": [
-              "Отриманий напередодні виписки після стихання інфекції й перерви метотрексату, коли типовий реактивний моноцитоз відновлення."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H3",
-          "direction": "support",
-          "rationale": "Повторний абсолютний і відносний моноцитоз 30.11.2026 (1,03 ×10⁹/л; 14,67%) через 15 місяців формує вже третє перевищення порогів WHO 2022.",
-          "source_ref": {
-            "object_id": "OB-RB-F5B09888747BED31",
-            "version_id": "COV-F3E51FB39BA18C9C40A68B37",
-            "source_fact_ids": [
-              "CF-F5B09888747BED31"
-            ]
-          },
-          "assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1"
-            ],
-            "rationale": "Повторний абсолютний і відносний моноцитоз 30.11.2026 (1,03 ×10⁹/л; 14,67%) через 15 місяців формує вже третє перевищення порогів WHO 2022.",
-            "limitations": [
-              "Збігається з регенераторним відскоком тромбоцитів 631 ×10⁹/л після паузи метотрексату й введення фолатів — потребує 3-місячного контролю стійкості."
             ]
           }
         },
@@ -39396,56 +38857,6 @@
           }
         },
         {
-          "hypothesis_id": "H3",
-          "direction": "refute",
-          "rationale": "Непостійність моноцитозу (знижені або нормальні рівні 0,03–0,54 ×10⁹/л у липні 2025 та 16–23.11.2026 на тлі мієлосупресії й дексаметазону) не відповідає критерію безперервного 3-місячного моноцитозу ХММЛ.",
-          "source_ref": {
-            "object_id": "OB-RB-5B4BC78631308B8F",
-            "version_id": "COV-28382E610F3FDC7A55C4EDC3",
-            "source_fact_ids": [
-              "CF-5B4BC78631308B8F"
-            ]
-          },
-          "assessment": {
-            "argument_type": "sample_limited_counterevidence",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1"
-            ],
-            "rationale": "Непостійність моноцитозу (знижені або нормальні рівні 0,03–0,54 ×10⁹/л у липні 2025 та 16–23.11.2026 на тлі мієлосупресії й дексаметазону) не відповідає критерію безперервного 3-місячного моноцитозу ХММЛ.",
-            "limitations": [
-              "Терапія глюкокортикоїдами та гостра мієлосупресія метотрексатом здатні тимчасово маскувати істинний хронічний моноцитоз."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H3",
-          "direction": "neutral",
-          "rationale": "Незрілі гранулоцити (0,6%, референс 0,0–1,1%) та нормобласти (0,2%, референс 0,0–0,6%) 30.11.2026 у межах референсу, а селезінка в листопаді 2026 року не збільшена.",
-          "source_ref": {
-            "object_id": "OB-RB-5818B4968913EDB4",
-            "version_id": "COV-863F95778E3E466D5AE150CA",
-            "source_fact_ids": [
-              "CF-5818B4968913EDB4"
-            ]
-          },
-          "assessment": {
-            "argument_type": "context_only",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Незрілі гранулоцити (0,6%, референс 0,0–1,1%) та нормобласти (0,2%, референс 0,0–0,6%) 30.11.2026 у межах референсу, а селезінка в листопаді 2026 року не збільшена.",
-            "limitations": [
-              "Автоматизовані показники аналізатора не замінюють ручної мікроскопії мазка гематологом для пошуку дисплазії чи поодиноких бластів."
-            ]
-          }
-        },
-        {
           "hypothesis_id": "H4",
           "direction": "support",
           "rationale": "Два послідовні позитивні посіви крові з ростом ентерокока фекального (22–23.07.2025) є високим чинником ризику підгострого інфекційного ендокардиту в чоловіка з урологічною патологією.",
@@ -39467,185 +38878,6 @@
             "rationale": "Два послідовні позитивні посіви крові з ростом ентерокока фекального (22–23.07.2025) є високим чинником ризику підгострого інфекційного ендокардиту в чоловіка з урологічною патологією.",
             "limitations": [
               "Посіви виконано 16 місяців тому; сучасний статус персистенції збудника без серійних посівів поза антибіотиками не підтверджений."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H4",
-          "direction": "support",
-          "rationale": "На трансторакальній ехокардіографії 21.07.2025 зафіксовано фіброз стулок аортального клапана за відсутності черезстравохідної ехокардіографії — анатомічний субстрат високого ризику при ентерококовій бактеріємії.",
-          "source_ref": {
-            "object_id": "FD-SF-0AE3E5BFB88B96A9",
-            "version_id": "COV-90B46475B43370940D076B2B",
-            "source_fact_ids": [
-              "CF-0AE3E5BFB88B96A9"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5",
-              "H11"
-            ],
-            "rationale": "На трансторакальній ехокардіографії 21.07.2025 зафіксовано фіброз стулок аортального клапана за відсутності черезстравохідної ехокардіографії — анатомічний субстрат високого ризику при ентерококовій бактеріємії.",
-            "limitations": [
-              "Трансторакальна ехокардіографія має обмежену чутливість до дрібних вегетацій або параклапанних ускладнень нативного клапана."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H4",
-          "direction": "support",
-          "rationale": "На повторній ехокардіографії 18.11.2026 фракція викиду лівого шлуночка знизилася з 64% до 57% із дилатацією лівого передсердя (4,2 см), а на рентгенограмі підтверджено металоостеосинтез лівої великогомілкової кістки (пластина і 9 гвинтів); черезстравохідна ехокардіографія досі не проведена.",
-          "source_ref": {
-            "object_id": "FD-SF-CC79791BAB15B9AC",
-            "version_id": "COV-A504D8BA84D803F93CFD67BA",
-            "source_fact_ids": [
-              "CF-CC79791BAB15B9AC"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H11",
-              "H5"
-            ],
-            "rationale": "На повторній ехокардіографії 18.11.2026 фракція викиду лівого шлуночка знизилася з 64% до 57% із дилатацією лівого передсердя (4,2 см), а на рентгенограмі підтверджено металоостеосинтез лівої великогомілкової кістки (пластина і 9 гвинтів); черезстравохідна ехокардіографія досі не проведена.",
-            "limitations": [
-              "Зниження фракції викиду до 57% може відображати гіпертонічне, діабетичне чи анемічне навантаження міокарда, а не лише клапанну інфекцію."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H4",
-          "direction": "support",
-          "rationale": "Схема антибіотикотерапії в серпні 2025 року (ванкоміцин і лінезолід без стандартної подвійної бактерицидної комбінації з бета-лактамом) не відповідає стандартним схемам лікування ентерококового ендокардиту.",
-          "source_ref": {
-            "object_id": "FD-SF-949A0460E83C07A7",
-            "version_id": "COV-8B6D976AA8B6CA84409CD266",
-            "source_fact_ids": [
-              "CF-949A0460E83C07A7"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Схема антибіотикотерапії в серпні 2025 року (ванкоміцин і лінезолід без стандартної подвійної бактерицидної комбінації з бета-лактамом) не відповідає стандартним схемам лікування ентерококового ендокардиту.",
-            "limitations": [
-              "У виписці зазначено чутливість штаму до ванкоміцину й лінезоліду, але відсутні точна тривалість курсів і мінімальні інгібуючі концентрації."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H4",
-          "direction": "support",
-          "rationale": "Позитивні нітрити й виражена гематурія в аналізі сечі 16.07.2025 разом із хронічним простатитом і конкрементом нирки 8–10 мм формують типовий урогенітальний вхідний шлях для ентерококової інфекції.",
-          "source_ref": {
-            "object_id": "FD-SF-3EC99EB57D49F129",
-            "version_id": "COV-AEE5C522C4C42B582EDD9366",
-            "source_fact_ids": [
-              "CF-3EC99EB57D49F129"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H10"
-            ],
-            "rationale": "Позитивні нітрити й виражена гематурія в аналізі сечі 16.07.2025 разом із хронічним простатитом і конкрементом нирки 8–10 мм формують типовий урогенітальний вхідний шлях для ентерококової інфекції.",
-            "limitations": [
-              "Посів сечі 31.07.2025 був стерильним уже на тлі лікування, а актуальний посів сечі у 2026 році відсутній."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H4",
-          "direction": "support",
-          "rationale": "Неповна нормалізація СРБ (60,35 мг/л) та ШОЕ (85 мм/год) на момент виписки в серпні 2025 року залишає можливість неповністю санованого глибокого вогнища.",
-          "source_ref": {
-            "object_id": "OB-RB-98B4E9A5FB454D1C",
-            "version_id": "COV-E291EC220E2018A5D3326DA2",
-            "source_fact_ids": [
-              "CF-98B4E9A5FB454D1C"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H5"
-            ],
-            "rationale": "Неповна нормалізація СРБ (60,35 мг/л) та ШОЕ (85 мм/год) на момент виписки в серпні 2025 року залишає можливість неповністю санованого глибокого вогнища.",
-            "limitations": [
-              "Збереження СРБ на рівні 60 мг/л також типове для неінфекційного системного аутозапалення (VEXAS або ревматичного процесу)."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H4",
-          "direction": "support",
-          "rationale": "Повторно підвищений СРБ (46,6 мг/л після 115,8 мг/л) у листопаді 2026 року зберігає показання до цільового виключення млявої інфекції клапана чи імпланта.",
-          "source_ref": {
-            "object_id": "OB-RB-1BD0E00E45D24D8F",
-            "version_id": "COV-F5158C9614CA34EACB8EABFC",
-            "source_fact_ids": [
-              "CF-1BD0E00E45D24D8F"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H5"
-            ],
-            "rationale": "Повторно підвищений СРБ (46,6 мг/л після 115,8 мг/л) у листопаді 2026 року зберігає показання до цільового виключення млявої інфекції клапана чи імпланта.",
-            "limitations": [
-              "Суттєве зниження СРБ без призначення цілеспрямованих антиентерококових антибіотиків у листопаді 2026 року робить активний сепсис менш імовірним."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H4",
-          "direction": "refute",
-          "rationale": "Контрольні посіви крові й сечі 31.07.2025 (візуально підтверджено обидва біоматеріали) показали відсутність росту флори.",
-          "source_ref": {
-            "object_id": "FD-SF-B60CD606DBBA0780",
-            "version_id": "COV-CA252D21D7894FE9EABB4314",
-            "source_fact_ids": [
-              "CF-B60CD606DBBA0780"
-            ]
-          },
-          "assessment": {
-            "argument_type": "sample_limited_counterevidence",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Контрольні посіви крові й сечі 31.07.2025 (візуально підтверджено обидва біоматеріали) показали відсутність росту флори.",
-            "limitations": [
-              "Стерилізація посівів на тлі антибіотикотерапії не гарантує ерадикації вегетації чи біоплівки імпланта."
             ]
           }
         },
@@ -39753,32 +38985,6 @@
         },
         {
           "hypothesis_id": "H5",
-          "direction": "support",
-          "rationale": "Помірно підвищений ревматоїдний фактор (15,3 МО/мл) і позитивні антитіла до тиреопероксидази (89 МО/мл) підтверджують аутоімунне тло.",
-          "source_ref": {
-            "object_id": "OB-RB-B2C7C58CD65A1812",
-            "version_id": "COV-A7E24D946BBB053A1313C103",
-            "source_fact_ids": [
-              "CF-B2C7C58CD65A1812"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H11"
-            ],
-            "rationale": "Помірно підвищений ревматоїдний фактор (15,3 МО/мл) і позитивні антитіла до тиреопероксидази (89 МО/мл) підтверджують аутоімунне тло.",
-            "limitations": [
-              "Низькопозитивний ревматоїдний фактор не доводить системного ревматоїдного васкуліту чи високої активності артриту."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H5",
           "direction": "refute",
           "rationale": "Негативні антитіла до протеїнази-3 (0,6 Од/мл, референс <2) і мієлопероксидази (0,2 Од/мл, референс <3,5), низькі ANA (0,5) та відсутність LE-клітин не підтримують васкуліт, асоційований з антинейтрофільними цитоплазматичними антитілами (ANCA), чи системний червоний вовчак.",
           "source_ref": {
@@ -39828,32 +39034,6 @@
           }
         },
         {
-          "hypothesis_id": "H5",
-          "direction": "neutral",
-          "rationale": "У липні 2025 року активність ревматоїдного артриту ревматолог оцінив як 0 попри пік СРБ 354,5 мг/л, що вказує на ймовірне альтернативне джерело системного запалення.",
-          "source_ref": {
-            "object_id": "FD-SF-3BB6F8406DB05451",
-            "version_id": "COV-4C69B1F31A0AB8AF717FCD09",
-            "source_fact_ids": [
-              "CF-3BB6F8406DB05451"
-            ]
-          },
-          "assessment": {
-            "argument_type": "context_only",
-            "claim_scope": "observed_feature",
-            "specificity": "undetermined",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H4"
-            ],
-            "rationale": "У липні 2025 року активність ревматоїдного артриту ревматолог оцінив як 0 попри пік СРБ 354,5 мг/л, що вказує на ймовірне альтернативне джерело системного запалення.",
-            "limitations": [
-              "Клінічні індекси активності суглобів можуть бути низькими на тлі позасуглобового запалення або системних глюкокортикоїдів."
-            ]
-          }
-        },
-        {
           "hypothesis_id": "H6",
           "direction": "support",
           "rationale": "Стійко висока ШОЕ (85–94 мм/год у 2025 році; 36 мм/год 30.11.2026), рецидивна анемія, хронічна хвороба нирок, полінейропатія й тромбоз потребують базового виключення моноклональної гамопатії або прихованої пухлини.",
@@ -39881,32 +39061,6 @@
         },
         {
           "hypothesis_id": "H6",
-          "direction": "support",
-          "rationale": "Полінейропатія змішаного генезу в поєднанні з гепатомегалією, серозитом, тромбоцитозом і тромбозами формально перекривається з моноклональною гамопатією клінічного значення або синдромом POEMS.",
-          "source_ref": {
-            "object_id": "FD-SF-37D680AC1AEF1F02",
-            "version_id": "COV-CFC6FE50BE111A90BD66EBB1",
-            "source_fact_ids": [
-              "CF-37D680AC1AEF1F02"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5",
-              "H11"
-            ],
-            "rationale": "Полінейропатія змішаного генезу в поєднанні з гепатомегалією, серозитом, тромбоцитозом і тромбозами формально перекривається з моноклональною гамопатією клінічного значення або синдромом POEMS.",
-            "limitations": [
-              "У пацієнта вже є типові альтернативні причини полінейропатії (цукровий діабет 2 типу, дефіцит фолатів, метотрексат), а електронейроміографія ще не виконана."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H6",
           "direction": "refute",
           "rationale": "Нормальний загальний білок сироватки (66,9–75,0 г/л; фактично 71,3 г/л 05.08.2025 після виправлення помилки одиниць МІС), нормальний альбумін і відсутність гіперкальціємії свідчать проти класичної гіперсекреторної мієломи.",
           "source_ref": {
@@ -39927,56 +39081,6 @@
             "rationale": "Нормальний загальний білок сироватки (66,9–75,0 г/л; фактично 71,3 г/л 05.08.2025 після виправлення помилки одиниць МІС), нормальний альбумін і відсутність гіперкальціємії свідчать проти класичної гіперсекреторної мієломи.",
             "limitations": [
               "Нормальний загальний білок не виключає мієлому легких ланцюгів або моноклональну гамопатію без власних електрофорезу, імунофіксації та вільних легких ланцюгів."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H6",
-          "direction": "refute",
-          "rationale": "Чиста КТ тулуба з контрастуванням, відсутність новоутворень на відеогастроскопії й колоноскопії та нормальні СЕА (3,35 нг/мл) і СА 19-9 (5,2 Од/мл) у липні 2025 року зменшують імовірність великої солідної пухлини.",
-          "source_ref": {
-            "object_id": "FD-SF-ED7514311657C026",
-            "version_id": "COV-155C3EBCAC755145131F3B39",
-            "source_fact_ids": [
-              "CF-ED7514311657C026"
-            ]
-          },
-          "assessment": {
-            "argument_type": "sample_limited_counterevidence",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Чиста КТ тулуба з контрастуванням, відсутність новоутворень на відеогастроскопії й колоноскопії та нормальні СЕА (3,35 нг/мл) і СА 19-9 (5,2 Од/мл) у липні 2025 року зменшують імовірність великої солідної пухлини.",
-            "limitations": [
-              "Від часу єдиної КТ тулуба й ендоскопії минуло понад 16 місяців, а ПСА, ЛДГ, бета-2-мікроглобулін і біопсія кісткового мозку відсутні."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H6",
-          "direction": "neutral",
-          "rationale": "Згадки про множинну мієлому й вільні легкі ланцюги у сканах належали іншим пацієнтам і повністю виключені — жодного власного тесту на моноклональний білок пацієнту ще не проводили.",
-          "source_ref": {
-            "object_id": "FD-SF-71CE17B70CCE6CB2",
-            "version_id": "COV-D8493DAFE3C9C42E86F4F03B",
-            "source_fact_ids": [
-              "CF-71CE17B70CCE6CB2"
-            ]
-          },
-          "assessment": {
-            "argument_type": "context_only",
-            "claim_scope": "observed_feature",
-            "specificity": "undetermined",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H12"
-            ],
-            "rationale": "Згадки про множинну мієлому й вільні легкі ланцюги у сканах належали іншим пацієнтам і повністю виключені — жодного власного тесту на моноклональний білок пацієнту ще не проводили.",
-            "limitations": [
-              "Вилучення чужих сканерних фрагментів усуває хибний доказ, але не замінює власного скринінгу за критеріями IMWG."
             ]
           }
         },
@@ -40079,31 +39183,6 @@
             "rationale": "Співвідношення АСТ 81,5 > АЛТ 66,2 Од/л у поєднанні зі стеатогепатозом 2–3 ст., дефіцитом фолатів 1,8 нг/мл, високим вітаміном B12 1504 пг/мл, гіпокаліємією 3,36 ммоль/л, кетонурією й полінейропатією формує можливий токсично-нутритивний кофактор.",
             "limitations": [
               "У медичній документації повністю відсутній структурований анамнез щодо вживання алкоголю й харчування, а також рівні ГГТ і білірубіну."
-            ]
-          }
-        },
-        {
-          "hypothesis_id": "H8",
-          "direction": "support",
-          "rationale": "Транзиторна гіперамілаземія (58 → 414,7 Од/л) сумісна як із нирковим зниженням кліренсу амілази, так і з метаболічно-токсичним або медикаментозним подразненням підшлункової залози.",
-          "source_ref": {
-            "object_id": "OB-RB-CABA592D897B142F",
-            "version_id": "COV-BB48A2AB1D9C97AD2D661DEC",
-            "source_fact_ids": [
-              "CF-CABA592D897B142F"
-            ]
-          },
-          "assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H10"
-            ],
-            "rationale": "Транзиторна гіперамілаземія (58 → 414,7 Од/л) сумісна як із нирковим зниженням кліренсу амілази, так і з метаболічно-токсичним або медикаментозним подразненням підшлункової залози.",
-            "limitations": [
-              "Рівень панкреатичної ліпази не визначали, а УЗД не показало набряку підшлункової залози."
             ]
           }
         },
@@ -58614,23 +57693,9 @@
           "date": "2026-11-16"
         },
         {
-          "id": "FD-SF-3BB6F8406DB05451",
-          "kind": "finding",
-          "label": "Ревматолог: серопозитивний РА (активність 0), анемія важкого ступеня, лихоманка неуточнена, амілоїдоз (?); рекомендовано ВІДМІНИТИ метотрексат, аналіз на амілоїд-А, консультацію гематолога. Гематолог: лейкемоїдна реакція",
-          "event_id": "EV-ST-0287E57F2CD338E7",
-          "date": "2025-07-23"
-        },
-        {
           "id": "OB-RB-CA8926C408D90B35",
           "kind": "observation",
           "label": "Середній об'єм еритроцитів (MCV): 126.8 fl",
-          "event_id": "EV-ST-23D600E527816283",
-          "date": "2026-11-16"
-        },
-        {
-          "id": "OB-RB-A364F5E508158F7C",
-          "kind": "observation",
-          "label": "Лейкоцити (WBC): 3.12 10⁹/L",
           "event_id": "EV-ST-23D600E527816283",
           "date": "2026-11-16"
         },
@@ -58663,13 +57728,6 @@
           "date": null
         },
         {
-          "id": "FD-SF-C8160DF5780DAC23",
-          "kind": "finding",
-          "label": "Протягом 6 міс субфебрилітет до 37 °C і часті ГРВІ; 3 тиж тому — діарея, болючі виразки в ротовій порожнині, лихоманка до 38 °C, загострення геморою; останній місяць — лихоманка до 39 °C, озноби, слабкість, біль у попере",
-          "event_id": "EV-ST-E9AB07CE0CB3F9BF",
-          "date": "2025-07-16"
-        },
-        {
           "id": "OB-RB-DAC6F6F5910DDEC4",
           "kind": "observation",
           "label": "Аспартатамінотрансфераза (АСТ): 81.5 Од/л",
@@ -58698,39 +57756,11 @@
           "date": "2026-10-15"
         },
         {
-          "id": "OB-RB-1BD0E00E45D24D8F",
-          "kind": "observation",
-          "label": "С-реактивний білок (СРБ): 46.6 мг/л",
-          "event_id": "EV-ST-62E6AFA489B9EF1D",
-          "date": null
-        },
-        {
           "id": "OB-RB-97EE8E6FF5439B78",
           "kind": "observation",
           "label": "Середній об'єм еритроцитів (MCV): 104.4 fl",
           "event_id": "EV-ST-6799FB499C5F7464",
           "date": "2025-07-17"
-        },
-        {
-          "id": "FD-SF-8D1688A7FEA58FF4",
-          "kind": "finding",
-          "label": "За анамнезом виписки: після повторної травми лівого коліна 07.03.2025 (після МОС 2023 р.) 02.04.2025 виявлено тромбоз глибоких вен лівої нижньої кінцівки (стегново-підколінно-гомілковий сегмент без флотації), субкомпенса",
-          "event_id": "EV-ST-3F9EB6681D2093BB",
-          "date": "2025-04-02"
-        },
-        {
-          "id": "OB-RB-FEC830FDB8A82AE5",
-          "kind": "observation",
-          "label": "Феритин: 1500.0 нг/мл",
-          "event_id": "EV-ST-4DFDC8AAEE7302B3",
-          "date": null
-        },
-        {
-          "id": "OB-RB-98B4E9A5FB454D1C",
-          "kind": "observation",
-          "label": "С-реактивний білок (СРБ): 60.35 мг/л",
-          "event_id": "EV-ST-58E4AB52DB3C8D7B",
-          "date": "2025-08-11"
         },
         {
           "id": "FD-SF-66AAFD510E755A5F",
@@ -58747,13 +57777,6 @@
           "date": "2025-07-22"
         },
         {
-          "id": "OB-RB-B2C7C58CD65A1812",
-          "kind": "observation",
-          "label": "Ревматоїдний фактор (РФ): 15.3 МО/мл",
-          "event_id": "EV-ST-8368E73DC7965CA2",
-          "date": "2025-07-21"
-        },
-        {
           "id": "OB-RB-5D14A347D58D37C2",
           "kind": "observation",
           "label": "Середній об'єм еритроцитів (MCV): 105.5 fl",
@@ -58761,102 +57784,11 @@
           "date": "2025-07-20"
         },
         {
-          "id": "OB-RB-444D34E98AEF1FE5",
-          "kind": "observation",
-          "label": "Середній об'єм еритроцитів (MCV): 107.7 fl",
-          "event_id": "EV-ST-62E6AFA489B9EF1D",
-          "date": null
-        },
-        {
-          "id": "OB-RB-ED5EEDDE7BF7BD92",
-          "kind": "observation",
-          "label": "Вітамін В12: 1504.0 пг/мл",
-          "event_id": "EV-ST-D785A8E7F756CA52",
-          "date": "2026-11-24"
-        },
-        {
-          "id": "OB-RB-E6B9654029D87A56",
-          "kind": "observation",
-          "label": "Мідь: 17.2 мкмоль/л",
-          "event_id": "EV-ST-7230AA70F7256F49",
-          "date": null
-        },
-        {
-          "id": "OB-RB-3333875A5D052AC2",
-          "kind": "observation",
-          "label": "Пряма проба Кумбса: Аутоімунні антитіла до еритроцитів не виявлено (негативна)",
-          "event_id": "EV-ST-7230AA70F7256F49",
-          "date": null
-        },
-        {
           "id": "OB-RB-28953B42256A9E41",
           "kind": "observation",
           "label": "Моноцити абсолютні (MON #): 0.74 10⁹/L",
           "event_id": "EV-ST-6F7FAF71B254D6E4",
           "date": "2025-08-05"
-        },
-        {
-          "id": "OB-RB-A14A65002287E5ED",
-          "kind": "observation",
-          "label": "Моноцити абсолютні (MON #): 1.39 10⁹/L",
-          "event_id": "EV-ST-58E4AB52DB3C8D7B",
-          "date": "2025-08-11"
-        },
-        {
-          "id": "OB-RB-F5B09888747BED31",
-          "kind": "observation",
-          "label": "Моноцити абсолютні (MON #): 1.03 Г/л",
-          "event_id": "EV-ST-62E6AFA489B9EF1D",
-          "date": null
-        },
-        {
-          "id": "OB-RB-5B4BC78631308B8F",
-          "kind": "observation",
-          "label": "Моноцити абсолютні (MON #): 0.18 10⁹/L",
-          "event_id": "EV-ST-23D600E527816283",
-          "date": "2026-11-16"
-        },
-        {
-          "id": "OB-RB-5818B4968913EDB4",
-          "kind": "observation",
-          "label": "Незрілі гранулоцити (IG %): 0.6 %",
-          "event_id": "EV-ST-62E6AFA489B9EF1D",
-          "date": null
-        },
-        {
-          "id": "FD-SF-0AE3E5BFB88B96A9",
-          "kind": "finding",
-          "label": "ФВ ЛШ 64% (Simpson), концентрична гіпертрофія ЛШ (МШП 13 мм, ЗС 13 мм, іММ ЛШ 119 г/м²), діастолічна дисфункція I ст, фіброз аортального клапана, мінімальний гідроперикард 6–7 мм, легеневої гіпертензії немає (19 мм рт. с",
-          "event_id": "EV-ST-65954AA39CB2B88E",
-          "date": "2025-07-21"
-        },
-        {
-          "id": "FD-SF-CC79791BAB15B9AC",
-          "kind": "finding",
-          "label": "ЕхоКГ: ФВ ЛШ 57% (зниження з 64% у 07.2025), помірна дилатація ЛП (4,2 см), КДР 5,5 см, стінки 1,0 см, клапанні структури не змінені. ЕКГ: синусова тахікардія 112/хв, аберантні суправентрикулярні екстрасистоли. Рентген л",
-          "event_id": "EV-ST-F021BC1E130B59E3",
-          "date": "2026-11-18"
-        },
-        {
-          "id": "FD-SF-949A0460E83C07A7",
-          "kind": "finding",
-          "label": "Отримував лінезолід 600 мг 2р/д в/в, ванкоміцин 1,0 г 2р/д в/в, флюконазол 200 мг в/в, ксарелто 20 мг, тардіферон, глюкофаж, тритаце, небілет, розувастатин, нольпазу, фуросемід. При виписці рекомендовано: лінезолід 600 м",
-          "event_id": "EV-ST-58E4AB52DB3C8D7B",
-          "date": "2025-08-12"
-        },
-        {
-          "id": "FD-SF-3EC99EB57D49F129",
-          "kind": "finding",
-          "label": "Кров +3 (250 еритр/мкл), білок 0,3 г/л, нітрити +, щільність 1,015, лейкоцити в нормі, глюкоза та кетони відсутні.",
-          "event_id": "EV-ST-E9AB07CE0CB3F9BF",
-          "date": "2025-07-16"
-        },
-        {
-          "id": "FD-SF-B60CD606DBBA0780",
-          "kind": "finding",
-          "label": "Патогенна і умовно-патогенна флора не виявлена (матеріал: кров, сеча — візуально підтверджено обидва матеріали на с. 4).",
-          "event_id": "EV-ST-F86C7EEB8E4C1495",
-          "date": "2025-07-31"
         },
         {
           "id": "OB-RB-51924B7F7AB202F3",
@@ -58885,13 +57817,6 @@
           "label": "Швидкість осідання еритроцитів (ШОЕ): 94.0 мм/год",
           "event_id": "EV-ST-6F7FAF71B254D6E4",
           "date": "2025-08-05"
-        },
-        {
-          "id": "FD-SF-37D680AC1AEF1F02",
-          "kind": "finding",
-          "label": "Діагноз: дисметаболічна енцефалопатія на тлі патології печінки (стеатогепатоз 2–3 ст) та гіпокаліємії; полінейропатія змішаного генезу. Рекомендовано ЕНМГ.",
-          "event_id": "EV-ST-A9E5CF0EBEBF81D6",
-          "date": "2026-11-19"
         },
         {
           "id": "OB-RB-ECDE4B528AE5F121",
@@ -59021,26 +57946,6 @@
         },
         {
           "id": "JE-003",
-          "source": "FD-SF-3BB6F8406DB05451",
-          "target": "H1",
-          "direction": "support",
-          "rationale": "Ще 23.07.2025 ревматолог рекомендував відмінити метотрексат на тлі тяжкої анемії й ниркової дисфункції, проте препарат було продовжено до листопада 2026 року.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "quoted_prior_report",
-            "alternative_hypothesis_ids": [
-              "H5"
-            ],
-            "rationale": "Ще 23.07.2025 ревматолог рекомендував відмінити метотрексат на тлі тяжкої анемії й ниркової дисфункції, проте препарат було продовжено до листопада 2026 року.",
-            "limitations": [
-              "Фактична регулярність ін’єкцій метотрексату та супроводу фолієвою кислотою між серпнем 2025 і листопадом 2026 року в документації не деталізована."
-            ]
-          }
-        },
-        {
-          "id": "JE-004",
           "source": "OB-RB-CA8926C408D90B35",
           "target": "H1",
           "direction": "support",
@@ -59062,153 +57967,7 @@
           }
         },
         {
-          "id": "JE-005",
-          "source": "OB-RB-A364F5E508158F7C",
-          "target": "H1",
-          "direction": "support",
-          "rationale": "Лейкопенія 3,12 ×10⁹/л у день госпіталізації разом із макроцитарною анемією й подальшою тромбоцитопенією відображає мультилінійну мієлосупресію.",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H3"
-            ],
-            "rationale": "Лейкопенія 3,12 ×10⁹/л у день госпіталізації разом із макроцитарною анемією й подальшою тромбоцитопенією відображає мультилінійну мієлосупресію.",
-            "limitations": [
-              "Одноразова лейкопенія при госпіталізації може виникати як при медикаментозній мієлотоксичності, так і при VEXAS-синдромі чи мієлодисплазії."
-            ]
-          }
-        },
-        {
-          "id": "JE-006",
-          "source": "OB-RB-CF44D8666F231018",
-          "target": "H1",
-          "direction": "support",
-          "rationale": "Глибокий надир гемоглобіну 54 г/л (падіння з 85 г/л за 4 доби) виник синхронно з піком креатиніну, що узгоджується з гострою декомпенсацією мегалобластного еритропоезу.",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H9",
-              "H7"
-            ],
-            "rationale": "Глибокий надир гемоглобіну 54 г/л (падіння з 85 г/л за 4 доби) виник синхронно з піком креатиніну, що узгоджується з гострою декомпенсацією мегалобластного еритропоезу.",
-            "limitations": [
-              "Темп зниження на 31 г/л за 4 доби занадто стрімкий для самої гіпопродукції й вимагає виключення супутньої прихованої крововтрати або гемодилюції."
-            ]
-          }
-        },
-        {
-          "id": "JE-007",
-          "source": "OB-RB-7291A72B0FD9409A",
-          "target": "H1",
-          "direction": "support",
-          "rationale": "Підйом креатиніну зі 181,91 до 237,5 мкмоль/л різко погіршує ниркове виведення метотрексату безпосередньо перед панцитопенічним надиром.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H10",
-              "H7"
-            ],
-            "rationale": "Підйом креатиніну зі 181,91 до 237,5 мкмоль/л різко погіршує ниркове виведення метотрексату безпосередньо перед панцитопенічним надиром.",
-            "limitations": [
-              "Погіршення фільтрації могло бути багатофакторним (можливий прийом НПЗП, діуретик, анемія 54 г/л, раміприл), без прямого вимірювання концентрації метотрексату в сироватці."
-            ]
-          }
-        },
-        {
-          "id": "JE-008",
-          "source": "OB-RB-0CE903B1E11A8785",
-          "target": "H1",
-          "direction": "support",
-          "rationale": "Підтверджена мазком тромбоцитопенія (91,35 ×10⁹/л за Фоніо; 82 ×10⁹/л на аналізаторі) доводить істинне пригнічення мегакаріоцитопоезу, виключаючи ЕДТА-артефакт.",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H3",
-              "H7"
-            ],
-            "rationale": "Підтверджена мазком тромбоцитопенія (91,35 ×10⁹/л за Фоніо; 82 ×10⁹/л на аналізаторі) доводить істинне пригнічення мегакаріоцитопоезу, виключаючи ЕДТА-артефакт.",
-            "limitations": [
-              "Ручний підрахунок виключив псевдотромбоцитопенію, але не містив опису шизоцитів або морфології дисплазії."
-            ]
-          }
-        },
-        {
-          "id": "JE-009",
-          "source": "OB-RB-48CF2C9D9EF79132",
-          "target": "H1",
-          "direction": "support",
-          "rationale": "Стрімкий регенераторний відскок тромбоцитів із 82 до 631 ×10⁹/л за тиждень після паузи метотрексату й введення фолієвої кислоти характерний для виходу зі зворотної токсичності.",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H3",
-              "H8"
-            ],
-            "rationale": "Стрімкий регенераторний відскок тромбоцитів із 82 до 631 ×10⁹/л за тиждень після паузи метотрексату й введення фолієвої кислоти характерний для виходу зі зворотної токсичності.",
-            "limitations": [
-              "На бланку 30.11.2026 вказано дату замовлення без дати забору, а тромбоцитоз також може супроводжувати запалення або окремі варіанти МДС/МПН."
-            ]
-          }
-        },
-        {
-          "id": "JE-010",
-          "source": "FD-SF-C8160DF5780DAC23",
-          "target": "H1",
-          "direction": "support",
-          "rationale": "Болючі виразки ротової порожнини й діарея в липні 2025 року на тлі прийому метотрексату та ниркової дисфункції узгоджуються з мукозитом метотрексатної токсичності.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "quoted_prior_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Болючі виразки ротової порожнини й діарея в липні 2025 року на тлі прийому метотрексату та ниркової дисфункції узгоджуються з мукозитом метотрексатної токсичності.",
-            "limitations": [
-              "Дані наведено в анамнезі виписки без фотофіксації чи біопсії слизової; виразки ротової порожнини також можливі при аутозапальних синдромах."
-            ]
-          }
-        },
-        {
-          "id": "JE-011",
-          "source": "OB-RB-DAC6F6F5910DDEC4",
-          "target": "H1",
-          "direction": "support",
-          "rationale": "Помірний цитоліз печінки (АСТ 81,5 Од/л, АЛТ 66,2 Од/л) сумісний із гепатотоксичністю метотрексату на тлі стеатогепатозу.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H8"
-            ],
-            "rationale": "Помірний цитоліз печінки (АСТ 81,5 Од/л, АЛТ 66,2 Од/л) сумісний із гепатотоксичністю метотрексату на тлі стеатогепатозу.",
-            "limitations": [
-              "Переважання АСТ над АЛТ неспецифічне й також вимагає виключення алкогольно-метаболічного чинника; ГГТ і білірубін у цій панелі відсутні."
-            ]
-          }
-        },
-        {
-          "id": "JE-012",
+          "id": "JE-004",
           "source": "OB-RB-E6680BD815D67583",
           "target": "H1",
           "direction": "refute",
@@ -59230,7 +57989,7 @@
           }
         },
         {
-          "id": "JE-013",
+          "id": "JE-005",
           "source": "FD-SF-23F0E71F39F92103",
           "target": "H1",
           "direction": "refute",
@@ -59251,7 +58010,7 @@
           }
         },
         {
-          "id": "JE-014",
+          "id": "JE-006",
           "source": "FD-SF-0A68D92EDBB63139",
           "target": "H1",
           "direction": "refute",
@@ -59274,28 +58033,7 @@
           }
         },
         {
-          "id": "JE-015",
-          "source": "OB-RB-1BD0E00E45D24D8F",
-          "target": "H1",
-          "direction": "refute",
-          "rationale": "Збереження підвищеного СРБ (46,6 мг/л) та ШОЕ (36 мм/год) навіть на тлі відновлення кровотворення 30.11.2026 свідчить про незгаслий системний запальний фон.",
-          "argument_assessment": {
-            "argument_type": "sample_limited_counterevidence",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H4"
-            ],
-            "rationale": "Збереження підвищеного СРБ (46,6 мг/л) та ШОЕ (36 мм/год) навіть на тлі відновлення кровотворення 30.11.2026 свідчить про незгаслий системний запальний фон.",
-            "limitations": [
-              "Короткий інтервал після виписки (3 доби) не дозволяє виключити поступове залишкове згасання запалення після госпіталізації."
-            ]
-          }
-        },
-        {
-          "id": "JE-016",
+          "id": "JE-007",
           "source": "OB-RB-97EE8E6FF5439B78",
           "target": "H2",
           "direction": "support",
@@ -59316,7 +58054,7 @@
           }
         },
         {
-          "id": "JE-017",
+          "id": "JE-008",
           "source": "OB-RB-E6680BD815D67583",
           "target": "H2",
           "direction": "support",
@@ -59337,7 +58075,7 @@
           }
         },
         {
-          "id": "JE-018",
+          "id": "JE-009",
           "source": "FD-SF-23F0E71F39F92103",
           "target": "H2",
           "direction": "support",
@@ -59358,28 +58096,7 @@
           }
         },
         {
-          "id": "JE-019",
-          "source": "FD-SF-8D1688A7FEA58FF4",
-          "target": "H2",
-          "direction": "support",
-          "rationale": "Перший епізод тромбозу глибоких вен лівої нижньої кінцівки (02.04.2025) відкрив серію тромботичних ускладнень.",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "quoted_prior_report",
-            "alternative_hypothesis_ids": [
-              "H10",
-              "H5"
-            ],
-            "rationale": "Перший епізод тромбозу глибоких вен лівої нижньої кінцівки (02.04.2025) відкрив серію тромботичних ускладнень.",
-            "limitations": [
-              "Перший епізод виник після повторної травми лівого коліна на тлі металоостеосинтезу, що створює локальний провокуючий чинник."
-            ]
-          }
-        },
-        {
-          "id": "JE-020",
+          "id": "JE-010",
           "source": "FD-SF-0A68D92EDBB63139",
           "target": "H2",
           "direction": "support",
@@ -59401,90 +58118,7 @@
           }
         },
         {
-          "id": "JE-021",
-          "source": "OB-RB-FEC830FDB8A82AE5",
-          "target": "H2",
-          "direction": "support",
-          "rationale": "Виражена гіперферитинемія (1500 → 823,2 нг/мл) поєднується з хронічним системним запаленням при нормальному прокальцитоніні (0,39 нг/мл).",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5",
-              "H11"
-            ],
-            "rationale": "Виражена гіперферитинемія (1500 → 823,2 нг/мл) поєднується з хронічним системним запаленням при нормальному прокальцитоніні (0,39 нг/мл).",
-            "limitations": [
-              "На рівень феритину додатково вплинули введення внутрішньовенного й перорального заліза у 2025 році, гемотрансфузії та стеатогепатоз."
-            ]
-          }
-        },
-        {
-          "id": "JE-022",
-          "source": "OB-RB-98B4E9A5FB454D1C",
-          "target": "H2",
-          "direction": "support",
-          "rationale": "Збереження СРБ 60,35 мг/л і ШОЕ 85 мм/год при виписці в серпні 2025 року після антибактеріальної терапії підтримує неінфекційне системне аутозапалення.",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H4",
-              "H5"
-            ],
-            "rationale": "Збереження СРБ 60,35 мг/л і ШОЕ 85 мм/год при виписці в серпні 2025 року після антибактеріальної терапії підтримує неінфекційне системне аутозапалення.",
-            "limitations": [
-              "Без черезстравохідної ехокардіографії збережений СРБ після виписки не виключав неповністю санованого глибокого інфекційного вогнища."
-            ]
-          }
-        },
-        {
-          "id": "JE-023",
-          "source": "OB-RB-1BD0E00E45D24D8F",
-          "target": "H2",
-          "direction": "support",
-          "rationale": "Повторне збереження СРБ 46,6 мг/л і ШОЕ 36 мм/год 30.11.2026 після курсу дексаметазону свідчить про стійкість запального фенотипу.",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H4",
-              "H5"
-            ],
-            "rationale": "Повторне збереження СРБ 46,6 мг/л і ШОЕ 36 мм/год 30.11.2026 після курсу дексаметазону свідчить про стійкість запального фенотипу.",
-            "limitations": [
-              "Дата фактичного забору крові на бланку 30.11.2026 не зазначена (лише дата замовлення)."
-            ]
-          }
-        },
-        {
-          "id": "JE-024",
-          "source": "FD-SF-66AAFD510E755A5F",
-          "target": "H2",
-          "direction": "support",
-          "rationale": "Стерильний посів крові 17.11.2026 при СРБ 115,8 мг/л та низькому прокальцитоніні 0,39 нг/мл підтримує асептичну природу листопадового запального спалаху.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5"
-            ],
-            "rationale": "Стерильний посів крові 17.11.2026 при СРБ 115,8 мг/л та низькому прокальцитоніні 0,39 нг/мл підтримує асептичну природу листопадового запального спалаху.",
-            "limitations": [
-              "Одноразовий негативний посів крові не виключає підгострий ендокардит або інфекцію біоплівки ортопедичного імпланта."
-            ]
-          }
-        },
-        {
-          "id": "JE-025",
+          "id": "JE-011",
           "source": "OB-RB-992150129C2FF9C0",
           "target": "H2",
           "direction": "refute",
@@ -59505,7 +58139,7 @@
           }
         },
         {
-          "id": "JE-026",
+          "id": "JE-012",
           "source": "FD-SF-3DAD039FBAA150A7",
           "target": "H2",
           "direction": "refute",
@@ -59525,27 +58159,7 @@
           }
         },
         {
-          "id": "JE-027",
-          "source": "OB-RB-B2C7C58CD65A1812",
-          "target": "H2",
-          "direction": "neutral",
-          "rationale": "Серопозитивність за ревматоїдним фактором (15,3 МО/мл) і діагноз ревматоїдного артриту в анамнезі часто передують розпізнаванню VEXAS-синдрому як «рефрактерного до метотрексату артриту».",
-          "argument_assessment": {
-            "argument_type": "context_only",
-            "claim_scope": "observed_feature",
-            "specificity": "undetermined",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5"
-            ],
-            "rationale": "Серопозитивність за ревматоїдним фактором (15,3 МО/мл) і діагноз ревматоїдного артриту в анамнезі часто передують розпізнаванню VEXAS-синдрому як «рефрактерного до метотрексату артриту».",
-            "limitations": [
-              "Помірне підвищення ревматоїдного фактора трапляється як при ревматоїдному артриті, так і при хронічних інфекціях або VEXAS."
-            ]
-          }
-        },
-        {
-          "id": "JE-028",
+          "id": "JE-013",
           "source": "OB-RB-5D14A347D58D37C2",
           "target": "H3",
           "direction": "support",
@@ -59566,90 +58180,7 @@
           }
         },
         {
-          "id": "JE-029",
-          "source": "OB-RB-444D34E98AEF1FE5",
-          "target": "H3",
-          "direction": "support",
-          "rationale": "Збереження макроцитозу (MCV 107,7 фл при нормі 80,0–99,0; гемоглобін 94 г/л) 30.11.2026 після стаціонарного лікування й трансфузій підтримує потребу виключити мієлодисплазію.",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1",
-              "H2"
-            ],
-            "rationale": "Збереження макроцитозу (MCV 107,7 фл при нормі 80,0–99,0; гемоглобін 94 г/л) 30.11.2026 після стаціонарного лікування й трансфузій підтримує потребу виключити мієлодисплазію.",
-            "limitations": [
-              "Для повної нормалізації MCV після початку терапії фолієвою кислотою потрібно 6–8 тижнів (час оновлення еритроцитів), тому термін 30.11.2026 ще заранній."
-            ]
-          }
-        },
-        {
-          "id": "JE-030",
-          "source": "OB-RB-ED5EEDDE7BF7BD92",
-          "target": "H3",
-          "direction": "support",
-          "rationale": "Високий рівень вітаміну B12 (1504 пг/мл) виключає класичний дефіцит вітаміну B12 і часто супроводжує мієлоїдні новоутворення або гепатопатію.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H8"
-            ],
-            "rationale": "Високий рівень вітаміну B12 (1504 пг/мл) виключає класичний дефіцит вітаміну B12 і часто супроводжує мієлоїдні новоутворення або гепатопатію.",
-            "limitations": [
-              "Високий загальний вітамін B12 не виключає функціонального дефіциту без метилмалонової кислоти й може бути наслідком гепатопатії чи ін’єкцій."
-            ]
-          }
-        },
-        {
-          "id": "JE-031",
-          "source": "OB-RB-E6B9654029D87A56",
-          "target": "H3",
-          "direction": "support",
-          "rationale": "Нормальні рівні міді (17,2 мкмоль/л, референс 11,02–22,03) і церулоплазміну (38,9 мг/дл, референс 22,0–58,0) виключають дефіцит міді як зворотний імітатор мієлодисплазії.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Нормальні рівні міді (17,2 мкмоль/л, референс 11,02–22,03) і церулоплазміну (38,9 мг/дл, референс 22,0–58,0) виключають дефіцит міді як зворотний імітатор мієлодисплазії.",
-            "limitations": [
-              "Церулоплазмін є білком гострої фази запалення, однак нормальна загальна мідь усередині референсу надійно знижує ймовірність дефіциту міді."
-            ]
-          }
-        },
-        {
-          "id": "JE-032",
-          "source": "OB-RB-3333875A5D052AC2",
-          "target": "H3",
-          "direction": "support",
-          "rationale": "Негативна пряма проба Кумбса виключає аутоімунну гемолітичну анемію як причину тяжкого рецидивного зниження гемоглобіну.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1",
-              "H2"
-            ],
-            "rationale": "Негативна пряма проба Кумбса виключає аутоімунну гемолітичну анемію як причину тяжкого рецидивного зниження гемоглобіну.",
-            "limitations": [
-              "Негативна пряма проба Кумбса не виключає неімунного чи інтрамедулярного гемолізу, для якого потрібні ЛДГ, непрямий білірубін і ретикулоцити."
-            ]
-          }
-        },
-        {
-          "id": "JE-033",
+          "id": "JE-014",
           "source": "OB-RB-28953B42256A9E41",
           "target": "H3",
           "direction": "support",
@@ -59669,47 +58200,7 @@
           }
         },
         {
-          "id": "JE-034",
-          "source": "OB-RB-A14A65002287E5ED",
-          "target": "H3",
-          "direction": "support",
-          "rationale": "Виражений абсолютний і відносний моноцитоз 11.08.2025 (1,39 ×10⁹/л; 11%) перевищує діагностичний поріг ХММЛ (≥0,5 ×10⁹/л і ≥10%).",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1"
-            ],
-            "rationale": "Виражений абсолютний і відносний моноцитоз 11.08.2025 (1,39 ×10⁹/л; 11%) перевищує діагностичний поріг ХММЛ (≥0,5 ×10⁹/л і ≥10%).",
-            "limitations": [
-              "Отриманий напередодні виписки після стихання інфекції й перерви метотрексату, коли типовий реактивний моноцитоз відновлення."
-            ]
-          }
-        },
-        {
-          "id": "JE-035",
-          "source": "OB-RB-F5B09888747BED31",
-          "target": "H3",
-          "direction": "support",
-          "rationale": "Повторний абсолютний і відносний моноцитоз 30.11.2026 (1,03 ×10⁹/л; 14,67%) через 15 місяців формує вже третє перевищення порогів WHO 2022.",
-          "argument_assessment": {
-            "argument_type": "pattern_compatibility",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1"
-            ],
-            "rationale": "Повторний абсолютний і відносний моноцитоз 30.11.2026 (1,03 ×10⁹/л; 14,67%) через 15 місяців формує вже третє перевищення порогів WHO 2022.",
-            "limitations": [
-              "Збігається з регенераторним відскоком тромбоцитів 631 ×10⁹/л після паузи метотрексату й введення фолатів — потребує 3-місячного контролю стійкості."
-            ]
-          }
-        },
-        {
-          "id": "JE-036",
+          "id": "JE-015",
           "source": "OB-RB-48CF2C9D9EF79132",
           "target": "H3",
           "direction": "support",
@@ -59730,7 +58221,7 @@
           }
         },
         {
-          "id": "JE-037",
+          "id": "JE-016",
           "source": "OB-RB-992150129C2FF9C0",
           "target": "H3",
           "direction": "refute",
@@ -59750,47 +58241,7 @@
           }
         },
         {
-          "id": "JE-038",
-          "source": "OB-RB-5B4BC78631308B8F",
-          "target": "H3",
-          "direction": "refute",
-          "rationale": "Непостійність моноцитозу (знижені або нормальні рівні 0,03–0,54 ×10⁹/л у липні 2025 та 16–23.11.2026 на тлі мієлосупресії й дексаметазону) не відповідає критерію безперервного 3-місячного моноцитозу ХММЛ.",
-          "argument_assessment": {
-            "argument_type": "sample_limited_counterevidence",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H1"
-            ],
-            "rationale": "Непостійність моноцитозу (знижені або нормальні рівні 0,03–0,54 ×10⁹/л у липні 2025 та 16–23.11.2026 на тлі мієлосупресії й дексаметазону) не відповідає критерію безперервного 3-місячного моноцитозу ХММЛ.",
-            "limitations": [
-              "Терапія глюкокортикоїдами та гостра мієлосупресія метотрексатом здатні тимчасово маскувати істинний хронічний моноцитоз."
-            ]
-          }
-        },
-        {
-          "id": "JE-039",
-          "source": "OB-RB-5818B4968913EDB4",
-          "target": "H3",
-          "direction": "neutral",
-          "rationale": "Незрілі гранулоцити (0,6%, референс 0,0–1,1%) та нормобласти (0,2%, референс 0,0–0,6%) 30.11.2026 у межах референсу, а селезінка в листопаді 2026 року не збільшена.",
-          "argument_assessment": {
-            "argument_type": "context_only",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Незрілі гранулоцити (0,6%, референс 0,0–1,1%) та нормобласти (0,2%, референс 0,0–0,6%) 30.11.2026 у межах референсу, а селезінка в листопаді 2026 року не збільшена.",
-            "limitations": [
-              "Автоматизовані показники аналізатора не замінюють ручної мікроскопії мазка гематологом для пошуку дисплазії чи поодиноких бластів."
-            ]
-          }
-        },
-        {
-          "id": "JE-040",
+          "id": "JE-017",
           "source": "FD-SF-3DAD039FBAA150A7",
           "target": "H4",
           "direction": "support",
@@ -59810,151 +58261,7 @@
           }
         },
         {
-          "id": "JE-041",
-          "source": "FD-SF-0AE3E5BFB88B96A9",
-          "target": "H4",
-          "direction": "support",
-          "rationale": "На трансторакальній ехокардіографії 21.07.2025 зафіксовано фіброз стулок аортального клапана за відсутності черезстравохідної ехокардіографії — анатомічний субстрат високого ризику при ентерококовій бактеріємії.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5",
-              "H11"
-            ],
-            "rationale": "На трансторакальній ехокардіографії 21.07.2025 зафіксовано фіброз стулок аортального клапана за відсутності черезстравохідної ехокардіографії — анатомічний субстрат високого ризику при ентерококовій бактеріємії.",
-            "limitations": [
-              "Трансторакальна ехокардіографія має обмежену чутливість до дрібних вегетацій або параклапанних ускладнень нативного клапана."
-            ]
-          }
-        },
-        {
-          "id": "JE-042",
-          "source": "FD-SF-CC79791BAB15B9AC",
-          "target": "H4",
-          "direction": "support",
-          "rationale": "На повторній ехокардіографії 18.11.2026 фракція викиду лівого шлуночка знизилася з 64% до 57% із дилатацією лівого передсердя (4,2 см), а на рентгенограмі підтверджено металоостеосинтез лівої великогомілкової кістки (пластина і 9 гвинтів); черезстравохідна ехокардіографія досі не проведена.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H11",
-              "H5"
-            ],
-            "rationale": "На повторній ехокардіографії 18.11.2026 фракція викиду лівого шлуночка знизилася з 64% до 57% із дилатацією лівого передсердя (4,2 см), а на рентгенограмі підтверджено металоостеосинтез лівої великогомілкової кістки (пластина і 9 гвинтів); черезстравохідна ехокардіографія досі не проведена.",
-            "limitations": [
-              "Зниження фракції викиду до 57% може відображати гіпертонічне, діабетичне чи анемічне навантаження міокарда, а не лише клапанну інфекцію."
-            ]
-          }
-        },
-        {
-          "id": "JE-043",
-          "source": "FD-SF-949A0460E83C07A7",
-          "target": "H4",
-          "direction": "support",
-          "rationale": "Схема антибіотикотерапії в серпні 2025 року (ванкоміцин і лінезолід без стандартної подвійної бактерицидної комбінації з бета-лактамом) не відповідає стандартним схемам лікування ентерококового ендокардиту.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Схема антибіотикотерапії в серпні 2025 року (ванкоміцин і лінезолід без стандартної подвійної бактерицидної комбінації з бета-лактамом) не відповідає стандартним схемам лікування ентерококового ендокардиту.",
-            "limitations": [
-              "У виписці зазначено чутливість штаму до ванкоміцину й лінезоліду, але відсутні точна тривалість курсів і мінімальні інгібуючі концентрації."
-            ]
-          }
-        },
-        {
-          "id": "JE-044",
-          "source": "FD-SF-3EC99EB57D49F129",
-          "target": "H4",
-          "direction": "support",
-          "rationale": "Позитивні нітрити й виражена гематурія в аналізі сечі 16.07.2025 разом із хронічним простатитом і конкрементом нирки 8–10 мм формують типовий урогенітальний вхідний шлях для ентерококової інфекції.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H10"
-            ],
-            "rationale": "Позитивні нітрити й виражена гематурія в аналізі сечі 16.07.2025 разом із хронічним простатитом і конкрементом нирки 8–10 мм формують типовий урогенітальний вхідний шлях для ентерококової інфекції.",
-            "limitations": [
-              "Посів сечі 31.07.2025 був стерильним уже на тлі лікування, а актуальний посів сечі у 2026 році відсутній."
-            ]
-          }
-        },
-        {
-          "id": "JE-045",
-          "source": "OB-RB-98B4E9A5FB454D1C",
-          "target": "H4",
-          "direction": "support",
-          "rationale": "Неповна нормалізація СРБ (60,35 мг/л) та ШОЕ (85 мм/год) на момент виписки в серпні 2025 року залишає можливість неповністю санованого глибокого вогнища.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H5"
-            ],
-            "rationale": "Неповна нормалізація СРБ (60,35 мг/л) та ШОЕ (85 мм/год) на момент виписки в серпні 2025 року залишає можливість неповністю санованого глибокого вогнища.",
-            "limitations": [
-              "Збереження СРБ на рівні 60 мг/л також типове для неінфекційного системного аутозапалення (VEXAS або ревматичного процесу)."
-            ]
-          }
-        },
-        {
-          "id": "JE-046",
-          "source": "OB-RB-1BD0E00E45D24D8F",
-          "target": "H4",
-          "direction": "support",
-          "rationale": "Повторно підвищений СРБ (46,6 мг/л після 115,8 мг/л) у листопаді 2026 року зберігає показання до цільового виключення млявої інфекції клапана чи імпланта.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H5"
-            ],
-            "rationale": "Повторно підвищений СРБ (46,6 мг/л після 115,8 мг/л) у листопаді 2026 року зберігає показання до цільового виключення млявої інфекції клапана чи імпланта.",
-            "limitations": [
-              "Суттєве зниження СРБ без призначення цілеспрямованих антиентерококових антибіотиків у листопаді 2026 року робить активний сепсис менш імовірним."
-            ]
-          }
-        },
-        {
-          "id": "JE-047",
-          "source": "FD-SF-B60CD606DBBA0780",
-          "target": "H4",
-          "direction": "refute",
-          "rationale": "Контрольні посіви крові й сечі 31.07.2025 (візуально підтверджено обидва біоматеріали) показали відсутність росту флори.",
-          "argument_assessment": {
-            "argument_type": "sample_limited_counterevidence",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Контрольні посіви крові й сечі 31.07.2025 (візуально підтверджено обидва біоматеріали) показали відсутність росту флори.",
-            "limitations": [
-              "Стерилізація посівів на тлі антибіотикотерапії не гарантує ерадикації вегетації чи біоплівки імпланта."
-            ]
-          }
-        },
-        {
-          "id": "JE-048",
+          "id": "JE-018",
           "source": "FD-SF-66AAFD510E755A5F",
           "target": "H4",
           "direction": "refute",
@@ -59974,7 +58281,7 @@
           }
         },
         {
-          "id": "JE-049",
+          "id": "JE-019",
           "source": "OB-RB-51924B7F7AB202F3",
           "target": "H4",
           "direction": "refute",
@@ -59995,7 +58302,7 @@
           }
         },
         {
-          "id": "JE-050",
+          "id": "JE-020",
           "source": "OB-RB-CA8926C408D90B35",
           "target": "H4",
           "direction": "refute",
@@ -60016,7 +58323,7 @@
           }
         },
         {
-          "id": "JE-051",
+          "id": "JE-021",
           "source": "FD-SF-B0A2F8A5F912206E",
           "target": "H5",
           "direction": "support",
@@ -60036,28 +58343,7 @@
           }
         },
         {
-          "id": "JE-052",
-          "source": "OB-RB-B2C7C58CD65A1812",
-          "target": "H5",
-          "direction": "support",
-          "rationale": "Помірно підвищений ревматоїдний фактор (15,3 МО/мл) і позитивні антитіла до тиреопероксидази (89 МО/мл) підтверджують аутоімунне тло.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H11"
-            ],
-            "rationale": "Помірно підвищений ревматоїдний фактор (15,3 МО/мл) і позитивні антитіла до тиреопероксидази (89 МО/мл) підтверджують аутоімунне тло.",
-            "limitations": [
-              "Низькопозитивний ревматоїдний фактор не доводить системного ревматоїдного васкуліту чи високої активності артриту."
-            ]
-          }
-        },
-        {
-          "id": "JE-053",
+          "id": "JE-022",
           "source": "OB-RB-89DDDBA0D7F7C7A4",
           "target": "H5",
           "direction": "refute",
@@ -60077,7 +58363,7 @@
           }
         },
         {
-          "id": "JE-054",
+          "id": "JE-023",
           "source": "FD-SF-9B5894032FEB233D",
           "target": "H5",
           "direction": "refute",
@@ -60097,28 +58383,7 @@
           }
         },
         {
-          "id": "JE-055",
-          "source": "FD-SF-3BB6F8406DB05451",
-          "target": "H5",
-          "direction": "neutral",
-          "rationale": "У липні 2025 року активність ревматоїдного артриту ревматолог оцінив як 0 попри пік СРБ 354,5 мг/л, що вказує на ймовірне альтернативне джерело системного запалення.",
-          "argument_assessment": {
-            "argument_type": "context_only",
-            "claim_scope": "observed_feature",
-            "specificity": "undetermined",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2",
-              "H4"
-            ],
-            "rationale": "У липні 2025 року активність ревматоїдного артриту ревматолог оцінив як 0 попри пік СРБ 354,5 мг/л, що вказує на ймовірне альтернативне джерело системного запалення.",
-            "limitations": [
-              "Клінічні індекси активності суглобів можуть бути низькими на тлі позасуглобового запалення або системних глюкокортикоїдів."
-            ]
-          }
-        },
-        {
-          "id": "JE-056",
+          "id": "JE-024",
           "source": "OB-RB-B8862C6BC8E0B6C8",
           "target": "H6",
           "direction": "support",
@@ -60139,28 +58404,7 @@
           }
         },
         {
-          "id": "JE-057",
-          "source": "FD-SF-37D680AC1AEF1F02",
-          "target": "H6",
-          "direction": "support",
-          "rationale": "Полінейропатія змішаного генезу в поєднанні з гепатомегалією, серозитом, тромбоцитозом і тромбозами формально перекривається з моноклональною гамопатією клінічного значення або синдромом POEMS.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H5",
-              "H11"
-            ],
-            "rationale": "Полінейропатія змішаного генезу в поєднанні з гепатомегалією, серозитом, тромбоцитозом і тромбозами формально перекривається з моноклональною гамопатією клінічного значення або синдромом POEMS.",
-            "limitations": [
-              "У пацієнта вже є типові альтернативні причини полінейропатії (цукровий діабет 2 типу, дефіцит фолатів, метотрексат), а електронейроміографія ще не виконана."
-            ]
-          }
-        },
-        {
-          "id": "JE-058",
+          "id": "JE-025",
           "source": "OB-RB-ECDE4B528AE5F121",
           "target": "H6",
           "direction": "refute",
@@ -60180,47 +58424,7 @@
           }
         },
         {
-          "id": "JE-059",
-          "source": "FD-SF-ED7514311657C026",
-          "target": "H6",
-          "direction": "refute",
-          "rationale": "Чиста КТ тулуба з контрастуванням, відсутність новоутворень на відеогастроскопії й колоноскопії та нормальні СЕА (3,35 нг/мл) і СА 19-9 (5,2 Од/мл) у липні 2025 року зменшують імовірність великої солідної пухлини.",
-          "argument_assessment": {
-            "argument_type": "sample_limited_counterevidence",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H2"
-            ],
-            "rationale": "Чиста КТ тулуба з контрастуванням, відсутність новоутворень на відеогастроскопії й колоноскопії та нормальні СЕА (3,35 нг/мл) і СА 19-9 (5,2 Од/мл) у липні 2025 року зменшують імовірність великої солідної пухлини.",
-            "limitations": [
-              "Від часу єдиної КТ тулуба й ендоскопії минуло понад 16 місяців, а ПСА, ЛДГ, бета-2-мікроглобулін і біопсія кісткового мозку відсутні."
-            ]
-          }
-        },
-        {
-          "id": "JE-060",
-          "source": "FD-SF-71CE17B70CCE6CB2",
-          "target": "H6",
-          "direction": "neutral",
-          "rationale": "Згадки про множинну мієлому й вільні легкі ланцюги у сканах належали іншим пацієнтам і повністю виключені — жодного власного тесту на моноклональний білок пацієнту ще не проводили.",
-          "argument_assessment": {
-            "argument_type": "context_only",
-            "claim_scope": "observed_feature",
-            "specificity": "undetermined",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H12"
-            ],
-            "rationale": "Згадки про множинну мієлому й вільні легкі ланцюги у сканах належали іншим пацієнтам і повністю виключені — жодного власного тесту на моноклональний білок пацієнту ще не проводили.",
-            "limitations": [
-              "Вилучення чужих сканерних фрагментів усуває хибний доказ, але не замінює власного скринінгу за критеріями IMWG."
-            ]
-          }
-        },
-        {
-          "id": "JE-061",
+          "id": "JE-026",
           "source": "FD-SF-07A503C3993EB5A7",
           "target": "H7",
           "direction": "support",
@@ -60241,7 +58445,7 @@
           }
         },
         {
-          "id": "JE-062",
+          "id": "JE-027",
           "source": "OB-RB-7FDE85E35A883164",
           "target": "H7",
           "direction": "refute",
@@ -60261,7 +58465,7 @@
           }
         },
         {
-          "id": "JE-063",
+          "id": "JE-028",
           "source": "OB-RB-B0F83112C1CD3EAB",
           "target": "H7",
           "direction": "refute",
@@ -60281,7 +58485,7 @@
           }
         },
         {
-          "id": "JE-064",
+          "id": "JE-029",
           "source": "OB-RB-DAC6F6F5910DDEC4",
           "target": "H8",
           "direction": "support",
@@ -60302,27 +58506,7 @@
           }
         },
         {
-          "id": "JE-065",
-          "source": "OB-RB-CABA592D897B142F",
-          "target": "H8",
-          "direction": "support",
-          "rationale": "Транзиторна гіперамілаземія (58 → 414,7 Од/л) сумісна як із нирковим зниженням кліренсу амілази, так і з метаболічно-токсичним або медикаментозним подразненням підшлункової залози.",
-          "argument_assessment": {
-            "argument_type": "supporting_context",
-            "claim_scope": "observed_feature",
-            "specificity": "nonspecific",
-            "source_origin": "current_report",
-            "alternative_hypothesis_ids": [
-              "H10"
-            ],
-            "rationale": "Транзиторна гіперамілаземія (58 → 414,7 Од/л) сумісна як із нирковим зниженням кліренсу амілази, так і з метаболічно-токсичним або медикаментозним подразненням підшлункової залози.",
-            "limitations": [
-              "Рівень панкреатичної ліпази не визначали, а УЗД не показало набряку підшлункової залози."
-            ]
-          }
-        },
-        {
-          "id": "JE-066",
+          "id": "JE-030",
           "source": "OB-RB-E6680BD815D67583",
           "target": "H8",
           "direction": "refute",
@@ -60343,7 +58527,7 @@
           }
         },
         {
-          "id": "JE-067",
+          "id": "JE-031",
           "source": "OB-RB-CF44D8666F231018",
           "target": "H9",
           "direction": "support",
@@ -60364,7 +58548,7 @@
           }
         },
         {
-          "id": "JE-068",
+          "id": "JE-032",
           "source": "FD-SF-ED7514311657C026",
           "target": "H9",
           "direction": "support",
@@ -60384,7 +58568,7 @@
           }
         },
         {
-          "id": "JE-069",
+          "id": "JE-033",
           "source": "FD-SF-4E5E0B781BF3EEA5",
           "target": "H9",
           "direction": "neutral",
@@ -60404,7 +58588,7 @@
           }
         },
         {
-          "id": "JE-070",
+          "id": "JE-034",
           "source": "FD-SF-0A68D92EDBB63139",
           "target": "H10",
           "direction": "support",
@@ -60426,7 +58610,7 @@
           }
         },
         {
-          "id": "JE-071",
+          "id": "JE-035",
           "source": "OB-RB-7291A72B0FD9409A",
           "target": "H10",
           "direction": "support",
@@ -60447,7 +58631,7 @@
           }
         },
         {
-          "id": "JE-072",
+          "id": "JE-036",
           "source": "OB-RB-CABA592D897B142F",
           "target": "H10",
           "direction": "support",
@@ -60467,7 +58651,7 @@
           }
         },
         {
-          "id": "JE-073",
+          "id": "JE-037",
           "source": "FD-SF-776AC6D05D04E1F4",
           "target": "H11",
           "direction": "support",
@@ -60487,7 +58671,7 @@
           }
         },
         {
-          "id": "JE-074",
+          "id": "JE-038",
           "source": "OB-RB-84C0292CD0951789",
           "target": "H11",
           "direction": "support",
@@ -60508,7 +58692,7 @@
           }
         },
         {
-          "id": "JE-075",
+          "id": "JE-039",
           "source": "OB-RB-2911CD3056117424",
           "target": "H11",
           "direction": "neutral",
@@ -60528,7 +58712,7 @@
           }
         },
         {
-          "id": "JE-076",
+          "id": "JE-040",
           "source": "FD-SF-71CE17B70CCE6CB2",
           "target": "H12",
           "direction": "support",
@@ -60548,7 +58732,7 @@
           }
         },
         {
-          "id": "JE-077",
+          "id": "JE-041",
           "source": "OB-RB-21F8F9551D2676C5",
           "target": "H12",
           "direction": "support",
@@ -60569,7 +58753,7 @@
           }
         },
         {
-          "id": "JE-078",
+          "id": "JE-042",
           "source": "OB-RB-0CE903B1E11A8785",
           "target": "H12",
           "direction": "refute",
@@ -60607,7 +58791,7 @@
       "projection_verified": true
     },
     "provenance": {
-      "candidate_sha256": "69dc7aa6b920281a48aa767d26e6d5386424d039e0a94abd57990a34331538e0",
+      "candidate_sha256": "8ea1a5fd0a902655803c8c7f372d7a659fe551c8b121023bdd94618a0adf668d",
       "critic_sha256": "6d133097c89eca7c4d9c0e310015f772a5f293dbc47c96d8a07905ae61af75b8",
       "source_document_sha256": "2f1b375de1f921c57c154bbba4009d66f0f55863affa304771c2b4c92bff6e9e",
       "patient_graph_state_sha256": "a60ae9ed975c3c16ae1b701ed66824cfa76c1a7de033b00d32b50ccd4dff0f9b",
@@ -60623,7 +58807,7 @@
   },
   "reasoning_review": {
     "schema_version": "hematoboard.reasoning-review/1.0",
-    "candidate_sha256": "69dc7aa6b920281a48aa767d26e6d5386424d039e0a94abd57990a34331538e0",
+    "candidate_sha256": "8ea1a5fd0a902655803c8c7f372d7a659fe551c8b121023bdd94618a0adf668d",
     "clinician_accepted": false,
     "arguments": {
       "clinical_calibration_verified": false,
@@ -65503,7 +63687,7 @@
     "knowledge": {
       "schema_version": "hematoboard.v2.knowledge-review/1.0",
       "case_id": "CASE031",
-      "candidate_sha256": "69dc7aa6b920281a48aa767d26e6d5386424d039e0a94abd57990a34331538e0",
+      "candidate_sha256": "8ea1a5fd0a902655803c8c7f372d7a659fe551c8b121023bdd94618a0adf668d",
       "clinical_input_sha256": "b743579bf8949def9ac78c16d3c2bf62b728a805e0ff5e6a461085c3211ec982",
       "clinician_accepted": false,
       "inventory_source": "verified_primary_literature_sa_v2",
@@ -66411,7 +64595,7 @@
     "docx_case_number": 31,
     "generation": "v2",
     "hypothesis_rank_display": "ordinal",
-    "candidate_sha256": "69dc7aa6b920281a48aa767d26e6d5386424d039e0a94abd57990a34331538e0",
+    "candidate_sha256": "8ea1a5fd0a902655803c8c7f372d7a659fe551c8b121023bdd94618a0adf668d",
     "patient_graph_state_sha256": "a60ae9ed975c3c16ae1b701ed66824cfa76c1a7de033b00d32b50ccd4dff0f9b",
     "protocol_replay_of_case_id": null,
     "publication_authorized_by_user": true,

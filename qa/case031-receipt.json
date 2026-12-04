@@ -1,9 +1,9 @@
 {
   "schema_version": "hematoboard.v2.projection-qa/1.1",
   "case_id": "CASE031",
-  "candidate_sha256": "69dc7aa6b920281a48aa767d26e6d5386424d039e0a94abd57990a34331538e0",
+  "candidate_sha256": "8ea1a5fd0a902655803c8c7f372d7a659fe551c8b121023bdd94618a0adf668d",
   "projection_sha256": "b743579bf8949def9ac78c16d3c2bf62b728a805e0ff5e6a461085c3211ec982",
-  "public_package_sha256": "0d19f29f693a7107a58041f76bcca5bea3f76cecfd3b457cfa448cf39707b316",
+  "public_package_sha256": "36b3f282062da5a58cdb938a1d30bbdd55f7ccd6008460e348929a3a22436779",
   "qa_profile": "full",
   "ui_source_sha256": "31808fcfbf3b15fb0669e1b7875db6e21ad3f5fd7ffe81c6ffc69fa0baacd5ff",
   "qa_tooling_sha256": "ea0d75ff4ca88d1d2bb59deb8dc93b44b7d1e874b8c17b343e0d7ea70a8abbe0",
@@ -38,7 +38,7 @@
     },
     {
       "viewport": "desktop-graph",
-      "sha256": "2f460ac5513473adcb502006d6b5b29eb1cff211885e1860e16f2d012ad84887"
+      "sha256": "c1b42efa39b178cac6e50e4b97526e9a5b4795ad341858832662e63eec662b22"
     },
     {
       "viewport": "desktop-history",
@@ -62,7 +62,7 @@
     },
     {
       "viewport": "tablet-graph",
-      "sha256": "e04d2be6dfe0064af3e8686bb739442a352bfc1cd39f975b9222d999b4ff5241"
+      "sha256": "c8ef8746bc66250708f4f40074a9558f3adcb81b8d1d2bc5884177817427e1ad"
     },
     {
       "viewport": "tablet-history",
@@ -86,7 +86,7 @@
     },
     {
       "viewport": "mobile-graph",
-      "sha256": "dcc555e2136e6d455399a0a5de3c07a7f5520fb5da45116cc12d36f60908a7d5"
+      "sha256": "56c5f3d15cf6e607f5035f2364eb340780dbe9fcccd64b5eb64a115d861895e5"
     },
     {
       "viewport": "mobile-history",
