@@ -143,6 +143,13 @@
       "source_case_id": "CASE030",
       "data_path": "case030/public-dashboard.v1.json",
       "protocol_replay_of_case_id": null
+    },
+    {
+      "key": "case031",
+      "case_id": "CASE031",
+      "source_case_id": "CASE031",
+      "data_path": "case031/public-dashboard.v1.json",
+      "protocol_replay_of_case_id": null
     }
   ]
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2] - 2026-12-04
+
+### Cases
+
+- Published `CASE031` (59M, longitudinal Patient Graph projection: macrocytic bicytopenia / low-dose methotrexate myelotoxicity with severe folate deficiency vs. VEXAS / MDS / infective endocarditis differential; 398 graph objects, 325 observations, 29 findings, 26 events, 12 hypotheses, 2-round adversarial critic PASS) into the Ukrainian `v2.2` catalog with full desktop/tablet/mobile QA (`18` screenshots, `0` console errors, `0` horizontal overflow, `clinician_accepted: false`).
+
 ## [2.1] - 2026-12-03
 
 ### System
