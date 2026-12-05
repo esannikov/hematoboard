@@ -1,6 +1,6 @@
 {
   "schema_version": "hematoboard.public-release-authenticity/3.0.0",
-  "generated_at": "2026-12-04T15:12:42.277234Z",
+  "generated_at": "2026-12-05T12:54:57.890616Z",
   "dashboard_generation": "v2",
   "archive": {
     "case_index": "archive/v1/case-index.json",
@@ -11,8 +11,8 @@
     "verified_ui_baseline_sha256": "4d4d7493e3d1260ae551c7c2f1543671750a92e4faacb7b97b6dae748c3ad4bd",
     "assets": {
       "assets/case-selector-40878a298d8f4d42.css": "40878a298d8f4d4285cc7b12b5c42b18dfe7dd284e10e8a5b2ca607eb3078544",
-      "assets/ux-d2cd486690e0b3a9.css": "230719d334f9307b79194e1df00002136e2bac23fc4bfb84828e59b78aee92dc",
-      "assets/ux-d2cd486690e0b3a9.js": "c9e948ca524ad3bedf36b6cb8911d416ca6c59a8b093d4d8aea82b18aa60397d"
+      "assets/ux-562a2e931989aa22.css": "68a53c7421bbe010bb92b060f49e88755eab0020b0076b586b0685802ab2c604",
+      "assets/ux-562a2e931989aa22.js": "bd49373cce40d058be2b1e72cdb8ad5172f3289ad81df0cf86cfd00101565765"
     },
     "supplemental_assets": {
       "anatomy-reference.png": "75a4dafe2c60baa64da4e870d5534304fd04905569b168147067219a43aa4bf5",
@@ -412,6 +412,24 @@
       "public_package_sha256": "36b3f282062da5a58cdb938a1d30bbdd55f7ccd6008460e348929a3a22436779",
       "public_qa_sha256": "6261113376e0eadc2b557e32cbc036723b1c76bcdd3fd7569e0306dcb76e6a33",
       "public_qa_receipt": "qa/case031-receipt.json",
+      "v1_clinical_views_restored": true,
+      "critic_pass": true,
+      "language_clean": true,
+      "projection_verified": true,
+      "clinician_accepted": false
+    },
+    "case028": {
+      "display_case_id": "CASE028",
+      "source_case_id": "CASE028",
+      "docx_case_number": 28,
+      "protocol_replay_of_case_id": null,
+      "publication_authorized_by_user": true,
+      "source_document_sha256": "4a7935cb34ea121e57519f4bea00970f3ec55a2e71611bc4375128ae649d21d9",
+      "clinical_input_sha256": "ebfad7f05239cd87547ca4aa88979c8bbbce613a0a013ff67759ad8354381df9",
+      "candidate_sha256": "73fd8ce9e9cdb5b80cb53d6e51a3e3e11386e367d14728871fbf3c8a63c8664a",
+      "public_package_sha256": "3f33bd22ef429d1ec3a39dc49252df056a519de46cda5b951a43e5cbd1082613",
+      "public_qa_sha256": "5b77c2d28a0223896f165207b4f8c38dde734bb917285d4c7f2c7615d37f8f5d",
+      "public_qa_receipt": "qa/case028-receipt.json",
       "v1_clinical_views_restored": true,
       "critic_pass": true,
       "language_clean": true,

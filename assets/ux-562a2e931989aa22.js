@@ -68,6 +68,16 @@
     </div>`;
   }
 
+  function setPaneActive(el, active) {
+    if (!el) return;
+    el.dataset.activePane = active ? 'true' : 'false';
+    el.setAttribute('aria-hidden', active ? 'false' : 'true');
+    el.toggleAttribute('inert', !active);
+    el.querySelectorAll('.hbj-switch').forEach(sw => {
+      sw.dataset.activeSwitch = active ? 'true' : 'false';
+    });
+  }
+
   window.HBUX = {
     loadCase,
     shortCitation,
@@ -75,6 +85,7 @@
     setTimelineMode,
     onTimelineMode,
     timelineSwitchHTML,
+    setPaneActive,
     caseId: () => {
       const q = (new URLSearchParams(location.search).get('case') || '').trim().toLowerCase();
       if (/^case\d{3,}(?:-v\d+)?$/.test(q)) return q;
@@ -265,7 +276,9 @@
     if (root.dataset.caseId !== caseId()) { filter = 'all'; root.dataset.caseId = caseId(); }
     const sig = caseId() + '|' + filter;
     if (root.dataset.case !== sig) { render(root, h); root.dataset.case = sig; }
-    document.documentElement.classList.toggle('hbj-on', mode() === 'journey');
+    const isJ = mode() === 'journey';
+    document.documentElement.classList.toggle('hbj-on', isJ);
+    window.HBUX?.setPaneActive?.(root, isJ);
   }
 
   window.HBUX.onTimelineMode(sync);
@@ -1140,6 +1153,7 @@
       renderTimeSets(root, state.model);
       root.dataset.rendered = cid;
     }
+    window.HBUX?.setPaneActive?.(root, isTS);
   }
 
   window.HBUX?.onTimelineMode(sync);
@@ -1233,10 +1247,22 @@
     const label = String(obs.analyte || '').toLowerCase();
     const spec = String(obs.specimen_type || '').toLowerCase();
     const rawM = String(obs.method || '').toLowerCase();
-    if (rawM.includes('мікроскоп') || rawM.includes('лейкоформул') || label.includes('мікроскопія') || label.includes('паличкоядерн') || label.includes('сегментоядерн') || label.includes('лейколізу') || label.includes('бласт')) {
+    const isAutomatedAnalyzer =
+      rawM.includes('аналізатор') ||
+      rawM.includes('автомат') ||
+      rawM.includes('цитометр') ||
+      rawM.includes('гематологічн') ||
+      label.includes('загальні нейтрофіли') ||
+      /\((?:neu|neut)\s*(?:#|%)?\)/i.test(label);
+    if (
+      rawM.includes('мікроскоп') ||
+      rawM.includes('лейкоформул') ||
+      label.includes('мікроскопія') ||
+      (!isAutomatedAnalyzer && (label.includes('паличкоядерн') || label.includes('сегментоядерн') || label.includes('лейколізу') || label.includes('бласт')))
+    ) {
       return { key: 'smear', label: 'Мікроскопія' };
     }
-    if (rawM.includes('ручн') || label.includes('ручний метод') || label.includes('ручного підрахунку') || label.includes('у проміле')) {
+    if (rawM.includes('ручн') || rawM.includes('фоніо') || label.includes('ручний метод') || label.includes('ручного підрахунку') || label.includes('за фоніо') || label.includes('у проміле')) {
       return { key: 'platelets', label: 'Ручний підрахунок' };
     }
     if (label.includes('шоє') || label.includes('шое') || label.includes('панченков')) {
@@ -1256,11 +1282,17 @@
     const lo = parseNum(refObj.low);
     const hi = parseNum(refObj.high);
     if (lo !== null && hi !== null && lo <= hi) return { lo, hi, text: refObj.text || `${fmtNum(lo)}–${fmtNum(hi)}` };
-    const txt = String(refObj.text || '');
+    if (lo === null && hi !== null && hi > 0) return { lo: 0, hi, text: refObj.text || `< ${fmtNum(hi)}` };
+    const txt = String(refObj.text || '').trim();
     const m = txt.match(/(\d+(?:[.,]\d+)?)\s*[–—-]\s*(\d+(?:[.,]\d+)?)/);
     if (m) {
       const a = parseNum(m[1]), b = parseNum(m[2]);
       if (a !== null && b !== null && a <= b) return { lo: a, hi: b, text: txt };
+    }
+    const upperM = txt.match(/^(?:<|<=|≤|до)\s*(\d+(?:[.,]\d+)?)/i);
+    if (upperM) {
+      const b = parseNum(upperM[1]);
+      if (b !== null && b > 0) return { lo: 0, hi: b, text: txt };
     }
     return txt ? { lo: null, hi: null, text: txt } : null;
   }
@@ -1305,13 +1337,22 @@
     if (rc === 'warn') score += 50;
     else if (rc === 'near') score += 25;
     else if (rc === 'return') score += 20;
+    else if (series.outAny && series.points.length >= 3) score += 24;
     if (/лейкоцити|\bwbc\b/.test(k)) score += 45;
     else if (/лімфоцити.*абсол|абсол.*лімфоцит|\balc\b/.test(k)) score += 44;
+    else if (/\balat\b|\balt\b|\bалт\b|\bалат\b|gpt/.test(k)) score += 43;
+    else if (/\basat\b|\bast\b|\bаст\b|\bасат\b|got/.test(k)) score += 42;
     else if (/тромбоцити.*аналізатор|^тромбоцити(\s|\(|$)/.test(k)) score += 42;
     else if (/тромбоцити.*ручн/.test(k)) score += 41;
-    else if (/гемоглобін|\bhb\b|\bhgb\b/.test(k)) score += 38;
+    else if (/\btsh\b|\bттг\b/.test(k)) score += 41;
+    else if (/freies\s*t4|\bft4\b|вільний\s*t4|free\s*t4/.test(k)) score += 40;
+    else if (/cortisol|кортизол/.test(k)) score += 39;
+    else if (/гемоглобін|\bhb\b|\bhgb\b|hämoglobin/.test(k)) score += 38;
+    else if (/natrium|натрій/.test(k)) score += 36;
+    else if (/bilirubin|білірубін/.test(k)) score += 35;
     else if (/нейтрофіли.*абсол/.test(k)) score += 34;
-    else if (/креатинін|кальцій|білок|м-градієнт|лдг|феритин|альбумін|с-реактив|шоє|шое/.test(k)) score += 26;
+    else if (/troponin|тропонін/.test(k)) score += 34;
+    else if (/kreatinin|креатинін|кальцій|білок|м-градієнт|лдг|\bldh\b|феритин|ferritin|альбумін|albumin|с-реактив|\bcrp\b|шоє|шое/.test(k)) score += 26;
     if (series.relDelta !== null && Math.abs(series.relDelta) >= 0.2) score += 15;
     return score;
   }
@@ -1402,12 +1443,14 @@
     const labs = buildLabModel(pkg);
     const imaging = h.imaging_comparisons || null;
     const molecular = h.molecular_profile || null;
+    const criteria = (h.criteria && Array.isArray(h.criteria.results) && h.criteria.results.length) ? h.criteria : null;
     const notes = Array.isArray(h.dynamics_notes) ? h.dynamics_notes : [];
     const hasLabs = labs.serial.length > 0;
     const hasImg = Boolean(imaging && (imaging.rows || []).length);
     const hasMol = Boolean(molecular && (molecular.findings || []).length);
-    const domainCount = [hasLabs, hasImg, hasMol].filter(Boolean).length;
-    return { labs, imaging, molecular, notes, hasLabs, hasImg, hasMol, domainCount, hasAny: domainCount > 0 };
+    const hasCriteria = Boolean(criteria);
+    const domainCount = [hasLabs, hasImg, hasMol, hasCriteria].filter(Boolean).length;
+    return { pkg, labs, imaging, molecular, criteria, notes, hasLabs, hasImg, hasMol, hasCriteria, domainCount, hasAny: domainCount > 0 };
   }
 
   function niceCeiling(vals) {
@@ -1439,26 +1482,94 @@
     return `<div class="hbtr-pair ${full ? 'is-wide' : 'is-compact'}">${lanes}${scale}</div>`;
   }
 
+  const CLUSTER_GAP_MS = 90 * 86400000;
+
+  function computeSparklineX(times, padX, W, full) {
+    const n = times.length;
+    const minT = times[0], maxT = times[n - 1];
+    const spanT = Math.max(1, maxT - minT);
+    const innerW = W - 2 * padX;
+
+    // Group consecutive timestamps separated by >90 days into clusters.
+    const clusters = [[0]];
+    let emptyGapMs = 0;
+    for (let i = 1; i < n; i++) {
+      const dt = times[i] - times[i - 1];
+      if (dt > CLUSTER_GAP_MS) {
+        emptyGapMs += dt;
+        clusters.push([i]);
+      } else {
+        clusters[clusters.length - 1].push(i);
+      }
+    }
+
+    const useBroken = clusters.length >= 2 && emptyGapMs / spanT >= 0.45;
+    if (!useBroken) {
+      return {
+        xs: times.map(t => padX + ((t - minT) / spanT) * innerW),
+        clusters: [times.map((_, i) => i)],
+        gapCenters: [],
+      };
+    }
+
+    const gapPx = full ? 28 : 10;
+    const availW = Math.max(20, innerW - gapPx * (clusters.length - 1));
+    const weights = clusters.map(c => (c.length === 1 ? 0.65 : Math.max(1.2, c.length - 0.25)));
+    const totalW = weights.reduce((a, b) => a + b, 0);
+
+    const xs = new Array(n);
+    const gapCenters = [];
+    let cursor = padX;
+    clusters.forEach((idxs, ci) => {
+      const cw = (weights[ci] / totalW) * availW;
+      if (idxs.length === 1) {
+        xs[idxs[0]] = ci === 0 ? cursor : (ci === clusters.length - 1 ? cursor + cw : cursor + cw / 2);
+      } else {
+        const cMin = times[idxs[0]];
+        const cMax = times[idxs[idxs.length - 1]];
+        const cSpan = Math.max(1, cMax - cMin);
+        const raw = idxs.map((idx, k) => (cMax === cMin
+          ? cursor + (k / Math.max(1, idxs.length - 1)) * cw
+          : cursor + ((times[idx] - cMin) / cSpan) * cw));
+        // Gentle minimum spacing inside dense multi-day clusters so dots remain distinguishable
+        const minStep = full ? Math.min(8, cw / Math.max(1, idxs.length)) : 0;
+        for (let k = 1; k < raw.length; k++) {
+          if (raw[k] - raw[k - 1] < minStep) raw[k] = raw[k - 1] + minStep;
+        }
+        const overflow = raw[raw.length - 1] - (cursor + cw);
+        if (overflow > 0 && raw[raw.length - 1] > raw[0]) {
+          const scale = cw / (raw[raw.length - 1] - raw[0]);
+          for (let k = 0; k < raw.length; k++) raw[k] = cursor + (raw[k] - raw[0]) * scale;
+        }
+        idxs.forEach((idx, k) => { xs[idx] = raw[k]; });
+      }
+      if (ci < clusters.length - 1) {
+        gapCenters.push(cursor + cw + gapPx / 2);
+        cursor += cw + gapPx;
+      }
+    });
+
+    return { xs, clusters, gapCenters };
+  }
+
   function renderSparklineSVG(s, full) {
     const pts = s.points;
     if (pts.length < 2) return '<span class="hbtr-one-pt">1 вимір</span>';
     if (pts.length === 2) return renderTwoPointBars(s, null, full);
 
-    const W = full ? 340 : 120;
-    const H = full ? 112 : 30;
-    const padX = full ? 26 : 6;
-    const padTop = full ? 22 : 5;
-    const padBot = full ? 24 : 5;
+    const W = full ? 460 : 120;
+    const H = full ? 92 : 30;
+    const padX = full ? 24 : 6;
+    const padTop = full ? 18 : 5;
+    const padBot = full ? 19 : 5;
     const vals = pts.map(p => p.value);
     const refVals = (s.ref && s.ref.lo !== null && s.ref.hi !== null) ? [s.ref.lo, s.ref.hi] : [];
     const minV = Math.min(0, ...vals, ...refVals);
     const maxV = niceCeiling([...vals, ...refVals]);
     const spanV = Math.max(1e-6, maxV - minV);
     const times = pts.map(p => Date.UTC(+p.date.slice(0, 4), +p.date.slice(5, 7) - 1, +p.date.slice(8, 10)));
-    const minT = times[0], maxT = times[times.length - 1];
-    const spanT = Math.max(1, maxT - minT);
 
-    const xOf = t => padX + ((t - minT) / spanT) * (W - 2 * padX);
+    const { xs, clusters, gapCenters } = computeSparklineX(times, padX, W, full);
     const yOf = v => H - padBot - ((v - minV) / spanV) * (H - padTop - padBot);
 
     let refRect = '';
@@ -1466,43 +1577,126 @@
       const yTop = yOf(s.ref.hi), yBot = yOf(s.ref.lo);
       refRect = `<rect x="${padX - 6}" y="${yTop.toFixed(1)}" width="${W - 2 * padX + 12}" height="${Math.max(2, yBot - yTop).toFixed(1)}" rx="3" fill="#d8efe4" fill-opacity="0.6"/>`;
     }
-    const coords = pts.map((p, i) => [xOf(times[i]), yOf(p.value), p, i]);
-    const pathD = coords.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+    const coords = pts.map((p, i) => [xs[i], yOf(p.value), p, i]);
 
-    // Choose which point labels to show on full chart so labels never collide
-    const labeled = new Set();
+    // Solid polylines inside each cluster, dashed connectors across >90-day breaks
+    const segParts = [];
+    clusters.forEach((idxs, ci) => {
+      if (idxs.length >= 2) {
+        const d = idxs.map((idx, k) => `${k ? 'L' : 'M'}${coords[idx][0].toFixed(1)},${coords[idx][1].toFixed(1)}`).join(' ');
+        segParts.push(`<path d="${d}" fill="none" stroke="#6750a4" stroke-width="${full ? 2 : 1.5}" stroke-linejoin="round" stroke-linecap="round"/>`);
+      }
+      if (ci < clusters.length - 1) {
+        const prevIdx = idxs[idxs.length - 1];
+        const nextIdx = clusters[ci + 1][0];
+        segParts.push(`<line x1="${coords[prevIdx][0].toFixed(1)}" y1="${coords[prevIdx][1].toFixed(1)}" x2="${coords[nextIdx][0].toFixed(1)}" y2="${coords[nextIdx][1].toFixed(1)}" stroke="#9f91bd" stroke-width="${full ? 1.5 : 1.1}" stroke-dasharray="3 3" stroke-linecap="round"/>`);
+      }
+    });
+    const lineMarkup = segParts.join('');
+
+    // Priority-ordered candidate selection + strict bounding-box collision avoidance
+    const valuePlacements = new Map();
+    const datePlacements = new Map();
     if (full) {
+      let maxI = 0, minI = 0;
+      vals.forEach((v, i) => { if (v > vals[maxI]) maxI = i; if (v < vals[minI]) minI = i; });
+      const clusterEdges = [];
+      clusters.forEach(idxs => {
+        clusterEdges.push(idxs[0]);
+        if (idxs.length > 1) clusterEdges.push(idxs[idxs.length - 1]);
+      });
+
+      const priority = [];
+      const pushUnique = idx => { if (idx >= 0 && idx < coords.length && !priority.includes(idx)) priority.push(idx); };
+      pushUnique(coords.length - 1);
+      pushUnique(0);
+      pushUnique(maxI);
+      pushUnique(minI);
+      clusterEdges.forEach(pushUnique);
       if (coords.length <= 6) {
-        coords.forEach(([, , , i]) => labeled.add(i));
-      } else {
-        labeled.add(0);
-        labeled.add(coords.length - 1);
-        let maxI = 0, minI = 0;
-        vals.forEach((v, i) => { if (v > vals[maxI]) maxI = i; if (v < vals[minI]) minI = i; });
-        labeled.add(maxI); labeled.add(minI);
+        coords.forEach(([, , , i]) => pushUnique(i));
+      }
+
+      const anchorFor = (i, x) => {
+        if (i === 0 || x < padX + 18) return { anchor: 'start', lx: Math.max(4, x - 2) };
+        if (i === coords.length - 1 || x > W - padX - 18) return { anchor: 'end', lx: Math.min(W - 4, x + 2) };
+        return { anchor: 'middle', lx: x };
+      };
+      const hSpan = (lx, w, anchor) => (
+        anchor === 'start' ? [lx, lx + w]
+        : anchor === 'end' ? [lx - w, lx]
+        : [lx - w / 2, lx + w / 2]
+      );
+
+      // 1. Place X-axis dates without horizontal overlap (>= 6px gap)
+      const placedDates = [];
+      for (const i of priority) {
+        const [x, , p] = coords[i];
+        const txt = fmtDM(p.date);
+        const { anchor, lx } = anchorFor(i, x);
+        const w = txt.length * 5.8 + 4;
+        const [l, r] = hSpan(lx, w, anchor);
+        const collides = placedDates.some(([pl, pr]) => !(r + 6 < pl || l - 6 > pr));
+        if (!collides) {
+          placedDates.push([l, r]);
+          datePlacements.set(i, { lx, anchor, text: txt });
+        }
+      }
+
+      // 2. Place numeric value labels with 2D bounding-box collision avoidance
+      const placedVals = [];
+      const minY = 10.5;
+      const maxY = H - padBot - 3;
+      for (const i of priority) {
+        const [x, y, p] = coords[i];
+        const { anchor, lx } = anchorFor(i, x);
+        const w = p.valueText.length * 6.4 + 4;
+        const h = 10.5;
+        const [x1, x2] = hSpan(lx, w, anchor);
+        const candidatesY = [y - 8, y + 13, y - 17, y + 21];
+        const fitsCleanly = (cy, checkDots) => {
+          if (cy < minY || cy > maxY) return false;
+          const y1 = cy - h + 2;
+          const y2 = cy + 2;
+          if (placedVals.some(b => !(x2 + 4 < b.x1 || x1 - 4 > b.x2 || y2 + 2 < b.y1 || y1 - 2 > b.y2))) return false;
+          if (checkDots && coords.some(([dx, dy]) => dx >= x1 - 4 && dx <= x2 + 4 && dy >= y1 - 4 && dy <= y2 + 4)) return false;
+          return true;
+        };
+        let chosenY = candidatesY.find(cy => fitsCleanly(cy, true));
+        if (chosenY === undefined) chosenY = candidatesY.find(cy => fitsCleanly(cy, false));
+        if (chosenY !== undefined) {
+          placedVals.push({ x1, y1: chosenY - h + 2, x2, y2: chosenY + 2 });
+          valuePlacements.set(i, { lx, ly: chosenY, anchor });
+        }
       }
     }
 
     const baseAxis = full ? `<line x1="${padX - 6}" y1="${H - padBot}" x2="${W - padX + 6}" y2="${H - padBot}" stroke="#e4dfee" stroke-width="1"/>` : '';
+    const gapMarkers = full && gapCenters.length
+      ? gapCenters.map(gx => {
+          const ay = H - padBot;
+          return `<g class="hbtr-axis-break"><title>Перерва у спостереженні понад 90 днів</title><rect x="${(gx - 6).toFixed(1)}" y="${(ay - 5).toFixed(1)}" width="12" height="10" fill="#ffffff"/><line x1="${(gx - 4).toFixed(1)}" y1="${(ay + 4).toFixed(1)}" x2="${(gx - 1).toFixed(1)}" y2="${(ay - 4).toFixed(1)}" stroke="#8d82a3" stroke-width="1.35" stroke-linecap="round"/><line x1="${(gx + 1).toFixed(1)}" y1="${(ay + 4).toFixed(1)}" x2="${(gx + 4).toFixed(1)}" y2="${(ay - 4).toFixed(1)}" stroke="#8d82a3" stroke-width="1.35" stroke-linecap="round"/></g>`;
+        }).join('')
+      : '';
 
     const pointMarkup = coords.map(([x, y, p, i]) => {
       const out = p.status === 'вище' || p.status === 'нижче';
       const fill = out ? '#9f1239' : '#523185';
       const evAttr = p.eventId ? ` data-open-ev="${esc(p.eventId)}" class="hbtr-dot is-click"` : ' class="hbtr-dot"';
-      const anchor = i === 0 ? 'start' : (i === coords.length - 1 ? 'end' : 'middle');
-      const lx = i === 0 ? Math.max(4, x - 2) : (i === coords.length - 1 ? Math.min(W - 4, x + 2) : x);
-      const valLbl = full && labeled.has(i)
-        ? `<text x="${lx.toFixed(1)}" y="${Math.max(12, y - 10).toFixed(1)}" text-anchor="${anchor}" fill="${out ? '#9f1239' : '#261e36'}" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-size="10.5" font-weight="700">${esc(p.valueText)}</text>`
+      const vp = valuePlacements.get(i);
+      const valLbl = vp
+        ? `<text x="${vp.lx.toFixed(1)}" y="${vp.ly.toFixed(1)}" text-anchor="${vp.anchor}" fill="${out ? '#9f1239' : '#261e36'}" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-size="10.5" font-weight="700">${esc(p.valueText)}</text>`
         : '';
-      const dateLbl = full && labeled.has(i)
-        ? `<line x1="${x.toFixed(1)}" y1="${(y + 4).toFixed(1)}" x2="${x.toFixed(1)}" y2="${H - padBot}" stroke="#ece8f4" stroke-dasharray="2 2"/>
-           <text x="${lx.toFixed(1)}" y="${H - 7}" text-anchor="${anchor}" fill="#766f82" font-size="9.5" font-weight="550">${esc(fmtDM(p.date))}</text>`
+      const dp = datePlacements.get(i);
+      const dateLbl = dp
+        ? `<line x1="${x.toFixed(1)}" y1="${(y + 3.5).toFixed(1)}" x2="${x.toFixed(1)}" y2="${H - padBot}" stroke="#ece8f4" stroke-dasharray="2 2"/>
+           <text x="${dp.lx.toFixed(1)}" y="${H - 5}" text-anchor="${dp.anchor}" fill="#766f82" font-size="9.5" font-weight="550">${esc(dp.text)}</text>`
         : '';
-      return `${dateLbl}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${full ? 4.2 : 2.5}" fill="${fill}" stroke="#fff" stroke-width="1.5"${evAttr}><title>${esc(fmtDate(p.date))}: ${esc(p.valueText)} ${esc(s.unit)}</title></circle>${valLbl}`;
+      return `${dateLbl}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${full ? 3.5 : 2.5}" fill="${fill}" stroke="#fff" stroke-width="${full ? 1.3 : 1.5}"${evAttr}><title>${esc(fmtDate(p.date))}: ${esc(p.valueText)} ${esc(s.unit)}</title></circle>${valLbl}`;
     }).join('');
 
     return `<div class="hbtr-spark ${full ? 'is-wide' : 'is-compact'}">
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Тренд ${esc(s.label)}">${refRect}${baseAxis}<path d="${pathD}" fill="none" stroke="#6750a4" stroke-width="${full ? 2 : 1.5}" stroke-linejoin="round" stroke-linecap="round"/>${pointMarkup}</svg>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Тренд ${esc(s.label)}">${refRect}${baseAxis}${gapMarkers}${lineMarkup}${pointMarkup}</svg>
     </div>`;
   }
 
@@ -1555,6 +1749,37 @@
       used.add(hgb.id); used.add(neut.id);
     }
 
+    // Organ-toxicity & endocrine monitoring pairs (e.g., immunotherapy irAE trajectories)
+    const alt = find(/\balat\b|\balt\b|\bалт\b|\bалат\b|gpt/);
+    const ast = find(/\basat\b|\bast\b|\bаст\b|\bасат\b|got/);
+    const tsh = find(/\btsh\b|\bттг\b/);
+    const ft4 = find(/freies\s*t4|\bft4\b|вільний\s*t4|free\s*t4/);
+    const cort = find(/cortisol|кортизол/);
+    const na = find(/natrium|натрій/);
+    const crea = find(/kreatinin|креатинін/);
+    const bili = find(/bilirubin|білірубін/);
+
+    if (groups.length < 3 && alt && ast && !used.has(alt.id) && !used.has(ast.id)) {
+      const sameUnit = alt.unit.toLowerCase() === ast.unit.toLowerCase();
+      const ceil = sameUnit ? niceCeiling([...alt.points.map(p => p.value), ...ast.points.map(p => p.value), alt.ref?.hi, ast.ref?.hi]) : null;
+      groups.push({ title: 'Печінкові трансамінази', note: sameUnit ? 'АЛТ / АСТ · спільна шкала' : 'АЛТ / АСТ · власна шкала', items: [alt, ast], sharedMax: ceil });
+      used.add(alt.id); used.add(ast.id);
+    }
+    if (groups.length < 3 && tsh && ft4 && !used.has(tsh.id) && !used.has(ft4.id)) {
+      groups.push({ title: 'Тиреоїдний профіль', note: 'ТТГ і вільний T4 · власна шкала', items: [tsh, ft4], sharedMax: null });
+      used.add(tsh.id); used.add(ft4.id);
+    }
+    if (groups.length < 3 && na && cort && !used.has(na.id) && !used.has(cort.id)) {
+      groups.push({ title: 'Наднирники й електроліти', note: 'Кортизол і натрій · власна шкала', items: [cort, na], sharedMax: null });
+      used.add(cort.id); used.add(na.id);
+    } else if (groups.length < 3 && na && crea && !used.has(na.id) && !used.has(crea.id)) {
+      groups.push({ title: 'Електроліти та нирки', note: 'Власна шкала', items: [na, crea], sharedMax: null });
+      used.add(na.id); used.add(crea.id);
+    } else if (groups.length < 3 && bili && crea && !used.has(bili.id) && !used.has(crea.id)) {
+      groups.push({ title: 'Білірубін і креатинін', note: 'Власна шкала', items: [bili, crea], sharedMax: null });
+      used.add(bili.id); used.add(crea.id);
+    }
+
     if (!groups.length && serial.length) {
       return [{ title: 'Ключові серійні показники', note: 'Показники з найбільшим клінічним зсувом', items: serial.slice(0, 6), sharedMax: null, flatGrid: true }];
     }
@@ -1568,6 +1793,7 @@
       ...(m.hasLabs ? [['labs', 'Кров', m.labs.serial.length]] : []),
       ...(m.hasImg ? [['imaging', 'КТ', m.imaging.rows.length]] : []),
       ...(m.hasMol ? [['ngs', 'NGS', m.molecular.findings.length]] : []),
+      ...(m.hasCriteria ? [['criteria', 'Критерії', m.criteria.results.length]] : []),
     ];
     return `<nav class="hbtr-domain-nav" role="tablist" aria-label="Розділи динаміки">
       ${tabs.map(([k, l, cnt]) => `<button type="button" role="tab" class="hbtr-dtab${state.domain === k ? ' is-on' : ''}" data-domain="${k}" aria-selected="${state.domain === k}">${esc(l)}${cnt !== null ? `<b>${cnt}</b>` : ''}</button>`).join('')}
@@ -1730,11 +1956,13 @@
               ${g.items.map(s => `
                 <article class="hbtr-card">
                   <div class="hbtr-card-top">
-                    <h5><button type="button" class="hbtr-jump" data-jump-row="${esc(s.id)}">${esc(s.label)}</button></h5>
-                    <p class="hbtr-card-meta">${esc(s.unit)}${s.ref?.text ? ` · Реф. ${esc(s.ref.text)}` : ''}</p>
+                    <div class="hbtr-card-title">
+                      <h5><button type="button" class="hbtr-jump" data-jump-row="${esc(s.id)}">${esc(s.label)}</button></h5>
+                      <p class="hbtr-card-meta">${esc(s.unit)}${s.ref?.text ? ` · Реф. ${esc(s.ref.text)}` : ''}</p>
+                    </div>
+                    <div class="hbtr-card-delta">${renderDeltaCell(s)}</div>
                   </div>
                   ${s.points.length === 2 ? renderTwoPointBars(s, g.sharedMax, true) : renderSparklineSVG(s, true)}
-                  <div class="hbtr-card-foot">${renderDeltaCell(s)}</div>
                 </article>`).join('')}
             </div>
           </section>`).join('')}
@@ -2026,11 +2254,17 @@
     });
   }
 
+  function renderCriteriaTabSection(m) {
+    if (!m.hasCriteria || !window.HBCriteria?.renderHTML) return '';
+    return `<section class="hbcr-card is-in-trends" id="hb-trends-criteria" aria-label="Матриця клінічних критеріїв">${window.HBCriteria.renderHTML(m.pkg, 'all')}</section>`;
+  }
+
   function render(root, m) {
     const subParts = [];
     if (m.labs.serial.length) subParts.push(plural(m.labs.serial.length, 'серійний показник крові', 'серійні показники крові', 'серійних показників крові'));
     if (m.hasImg) subParts.push(`${m.imaging.rows.length} ділянок КТ`);
     if (m.hasMol) subParts.push('профіль NGS');
+    if (m.hasCriteria) subParts.push(plural(m.criteria.results.length, 'клінічний критерій', 'клінічні критерії', 'клінічних критеріїв'));
 
     let bodyHTML = '';
     if (!m.hasAny) {
@@ -2046,7 +2280,9 @@
           ? renderImagingSection(m, false)
           : d === 'ngs'
             ? renderMolecularSection(m)
-            : `${renderFocusSection(m)}${renderFeaturedLabs(m, true)}${renderImagingSection(m, true)}${renderMolecularSection(m)}`;
+            : d === 'criteria'
+              ? renderCriteriaTabSection(m)
+              : `${renderFocusSection(m)}${renderFeaturedLabs(m, true)}${renderImagingSection(m, true)}${renderMolecularSection(m)}`;
       bodyHTML = `${renderDomainBar(m)}<div class="hbtr-pane">${inner}</div>`;
     } else {
       bodyHTML = `<div class="hbtr-pane">${renderFeaturedLabs(m, false)}${renderLabsTableSection(m)}</div>`;
@@ -2064,6 +2300,8 @@
 
     applyLabFilters(root);
     applyImgFilters(root);
+    const crPane = root.querySelector('#hb-trends-criteria');
+    if (crPane && window.HBCriteria?.bindEvents) window.HBCriteria.bindEvents(crPane);
   }
 
   function sync() {
@@ -2221,6 +2459,7 @@
       render(root, state.model);
       root.dataset.rendered = cid;
     }
+    window.HBUX?.setPaneActive?.(root, isTrends);
   }
 
   window.HBUX?.onTimelineMode(sync);
@@ -2236,6 +2475,271 @@
 
   let q = false;
   const schedule = () => { if (q) return; q = true; setTimeout(() => { q = false; sync(); }, 20); };
+  new MutationObserver(schedule).observe(document.documentElement, { subtree: true, childList: true });
+  for (const fn of ['pushState', 'replaceState']) {
+    const o = history[fn];
+    history[fn] = function () { const r = o.apply(this, arguments); schedule(); return r; };
+  }
+  addEventListener('popstate', schedule);
+  schedule();
+})();
+// HB UX: Інтерактивна «Матриця критеріїв» — детермінована проєкція clinical_history.criteria поверх Графа пацієнта
+(() => {
+  const esc = s => window.HBUX ? window.HBUX.esc(s) : String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtNum = n => {
+    if (n === null || n === undefined || !Number.isFinite(Number(n))) return '—';
+    const r = Math.round(Number(n) * 10000) / 10000;
+    return new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 4 }).format(r);
+  };
+  const fmtDMY = d => (!d || !/^\d{4}-\d{2}-\d{2}/.test(d)) ? '' : `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
+  const plural = (n, a, b, c) => window.HBUX ? window.HBUX.plural(n, a, b, c) : `${n} ${c}`;
+
+  const SET_LABELS = {
+    'CTCAE-HEPATIC': 'Печінковий профіль',
+    'CTCAE-ENDOCRINE': 'Ендокринний профіль',
+    'CTCAE-METABOLIC': 'Електроліти й обмін',
+    'CTCAE-CARDIAC': 'Кардіо / міокард',
+    'IWCLL': 'Діагностика iwCLL',
+    'IWCLL-STAGE': 'Стадіювання й показання',
+    'CRAB': 'IMWG · CRAB',
+    'SLiM': 'IMWG · SLiM',
+  };
+
+  function statusMeta(r) {
+    const st = String(r.status || '').toLowerCase();
+    if (st === 'met' || st === 'confirmed' || st === 'present_requires_attribution') {
+      return {
+        bucket: 'met',
+        cls: 'is-met',
+        label: st === 'present_requires_attribution' ? 'Поріг перетнуто' : 'Виконано',
+        sub: st === 'present_requires_attribution' ? 'потрібна оцінка зв’язку' : '',
+      };
+    }
+    if (st === 'not_met' || st === 'absent') {
+      return { bucket: 'not_met', cls: 'is-not-met', label: 'Не досягнуто', sub: '' };
+    }
+    return { bucket: 'unknown', cls: 'is-unknown', label: 'Немає даних', sub: 'перевірити у плані' };
+  }
+
+  function resolveEventMap(pkg) {
+    const obsToEv = new Map();
+    const findToEv = new Map();
+    const ch = pkg?.clinical_history || {};
+    for (const o of ch.observations || []) {
+      if (o.id && o.event_id) obsToEv.set(o.id, o.event_id);
+    }
+    for (const f of ch.findings || []) {
+      if (f.id && f.event_id) findToEv.set(f.id, f.event_id);
+    }
+    return { obsToEv, findToEv };
+  }
+
+  function renderMatrixHTML(pkg, filterState) {
+    const cr = pkg?.clinical_history?.criteria;
+    if (!cr || !Array.isArray(cr.results) || !cr.results.length) return '';
+
+    const { obsToEv, findToEv } = resolveEventMap(pkg);
+    const items = cr.results.map(r => ({ r, meta: statusMeta(r) }));
+    const counts = {
+      all: items.length,
+      met: items.filter(x => x.meta.bucket === 'met').length,
+      not_met: items.filter(x => x.meta.bucket === 'not_met').length,
+      unknown: items.filter(x => x.meta.bucket === 'unknown').length,
+    };
+
+    // Sort: met/crossed first, then missing/unknown, then not_met (clinician triage order)
+    const order = { met: 0, unknown: 1, not_met: 2 };
+    const sorted = [...items].sort((a, b) => order[a.meta.bucket] - order[b.meta.bucket]);
+    const activeFilter = filterState || 'all';
+
+    const chips = [
+      ['all', 'Усі', counts.all, 'is-all'],
+      ...(counts.met ? [['met', 'Поріг перетнуто', counts.met, 'is-met']] : []),
+      ...(counts.unknown ? [['unknown', 'Немає даних', counts.unknown, 'is-unknown']] : []),
+      ...(counts.not_met ? [['not_met', 'Не досягнуто', counts.not_met, 'is-not-met']] : []),
+    ].map(([k, lbl, cnt, cls]) =>
+      `<button type="button" class="hbcr-chip ${cls}${activeFilter === k ? ' is-on' : ''}" data-cr-filter="${k}" aria-pressed="${activeFilter === k}">${esc(lbl)}<b>${cnt}</b></button>`
+    ).join('');
+
+    const rowsHTML = sorted.map(({ r, meta }) => {
+      const hidden = activeFilter !== 'all' && meta.bucket !== activeFilter ? ' hidden' : '';
+      const evs = Array.isArray(r.evidence) ? r.evidence : [];
+      // Pick the primary selected evidence or highest/lowest matched observation
+      const selId = r.selected_evidence_object_id;
+      const selEv = evs.find(e => e.id === selId) || evs[0] || null;
+      const obsVal = r.observed_value !== null && r.observed_value !== undefined
+        ? `${fmtNum(r.observed_value)}${selEv?.unit ? ' ' + selEv.unit : (r.unit ? ' ' + r.unit : '')}`
+        : (selEv && selEv.value !== undefined && selEv.value !== null
+          ? `${fmtNum(selEv.value)}${selEv.unit ? ' ' + selEv.unit : ''}`
+          : null);
+      const obsDate = fmtDMY(r.observed_date || selEv?.date || '');
+      const setLbl = SET_LABELS[r.set || r.criterion_set] || r.set || r.criterion_set || '';
+      const letter = r.letter || r.criterion_letter || '·';
+
+      // Build evidence detail list (unique by date + value, prioritized by selected first)
+      const detailEvs = [];
+      const seenKey = new Set();
+      const orderedEvs = selEv ? [selEv, ...evs.filter(e => e !== selEv)] : evs;
+      for (const e of orderedEvs) {
+        const k = `${e.date || ''}|${e.value ?? e.text ?? ''}|${e.unit || ''}`;
+        if (seenKey.has(k)) continue;
+        seenKey.add(k);
+        detailEvs.push(e);
+        if (detailEvs.length >= 6) break;
+      }
+
+      const evListHTML = detailEvs.length ? `
+        <ul class="hbcr-ev-list">${detailEvs.map(e => {
+          const evId = e.kind === 'observation' ? obsToEv.get(e.id) : findToEv.get(e.id);
+          const isSel = e.id === selId;
+          const vTxt = e.kind === 'observation'
+            ? `${fmtNum(e.value)}${e.unit ? ' ' + e.unit : ''}`
+            : String(e.text || '').slice(0, 140);
+          return `<li${isSel ? ' class="is-selected"' : ''}>
+            <time>${esc(fmtDMY(e.date) || 'Без дати')}</time>
+            <b>${esc(vTxt)}</b>
+            ${isSel ? '<span class="hbcr-sel-tag">вирішальний вимір</span>' : ''}
+            ${evId ? `<button type="button" class="hbcr-open-ev" data-cr-open-ev="${esc(evId)}">Бланк →</button>` : ''}
+          </li>`;
+        }).join('')}</ul>`
+        : `<div class="hbcr-missing-box">
+            <span>У завантажених бланках не знайдено вимірів за цим критерієм.</span>
+            <button type="button" class="hbcr-plan-btn" data-cr-goto-plan="1">Перейти до Плану →</button>
+          </div>`;
+
+      const factCol = obsVal
+        ? `<span class="hbcr-fact-val"><b>${esc(obsVal)}</b>${obsDate ? `<small>${esc(obsDate)}${evs.length > 1 ? ` · ${plural(evs.length, 'вимір', 'виміри', 'вимірів')}` : ''}</small>` : ''}</span>`
+        : `<span class="hbcr-fact-miss">Немає вимірів у бланках</span>`;
+
+      return `<details class="hbcr-row ${meta.cls}" data-cr-bucket="${meta.bucket}"${hidden}>
+        <summary>
+          <span class="hbcr-c-main">
+            <i class="hbcr-letter ${meta.cls}" aria-hidden="true">${esc(letter)}</i>
+            <span class="hbcr-c-text">
+              <strong>${esc(r.label || r.id)}</strong>
+              ${setLbl ? `<small>${esc(setLbl)}</small>` : ''}
+            </span>
+          </span>
+          <span class="hbcr-c-fact">${factCol}</span>
+          <span class="hbcr-c-status">
+            <span class="hbcr-pill ${meta.cls}"><i></i>${esc(meta.label)}</span>
+            ${meta.sub ? `<small class="hbcr-status-sub">${esc(meta.sub)}</small>` : ''}
+          </span>
+        </summary>
+        <div class="hbcr-detail">
+          ${r.statement ? `<p class="hbcr-stmt">${esc(r.statement)}</p>` : ''}
+          ${evListHTML}
+        </div>
+      </details>`;
+    }).join('');
+
+    return `
+      <header class="hbcr-head">
+        <div class="hbcr-head-left">
+          <span class="hbcr-eyebrow"><i aria-hidden="true"></i>Матриця критеріїв · детермінована перевірка</span>
+          <h3>${esc(cr.guideline || 'Клінічні критерії настанови')}</h3>
+        </div>
+        <div class="hbcr-filters" role="group" aria-label="Фільтр критеріїв">${chips}</div>
+      </header>
+      ${cr.not_a_diagnosis ? `<p class="hbcr-policy">${esc(cr.not_a_diagnosis)}</p>` : ''}
+      <div class="hbcr-sheet">
+        <div class="hbcr-cols" aria-hidden="true">
+          <span>Критерій і поріг настанови</span>
+          <span>Факт із Графа пацієнта</span>
+          <span>Статус</span>
+        </div>
+        <div class="hbcr-list">${rowsHTML}</div>
+      </div>
+      <footer class="hbcr-foot">
+        ${cr.citation ? `<span>${esc(cr.citation)}</span>` : '<span></span>'}
+        <em>clinical_criteria · verified: false (рішення за лікарем)</em>
+      </footer>`;
+  }
+
+  let currentFilter = 'all';
+  let lastSig = '';
+
+  function bindEvents(root) {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    root.addEventListener('click', ev => {
+      const fBtn = ev.target.closest('[data-cr-filter]');
+      if (fBtn) {
+        currentFilter = fBtn.dataset.crFilter;
+        root.querySelectorAll('[data-cr-filter]').forEach(b => {
+          const on = b.dataset.crFilter === currentFilter;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        root.querySelectorAll('.hbcr-row').forEach(row => {
+          row.hidden = currentFilter !== 'all' && row.dataset.crBucket !== currentFilter;
+        });
+        return;
+      }
+      const openBtn = ev.target.closest('[data-cr-open-ev]');
+      if (openBtn) {
+        const evId = openBtn.dataset.crOpenEv;
+        if (window.HBTimeSets?.openRecord) {
+          window.HBTimeSets.openRecord(evId);
+        } else {
+          const u = new URL(location.href);
+          u.searchParams.set('view', 'timeline');
+          location.href = u.href;
+        }
+        return;
+      }
+      const planBtn = ev.target.closest('[data-cr-goto-plan]');
+      if (planBtn) {
+        const u = new URL(location.href);
+        u.searchParams.set('view', 'gaps');
+        location.href = u.href;
+      }
+    });
+  }
+
+  function sync() {
+    const view = window.HBUX?.view ? window.HBUX.view() : new URLSearchParams(location.search).get('view');
+    let card = document.getElementById('hb-criteria-card');
+    if (view !== 'overview') {
+      if (card) card.remove();
+      lastSig = '';
+      return;
+    }
+    const anchor = document.querySelector('.hb-overview-differential') || document.querySelector('.hb-overview-top');
+    if (!anchor || !anchor.parentNode) return;
+    const cid = window.HBUX?.caseId ? window.HBUX.caseId() : '';
+    const pkg = window.HBUX?.loadCase ? window.HBUX.loadCase(cid) : null;
+    const cr = pkg?.clinical_history?.criteria;
+    if (!cr || !Array.isArray(cr.results) || !cr.results.length) {
+      if (card) card.remove();
+      lastSig = '';
+      return;
+    }
+    const sig = cid + '|' + cr.results.length + '|' + (cr.guideline || '');
+    if (!card) {
+      card = document.createElement('section');
+      card.id = 'hb-criteria-card';
+      card.className = 'hbcr-card hb-overview-island';
+      card.setAttribute('aria-label', 'Матриця клінічних критеріїв');
+      bindEvents(card);
+    }
+    if (card.previousElementSibling !== anchor) {
+      anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    }
+    if (lastSig !== sig) {
+      currentFilter = 'all';
+      card.innerHTML = renderMatrixHTML(pkg, currentFilter);
+      lastSig = sig;
+    }
+  }
+
+  window.HBCriteria = {
+    renderHTML: renderMatrixHTML,
+    bindEvents,
+  };
+
+  let q = false;
+  const schedule = () => { if (q) return; q = true; setTimeout(() => { q = false; sync(); }, 25); };
   new MutationObserver(schedule).observe(document.documentElement, { subtree: true, childList: true });
   for (const fn of ['pushState', 'replaceState']) {
     const o = history[fn];
@@ -2293,10 +2797,22 @@
 
   const TYPE = { guideline: ['Настанова', 'guide'], evidence_summary: ['Огляд доказів', 'review'], pmid: ['Публікація PubMed', 'pub'] };
   const STATE = {
-    present: ['є в даних', 'ok'], assessed_absent: ['перевірено: немає', 'ok'], not_reported: ['не описано', 'gap'],
-    indeterminate: ['невизначено', 'gap'], conflicting: ['суперечливо', 'warn'],
+    present: ['є в даних', 'ok'], assessed_absent: ['перевірено: немає', 'ok'], not_measured: ['не вимірювали', 'gap'],
+    not_reported: ['не описано', 'gap'], indeterminate: ['невизначено', 'gap'], conflicting: ['суперечливо', 'warn'],
   };
   const DISC = { specific: ['розрізняє гіпотези', 'spec'], shared: ['спільна ознака', 'shared'], undetermined: ['розрізнювальність не встановлена', 'undet'] };
+
+  function patientGender(d) {
+    const raw = String(
+      d?.patient_projection?.patient?.sex ??
+      d?.clinical_history?.patient?.sex ??
+      ''
+    ).trim().toLowerCase();
+    const isFemale = /^(?:f|female|ж|жінка|жіноча|жен)$/.test(raw);
+    return isFemale
+      ? { at: 'У пацієнтки', gen: 'пацієнтки' }
+      : { at: 'У пацієнта', gen: 'пацієнта' };
+  }
 
   function model(d) {
     const c = d?.projection?.candidate; if (!c || !(c.evidence_matrix || []).length) return null;
@@ -2312,7 +2828,7 @@
     }));
     const hyp = new Map((c.hypotheses || []).map(h => [h.id, h]));
     const work = new Map((c.workup || []).map(w => [w.id, w]));
-    return { c, ev, hyp, work, matrix: c.evidence_matrix, pubs: new Set([...ev.values()].map(e => e.title)).size };
+    return { c, ev, hyp, work, matrix: c.evidence_matrix, pubs: new Set([...ev.values()].map(e => e.title)).size, patientWord: patientGender(d) };
   }
 
   // positions that support a given hypothesis: matrix rows + workup steps discriminating it
@@ -2358,7 +2874,7 @@
           <div class="hbs-meta"><span class="hbs-disc hbs-disc--${dC}">${esc(dL)}</span>${hs.map(h => `<span class="hbs-hyp">${esc(hLabel(h))}</span>`).join('')}</div>
         </header>
         <div class="hbs-cols">
-          <section class="hbs-patient"><h4>У пацієнтки <span class="hbs-state hbs-state--${sC}">${esc(sL)}</span></h4>
+          <section class="hbs-patient"><h4>${esc(m.patientWord.at)} <span class="hbs-state hbs-state--${sC}">${esc(sL)}</span></h4>
             <p>${esc(r.patient_interpretation)}</p>
             ${(r.missing_data || []).length ? `<p class="hbs-missing"><b>Бракує:</b> ${esc(r.missing_data.join(' '))}</p>` : ''}</section>
           <section class="hbs-sources"><h4>Що кажуть джерела <span class="hbs-count">${plural(evs.length, 'положення', 'положення', 'положень')}</span></h4>
@@ -2376,7 +2892,7 @@
           <button type="button" data-smode="supports" aria-pressed="true">Джерельні опори</button>
         </div>
       </header>
-      <p class="hbs-rule">Настанова визначає правило або дію. Наявність ознаки підтверджують лише дані пацієнтки — тому вони стоять поруч, а не разом.</p>
+      <p class="hbs-rule">Настанова визначає правило або дію. Наявність ознаки підтверджують лише дані ${esc(m.patientWord.gen)} — тому вони стоять поруч, а не разом.</p>
       <div class="hbj-filters" role="group" aria-label="Гіпотеза">${chips}</div>
       <div class="hbs-list">${cards || '<p class="hbj-empty">Для цієї гіпотези розрізнювальних питань немає.</p>'}</div>
       ${other.length && filter === 'all' ? `<details class="hbs-other"><summary>Положення, використані лише у відповідях і плані · ${other.length}</summary><ol>${other.map(thesisHTML).join('')}</ol></details>` : ''}`;
@@ -2484,7 +3000,10 @@
     if (root.parentNode !== host || root.nextElementSibling !== art) host.insertBefore(root, art);
     const sig = caseId() + '|' + filter;
     if (root.dataset.sig !== sig) { render(root, m); root.dataset.sig = sig; }
-    document.documentElement.classList.toggle('hbs-on', mode === 'supports');
+    const isSup = mode === 'supports';
+    document.documentElement.classList.toggle('hbs-on', isSup);
+    window.HBUX?.setPaneActive?.(root, isSup);
+    window.HBUX?.setPaneActive?.(document.getElementById('hbs-article-switch'), !isSup);
   }
 
   // scroll to a remembered target after navigation (e.g. plan step)

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2] - 2026-12-05
+
+### System & Cases
+
+- Released HematoBoard `v2.2` shared shell (`assets/ux-562a2e931989aa22.css`, `assets/ux-562a2e931989aa22.js`): interactive full-width **«Матриця критеріїв»** on Overview and Trends (`Критерії` tab) across all cases with `clinical_history.criteria` (`CASE024`, `CASE025`, `CASE028`, `CASE030`), one-sided reference interval support (`< ULN`), and organ-toxicity biomarker trajectory panels (`ALAT/ASAT`, `TSH/freies T4`, `Cortisol/Natrium`).
+- Published user-authorized `CASE028` (47F, metastatic melanoma `BRAF V600E` on immune checkpoint inhibitor therapy; immunotherapy toxicity / irAE differential, 88 clinical events, 1 440 observations) with deterministic NCI CTCAE v5/v6 + SITC/ESMO criteria evaluation (`7` crossed, `2` not met, `1` missing ACTH) and full desktop/tablet/mobile QA (`18` screenshots, `0` console errors, `0` horizontal overflow, `clinician_accepted: false`).
+
 ## [2.2] - 2026-12-04
 
 ### Cases

@@ -1,0 +1,100 @@
+{
+  "schema_version": "hematoboard.v2.projection-qa/1.1",
+  "case_id": "CASE028",
+  "candidate_sha256": "73fd8ce9e9cdb5b80cb53d6e51a3e3e11386e367d14728871fbf3c8a63c8664a",
+  "projection_sha256": "ebfad7f05239cd87547ca4aa88979c8bbbce613a0a013ff67759ad8354381df9",
+  "public_package_sha256": "3f33bd22ef429d1ec3a39dc49252df056a519de46cda5b951a43e5cbd1082613",
+  "qa_profile": "full",
+  "ui_source_sha256": "31808fcfbf3b15fb0669e1b7875db6e21ad3f5fd7ffe81c6ffc69fa0baacd5ff",
+  "qa_tooling_sha256": "ea0d75ff4ca88d1d2bb59deb8dc93b44b7d1e874b8c17b343e0d7ea70a8abbe0",
+  "status": "pass",
+  "viewports": {
+    "desktop": true,
+    "tablet": true,
+    "mobile": true
+  },
+  "surfaces": {
+    "overview": true,
+    "timeline": true,
+    "graph": true,
+    "data": true,
+    "gaps": true,
+    "source_drawer": true
+  },
+  "console_errors": 0,
+  "page_overflow": false,
+  "screenshots": [
+    {
+      "viewport": "desktop-overview",
+      "sha256": "1cf5f4080503d4d1a7caa8d4d8ef592ec80df973ef97074ce2b29f2b68129d20"
+    },
+    {
+      "viewport": "desktop-timeline",
+      "sha256": "12d0e84fb76e6b5a831c3699e9d28ddfad72fa012bcf5291cfede1bb442c6086"
+    },
+    {
+      "viewport": "desktop-source-drawer",
+      "sha256": "12d0e84fb76e6b5a831c3699e9d28ddfad72fa012bcf5291cfede1bb442c6086"
+    },
+    {
+      "viewport": "desktop-graph",
+      "sha256": "2db7ced13abe3c256b477d0ebea8c66117aec2ffd52b44945783833ee43628c0"
+    },
+    {
+      "viewport": "desktop-history",
+      "sha256": "f73fcad8233ca0e0fbfbca2848bfe2356dcba75749956705d4bafb2b4d4e8b92"
+    },
+    {
+      "viewport": "desktop-gaps",
+      "sha256": "6e93046bdec678ced048e9f66d41bad96b1af44ee308593eaba1b5c416a8f4e3"
+    },
+    {
+      "viewport": "tablet-overview",
+      "sha256": "8da6d9c9ed8a3f0ca2544596ed5e848ba04268f6bf16c10d125bd9e29283aaec"
+    },
+    {
+      "viewport": "tablet-timeline",
+      "sha256": "8e9472ec509babb771a4d1e6f7a03497837c4b2e65630f9aaf001e50d5181794"
+    },
+    {
+      "viewport": "tablet-source-drawer",
+      "sha256": "8e9472ec509babb771a4d1e6f7a03497837c4b2e65630f9aaf001e50d5181794"
+    },
+    {
+      "viewport": "tablet-graph",
+      "sha256": "a57443554b536f45a850cf6fe52034feb9e995639ef945b6df03624a1933dcba"
+    },
+    {
+      "viewport": "tablet-history",
+      "sha256": "a5eaeb88c9d01c9af4df7415c17c68c7df38d7a0ae06f18b8d12745bcc492e58"
+    },
+    {
+      "viewport": "tablet-gaps",
+      "sha256": "1e628cbe50689dec9e2e73527f18e9ca3bd1b6775709a61852b31ffe4998ad46"
+    },
+    {
+      "viewport": "mobile-overview",
+      "sha256": "816821ddd7750c6fb55924b6dfa5de8c001f533e63486d2dfca93f2fa858069c"
+    },
+    {
+      "viewport": "mobile-timeline",
+      "sha256": "eba0b0ac3b38894b043cb8a861a07b0aabd72ae2c2e2b662ef6682824f899ce9"
+    },
+    {
+      "viewport": "mobile-source-drawer",
+      "sha256": "eba0b0ac3b38894b043cb8a861a07b0aabd72ae2c2e2b662ef6682824f899ce9"
+    },
+    {
+      "viewport": "mobile-graph",
+      "sha256": "b5b9b771418e238ab224c30fe29d132f13aa5bba7535993b250c9c22ad0eb4ae"
+    },
+    {
+      "viewport": "mobile-history",
+      "sha256": "080f09ca972c9b9dc6a70e0c6f8d10e5dff9504df894d4b2f226f4975958555c"
+    },
+    {
+      "viewport": "mobile-gaps",
+      "sha256": "dbe1044d2693353cfcaea836035823d730cb1c0dbfdf74a548ebcb233a403d5a"
+    }
+  ]
+}
